@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncedIn — Feed</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body class="feed-page">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <span class="logo logo-accent">SyncedIn</span>
+
+        <nav class="navbar-nav">
+          <a href="feed.html" class="nav-link nav-link-active">
+            <i class="fa-solid fa-house"></i> Feed
+          </a>
+          <a href="network.html" class="nav-link">
+            <i class="fa-solid fa-users"></i> Network
+          </a>
+          <a href="profile.html" class="nav-link">
+            <i class="fa-solid fa-user"></i> Profile
+          </a>
+        </nav>
+
+        <div class="navbar-right">
+          <button class="btn-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </button>
+          <button class="btn-hamburger" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="feed-layout">
+      <aside class="sidebar-left">
+        <section class="profile-card">
+          <div class="profile-card-avatar">MP</div>
+          <h3 class="profile-card-name">Maria Petrova</h3>
+          <p class="profile-card-headline">Front-End Developer</p>
+          <p class="profile-card-location">
+            <i class="fa-solid fa-location-dot"></i> Sofia, Bulgaria
+          </p>
+          <hr class="divider" />
+          <p class="profile-card-connections">
+            <i class="fa-solid fa-link"></i>
+            <strong>12</strong> connections
+          </p>
+          <a href="profile.html" class="profile-card-link">View your profile</a>
+        </section>
+      </aside>
+
+      <section class="feed-center">
+        <article class="post-create-card">
+          <form action="#" method="POST">
+            <div class="post-create-top">
+              <div class="avatar avatar-sm">MP</div>
+              <textarea
+                class="post-textarea"
+                name="content"
+                placeholder="Share something with your network..."
+              ></textarea>
+            </div>
+
+            <div class="post-create-bottom">
+              <div class="tag-pills">
+                <input
+                  type="radio"
+                  name="post-tag"
+                  id="tag-hiring"
+                  value="hiring"
+                  class="tag-radio"
+                />
+                <label for="tag-hiring" class="tag-pill tag-hiring"
+                  >#hiring</label
+                >
+
+                <input
+                  type="radio"
+                  name="post-tag"
+                  id="tag-project"
+                  value="project"
+                  class="tag-radio"
+                />
+                <label for="tag-project" class="tag-pill tag-project"
+                  >#project</label
+                >
+
+                <input
+                  type="radio"
+                  name="post-tag"
+                  id="tag-milestone"
+                  value="milestone"
+                  class="tag-radio"
+                />
+                <label for="tag-milestone" class="tag-pill tag-milestone"
+                  >#milestone</label
+                >
+
+                <input
+                  type="radio"
+                  name="post-tag"
+                  id="tag-learning"
+                  value="learning"
+                  class="tag-radio"
+                />
+                <label for="tag-learning" class="tag-pill tag-learning"
+                  >#learning</label
+                >
+
+                <input
+                  type="radio"
+                  name="post-tag"
+                  id="tag-announcement"
+                  value="announcement"
+                  class="tag-radio"
+                />
+                <label for="tag-announcement" class="tag-pill tag-announcement"
+                  >#announcement</label
+                >
+              </div>
+              <button type="submit" class="btn-primary btn-post">Post</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="post-card">
+          <header class="post-header">
+            <div class="post-author">
+              <div class="avatar">AM</div>
+              <div class="post-author-info">
+                <a href="profile.html" class="post-author-name">Alex Marinov</a>
+                <span class="post-author-headline">UI/UX Designer</span>
+              </div>
+            </div>
+            <span class="tag-badge tag-milestone">#milestone</span>
+          </header>
+          <div class="post-content">
+            <p>
+              Just wrapped up a complete redesign for a fintech client. Six
+              weeks of work, three rounds of user testing, and a final product
+              I'm genuinely proud of. Always learning something new on every
+              project.
+            </p>
+          </div>
+          <footer class="post-footer">
+            <span class="post-timestamp">2 hours ago</span>
+            <div class="post-actions">
+              <button class="btn-like" aria-label="Like post">
+                <i class="fa-regular fa-heart"></i>
+                <span>24</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <article class="post-card">
+          <header class="post-header">
+            <div class="post-author">
+              <div class="avatar">ET</div>
+              <div class="post-author-info">
+                <a href="profile.html" class="post-author-name"
+                  >Elena Todorova</a
+                >
+                <span class="post-author-headline">Full Stack Developer</span>
+              </div>
+            </div>
+            <span class="tag-badge tag-project">#project</span>
+          </header>
+          <div class="post-content">
+            <p>
+              Shipped a new feature today that reduced our API response time by
+              40%. Small optimizations compound into something meaningful over
+              time. Grateful for a team that cares about performance.
+            </p>
+          </div>
+          <footer class="post-footer">
+            <span class="post-timestamp">5 hours ago</span>
+            <div class="post-actions">
+              <button class="btn-like" aria-label="Like post">
+                <i class="fa-regular fa-heart"></i>
+                <span>31</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <article class="post-card">
+          <header class="post-header">
+            <div class="post-author">
+              <div class="avatar">MP</div>
+              <div class="post-author-info">
+                <a href="profile.html" class="post-author-name"
+                  >Maria Petrova</a
+                >
+                <span class="post-author-headline">Front-End Developer</span>
+              </div>
+            </div>
+            <span class="tag-badge tag-learning">#learning</span>
+          </header>
+          <div class="post-content">
+            <p>
+              Been diving deep into CSS animations this week. The things you can
+              do with just keyframes and custom properties are genuinely
+              impressive. No JavaScript needed.
+            </p>
+          </div>
+          <footer class="post-footer">
+            <span class="post-timestamp">Yesterday</span>
+            <div class="post-actions">
+              <button class="btn-like" aria-label="Like post">
+                <i class="fa-regular fa-heart"></i>
+                <span>18</span>
+              </button>
+              <button class="btn-delete" aria-label="Delete post">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <article class="post-card">
+          <header class="post-header">
+            <div class="post-author">
+              <div class="avatar">GS</div>
+              <div class="post-author-info">
+                <a href="profile.html" class="post-author-name"
+                  >Georgi Stoyanov</a
+                >
+                <span class="post-author-headline">Product Manager</span>
+              </div>
+            </div>
+            <span class="tag-badge tag-announcement">#announcement</span>
+          </header>
+          <div class="post-content">
+            <p>
+              Excited to share that our team is growing. We are looking for a
+              junior product designer to join us in Varna. If you know someone
+              great, send them our way.
+            </p>
+          </div>
+          <footer class="post-footer">
+            <span class="post-timestamp">2 days ago</span>
+            <div class="post-actions">
+              <button class="btn-like" aria-label="Like post">
+                <i class="fa-regular fa-heart"></i>
+                <span>47</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+
+        <article class="post-card">
+          <header class="post-header">
+            <div class="post-author">
+              <div class="avatar">NP</div>
+              <div class="post-author-info">
+                <a href="profile.html" class="post-author-name"
+                  >Nikola Petrov</a
+                >
+                <span class="post-author-headline">Backend Developer</span>
+              </div>
+            </div>
+            <span class="tag-badge tag-milestone">#milestone</span>
+          </header>
+          <div class="post-content">
+            <p>
+              Three years ago I wrote my first Python script. Today I deployed a
+              containerized microservice handling 10k requests per minute. The
+              journey is everything.
+            </p>
+          </div>
+          <footer class="post-footer">
+            <span class="post-timestamp">3 days ago</span>
+            <div class="post-actions">
+              <button class="btn-like" aria-label="Like post">
+                <i class="fa-regular fa-heart"></i>
+                <span>89</span>
+              </button>
+            </div>
+          </footer>
+        </article>
+      </section>
+
+      <aside class="sidebar-right">
+        <section class="people-you-may-know">
+          <h3 class="sidebar-section-title">People you may know</h3>
+          <ul class="suggestion-list">
+            <li class="suggestion-card">
+              <div class="avatar avatar-sm">IK</div>
+              <div class="suggestion-info">
+                <span class="suggestion-name">Iva Kostadinova</span>
+                <span class="suggestion-headline">Graphic Designer</span>
+              </div>
+              <button class="btn-connect">Connect</button>
+            </li>
+
+            <li class="suggestion-card">
+              <div class="avatar avatar-sm">SD</div>
+              <div class="suggestion-info">
+                <span class="suggestion-name">Sofia Dimitrova</span>
+                <span class="suggestion-headline">Marketing Specialist</span>
+              </div>
+              <button class="btn-connect">Connect</button>
+            </li>
+
+            <li class="suggestion-card">
+              <div class="avatar avatar-sm">NP</div>
+              <div class="suggestion-info">
+                <span class="suggestion-name">Nikola Petrov</span>
+                <span class="suggestion-headline">Backend Developer</span>
+              </div>
+              <button class="btn-connect">Connect</button>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
