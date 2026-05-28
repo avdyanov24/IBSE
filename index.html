@@ -64,33 +64,31 @@
 
       <section class="login-right-panel">
         <div class="login-right-content">
-          <header class="login-right-header">
-            <span class="logo logo-accent">SyncedIn</span>
-          </header>
+          <span class="logo logo-accent">SyncedIn</span>
+          <h1 class="login-welcome">Welcome back</h1>
+          <p class="login-subtext">Sign in to continue building your network.</p>
 
-          <h2 class="login-welcome">Welcome back</h2>
-          <p class="login-subtext">
-            New here? Just type a username to get started.
-          </p>
-
-          <form class="login-form" action="feed.html" method="GET">
+          <form class="login-form">
             <div class="form-group">
-              <input
-                type="text"
-                name="user"
-                class="login-input"
-                placeholder="Enter your username"
-                autocomplete="off"
-              />
+              <input type="email" name="email" class="login-input" placeholder="Email" required />
             </div>
-            <button type="submit" class="btn-primary btn-full">Continue</button>
+
+            <div class="form-group">
+              <input type="password" name="password" class="login-input" placeholder="Password" required />
+            </div>
+
+            <p class="auth-error" style="color:#d93025;"></p>
+
+            <button type="submit" class="btn-primary btn-full">Login</button>
           </form>
 
           <p class="login-terms">
-            By continuing you agree to SyncedIn's terms.
+            Don’t have an account?
+            <a href="register.html">Create one</a>
           </p>
         </div>
       </section>
     </main>
+    <script src="js/auth.js"></script>
   </body>
 </html>

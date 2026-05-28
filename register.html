@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncedIn — Register</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body class="login-page">
+    <main class="login-container">
+      <section class="login-right-panel" style="margin:auto;max-width:480px;">
+        <div class="login-right-content">
+          <span class="logo logo-accent">SyncedIn</span>
+          <h1 class="login-welcome">Create account</h1>
+          <p class="login-subtext">Create your professional profile in seconds.</p>
+
+          <form class="register-form">
+            <div class="form-group">
+              <input type="text" name="name" class="login-input" placeholder="Full name" required />
+            </div>
+            <div class="form-group">
+              <input type="text" name="headline" class="login-input" placeholder="Professional headline" required />
+            </div>
+            <div class="form-group">
+              <input type="email" name="email" class="login-input" placeholder="Email" required />
+            </div>
+            <div class="form-group">
+              <input type="password" name="password" class="login-input" placeholder="Password" required />
+            </div>
+            <p class="auth-error" style="color:#d93025;"></p>
+            <button type="submit" class="btn-primary btn-full">Register</button>
+          </form>
+
+          <p class="login-terms">Already have an account? <a href="index.html">Sign in</a></p>
+        </div>
+      </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

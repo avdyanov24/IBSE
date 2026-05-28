@@ -132,19 +132,6 @@
   margin-bottom: 6px;
 }
 
-.profile-card-location {
-  font-size: 0.78rem;
-  color: var(--color-text-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-}
-
-.profile-card-location i {
-  font-size: 0.72rem;
-}
-
 .profile-card-connections {
   font-size: 0.82rem;
   color: var(--color-text-secondary);
