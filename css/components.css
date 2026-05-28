@@ -86,7 +86,7 @@ h4 {
 
 .btn-primary:hover {
   background-color: var(--color-accent-hover);
-  box-shadow: 0 6px 20px rgba(193, 123, 47, 0.38);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.28);
   transform: translateY(-1px);
 }
 
