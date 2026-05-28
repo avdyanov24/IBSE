@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncedIn — Messages</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <style>
+      .messages-page {
+        background-color: var(--color-background);
+      }
+
+      .messages-container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px;
+        min-height: calc(100vh - 80px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .messages-empty {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--color-text-muted);
+      }
+
+      .messages-empty i {
+        font-size: 4rem;
+        margin-bottom: 16px;
+        opacity: 0.2;
+        display: block;
+      }
+
+      .messages-empty h2 {
+        font-size: 1.5rem;
+        color: var(--color-text);
+        margin: 16px 0;
+      }
+
+      .messages-empty p {
+        font-size: 1rem;
+        margin: 8px 0;
+      }
+    </style>
+  </head>
+  <body class="messages-page">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <span class="logo logo-accent">SyncedIn</span>
+
+        <nav class="navbar-nav">
+          <a href="feed.html" class="nav-link">
+            <i class="fa-solid fa-house"></i> Feed
+          </a>
+          <a href="network.html" class="nav-link">
+            <i class="fa-solid fa-users"></i> Network
+          </a>
+          <a href="messages.html" class="nav-link nav-link-active">
+            <i class="fa-solid fa-envelope"></i> Messages
+          </a>
+          <a href="profile.html" class="nav-link">
+            <i class="fa-solid fa-user"></i> Profile
+          </a>
+        </nav>
+
+        <div class="navbar-right">
+          <button class="btn-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </button>
+          <button class="btn-hamburger" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="messages-container">
+      <div class="messages-empty">
+        <i class="fa-solid fa-envelope"></i>
+        <h2>No conversations yet</h2>
+        <p>Start connecting with people to send messages</p>
+        <p>Go to <a href="network.html" style="color: var(--color-accent); text-decoration: none; font-weight: 600;">Network</a> to connect with others</p>
+      </div>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/messages.js"></script>
+  </body>
+</html>

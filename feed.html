@@ -28,6 +28,9 @@
           <a href="network.html" class="nav-link">
             <i class="fa-solid fa-users"></i> Network
           </a>
+          <a href="messages.html" class="nav-link">
+            <i class="fa-solid fa-envelope"></i> Messages
+          </a>
           <a href="profile.html" class="nav-link">
             <i class="fa-solid fa-user"></i> Profile
           </a>
@@ -295,37 +298,13 @@
       <aside class="sidebar-right">
         <section class="people-you-may-know">
           <h3 class="sidebar-section-title">People you may know</h3>
-          <ul class="suggestion-list">
-            <li class="suggestion-card">
-              <div class="avatar avatar-sm">IK</div>
-              <div class="suggestion-info">
-                <span class="suggestion-name">Iva Kostadinova</span>
-                <span class="suggestion-headline">Graphic Designer</span>
-              </div>
-              <button class="btn-connect">Connect</button>
-            </li>
-
-            <li class="suggestion-card">
-              <div class="avatar avatar-sm">SD</div>
-              <div class="suggestion-info">
-                <span class="suggestion-name">Sofia Dimitrova</span>
-                <span class="suggestion-headline">Marketing Specialist</span>
-              </div>
-              <button class="btn-connect">Connect</button>
-            </li>
-
-            <li class="suggestion-card">
-              <div class="avatar avatar-sm">NP</div>
-              <div class="suggestion-info">
-                <span class="suggestion-name">Nikola Petrov</span>
-                <span class="suggestion-headline">Backend Developer</span>
-              </div>
-              <button class="btn-connect">Connect</button>
-            </li>
+          <ul class="suggestion-list" id="suggestion-list">
+            <!-- Suggestions will be populated here by JavaScript -->
           </ul>
         </section>
       </aside>
     </main>
+    <script src="js/data.js"></script>
     <script src="js/feed.js"></script>
   </body>
 </html>

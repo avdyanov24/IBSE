@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncedIn — Profile</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body class="feed-page">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <span class="logo logo-accent">SyncedIn</span>
+
+        <nav class="navbar-nav">
+          <a href="feed.html" class="nav-link">
+            <i class="fa-solid fa-house"></i> Feed
+          </a>
+          <a href="network.html" class="nav-link">
+            <i class="fa-solid fa-users"></i> Network
+          </a>
+          <a href="messages.html" class="nav-link">
+            <i class="fa-solid fa-envelope"></i> Messages
+          </a>
+          <a href="profile.html" class="nav-link nav-link-active">
+            <i class="fa-solid fa-user"></i> Profile
+          </a>
+        </nav>
+
+        <div class="navbar-right">
+          <button class="btn-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </button>
+          <button class="btn-hamburger" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="feed-layout">
+      <aside class="sidebar-left">
+        <section class="profile-card">
+            <div class="profile-card-avatar user-avatar"></div> 
+            <h3 class="profile-card-name user-name"></h3> 
+            <p class="profile-card-headline user-headline"></p> 
+          </p>
+          <hr class="divider" />
+          <p class="profile-card-connections">
+            <i class="fa-solid fa-link"></i>
+            <strong>12</strong> connections
+          </p>
+          <a href="profile.html" class="profile-card-link">View your profile</a>
+        </section>
+      </aside>
+
+      <section class="feed-center">
+        <article class="post-card">
+          <header class="post-header">
+            <div class="post-author">
+              <div class="avatar user-avatar"></div>
+              <div class="post-author-info">
+                <a href="profile.html" class="post-author-name user-name">Your Name</a>
+                <span class="post-author-headline user-headline">Professional</span>
+              </div>
+            </div>
+          </header>
+          <div class="post-content">
+            <p>Profile page content coming soon...</p>
+          </div>
+        </article>
+      </section>
+
+      <aside class="sidebar-right">
+        <section class="people-you-may-know">
+          <h3 class="sidebar-section-title">People you may know</h3>
+          <ul class="suggestion-list" id="suggestion-list">
+            <!-- Suggestions will be populated here by JavaScript -->
+          </ul>
+        </section>
+      </aside>
+    </main>
+    <script src="js/data.js"></script>
+    <script src="js/profile.js"></script>
+  </body>
+</html>

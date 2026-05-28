@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SyncedIn — Network</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+  <body class="network-page">
+    <header class="navbar">
+      <div class="navbar-inner">
+        <span class="logo logo-accent">SyncedIn</span>
+
+        <nav class="navbar-nav">
+          <a href="feed.html" class="nav-link">
+            <i class="fa-solid fa-house"></i> Feed
+          </a>
+          <a href="network.html" class="nav-link nav-link-active">
+            <i class="fa-solid fa-users"></i> Network
+          </a>
+          <a href="messages.html" class="nav-link">
+            <i class="fa-solid fa-envelope"></i> Messages
+          </a>
+          <a href="profile.html" class="nav-link">
+            <i class="fa-solid fa-user"></i> Profile
+          </a>
+        </nav>
+
+        <div class="navbar-right">
+          <button class="btn-logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </button>
+          <button class="btn-hamburger" aria-label="Open menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="network-layout">
+      <aside class="sidebar-left">
+        <section class="profile-card">
+          <div class="profile-card-avatar user-avatar"></div>
+          <h3 class="profile-card-name user-name"></h3>
+          <p class="profile-card-headline user-headline"></p>
+          <hr class="divider" />
+          <p class="profile-card-connections">
+            <i class="fa-solid fa-link"></i>
+            <strong>12</strong> connections
+          </p>
+          <a href="profile.html" class="profile-card-link">View your profile</a>
+        </section>
+      </aside>
+
+      <section class="feed-center">
+        <div class="network-filters">
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">
+              All connections
+            </button>
+            <button class="filter-tab" data-filter="following">
+              Following
+            </button>
+            <button class="filter-tab" data-filter="pending">
+              Pending
+            </button>
+            <button class="filter-tab" data-filter="archived">
+              Archived
+            </button>
+          </div>
+        </div>
+
+        <div class="connections-list" id="connections-list">
+          <!-- Connections will be populated here by JavaScript -->
+        </div>
+      </section>
+
+      <aside class="sidebar-right">
+        <section class="network-stats">
+          <h3 class="sidebar-section-title">Your network</h3>
+          <div class="stat-item">
+            <span class="stat-label">Total connections</span>
+            <span class="stat-value" id="stat-total-connections">12</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Pending invites</span>
+            <span class="stat-value" id="stat-pending-invites">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Invites sent</span>
+            <span class="stat-value" id="stat-invites-sent">0</span>
+          </div>
+        </section>
+
+        <section class="people-you-may-know">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <h3 class="sidebar-section-title">People you may know</h3>
+            <button class="btn-show-more" id="btn-show-more" aria-label="Show more suggestions">
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+          </div>
+          <ul class="suggestion-list" id="suggestion-list">
+            <!-- Suggestions will be populated here by JavaScript -->
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/network.js"></script>
+  </body>
+</html>
