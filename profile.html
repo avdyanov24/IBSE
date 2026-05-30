@@ -15,6 +15,36 @@
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     />
+    <style>
+      .profile-section-title { font-size: 1.1rem; font-weight: 700; margin: 0 0 2px; }
+      .profile-section-sub { font-size: 0.82rem; color: #666; margin: 0 0 16px; }
+      .profile-section-sub i { margin-right: 4px; }
+      .analytics-stats { display: flex; gap: 0; flex-wrap: wrap; }
+      .analytics-stat { display: flex; align-items: flex-start; gap: 12px; flex: 1; min-width: 180px; padding: 8px 16px 8px 0; }
+      .analytics-stat:not(:last-child) { border-right: 1px solid #e0e0e0; margin-right: 16px; }
+      .analytics-icon { font-size: 1.5rem; color: #555; margin-top: 2px; flex-shrink: 0; }
+      .analytics-stat strong { font-size: 0.9rem; display: block; margin-bottom: 2px; }
+      .analytics-stat p { font-size: 0.8rem; color: #555; margin: 0; line-height: 1.3; }
+      .analytics-timeframe { font-size: 0.75rem; color: #888; }
+      .profile-analytics-card { padding: 16px 20px; }
+      .profile-activity-card { padding: 16px 20px; }
+      .activity-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+      .btn-create-post { background: transparent; border: 1.5px solid #0a66c2; color: #0a66c2; border-radius: 20px; padding: 6px 16px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: background 0.2s; }
+      .btn-create-post:hover { background: #e8f0fe; }
+      .activity-post { border-top: 1px solid #e0e0e0; padding: 14px 0 4px; }
+      .activity-post:first-child { border-top: none; }
+      .activity-post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+      .activity-post-meta { font-size: 0.78rem; color: #888; }
+      .activity-post-content { font-size: 0.9rem; color: #1a1a1a; margin-bottom: 8px; line-height: 1.5; }
+      .activity-post-actions { display: flex; gap: 16px; font-size: 0.82rem; color: #555; }
+      .activity-post-actions span { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+      .activity-post-actions span:hover { color: #0a66c2; }
+      .activity-comments { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .activity-comment { display: flex; align-items: flex-start; gap: 8px; }
+      .activity-comment-bubble { background: #f3f2ef; border-radius: 8px; padding: 6px 10px; font-size: 0.82rem; line-height: 1.4; }
+      .activity-comment-bubble strong { display: block; font-size: 0.83rem; margin-bottom: 2px; }
+      .activity-comment-bubble span { color: #444; }
+    </style>
   </head>
   <body class="feed-page">
     <header class="navbar">
@@ -50,9 +80,9 @@
     <main class="feed-layout">
       <aside class="sidebar-left">
         <section class="profile-card">
-            <div class="profile-card-avatar user-avatar"></div> 
-            <h3 class="profile-card-name user-name"></h3> 
-            <p class="profile-card-headline user-headline"></p> 
+            <div class="profile-card-avatar user-avatar"></div>
+            <h3 class="profile-card-name user-name"></h3>
+            <p class="profile-card-headline user-headline"></p>
           </p>
           <hr class="divider" />
           <p class="profile-card-connections">
@@ -64,20 +94,50 @@
       </aside>
 
       <section class="feed-center">
-        <article class="post-card">
-          <header class="post-header">
-            <div class="post-author">
-              <div class="avatar user-avatar"></div>
-              <div class="post-author-info">
-                <a href="profile.html" class="post-author-name user-name">Your Name</a>
-                <span class="post-author-headline user-headline">Professional</span>
+
+        <!-- Analytics Card -->
+        <div class="post-card profile-analytics-card">
+          <h3 class="profile-section-title">Analytics</h3>
+          <p class="profile-section-sub"><i class="fa-solid fa-eye"></i> Private to you</p>
+          <div class="analytics-stats">
+            <div class="analytics-stat">
+              <i class="fa-solid fa-users analytics-icon"></i>
+              <div>
+                <strong>47 profile views</strong>
+                <p>Your profile was viewed by recruiters and peers.</p>
               </div>
             </div>
-          </header>
-          <div class="post-content">
-            <p>Profile page content coming soon...</p>
+            <div class="analytics-stat">
+              <i class="fa-solid fa-chart-bar analytics-icon"></i>
+              <div>
+                <strong>312 post impressions</strong>
+                <p>Your posts are gaining traction.</p>
+                <span class="analytics-timeframe">Past 7 days</span>
+              </div>
+            </div>
+            <div class="analytics-stat">
+              <i class="fa-solid fa-magnifying-glass analytics-icon"></i>
+              <div>
+                <strong>18 search appearances</strong>
+                <p>You appeared in search results this week.</p>
+              </div>
+            </div>
           </div>
-        </article>
+        </div>
+
+        <!-- Activity Card -->
+        <div class="post-card profile-activity-card">
+          <div class="activity-header">
+            <div>
+              <h3 class="profile-section-title">Activity</h3>
+            </div>
+            <button class="btn-create-post"><i class="fa-solid fa-plus"></i> Create a post</button>
+          </div>
+          <div class="activity-posts" id="activity-posts">
+            <!-- Posts rendered by JS -->
+          </div>
+        </div>
+
       </section>
 
       <aside class="sidebar-right">
