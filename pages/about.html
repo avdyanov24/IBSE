@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story — IB Schools of Europe</title>
+  <meta name="description" content="How PGKPI Burgas became the first public IB school in Bulgaria, and why it matters for education across Europe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav solid" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="../index.html" class="nav__brand" aria-label="IB Schools of Europe — home">
+      <b>IB Schools</b><span>of Europe</span>
+    </a>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__links" id="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#schools">Schools</a>
+      <a href="about.html" aria-current="page">Story</a>
+      <a href="add.html">Add School</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+      <div class="wrap">
+        <span class="eyebrow">Our Story</span>
+        <h1 class="display page-hero__title">
+          The first public <em>IB</em> school in Bulgaria.
+        </h1>
+        <p class="page-hero__sub">
+          How PGKPI Burgas became a landmark — and why it matters for public education across Europe.
+        </p>
+      </div>
+    </section>
+
+    <!-- ABOUT BODY -->
+    <section class="about" aria-label="About IB Schools of Europe">
+      <div class="wrap about__grid reveal">
+
+        <!-- sticky lead column -->
+        <div>
+          <p class="about__lead">
+            In 2024, PGKPI in Burgas became the first public school in Bulgaria
+            authorised to offer International Baccalaureate programmes —
+            a <em>historic milestone</em> for public education in the country.
+          </p>
+          <a href="../index.html#schools" class="link-arrow" style="margin-top:8px">Browse the directory</a>
+        </div>
+
+        <!-- body column -->
+        <div class="about__body">
+
+          <h2>Why it matters</h2>
+          <p>
+            The International Baccalaureate has long been associated with private, fee-paying schools
+            and the families of diplomats or multinational employees. Access to a rigorous,
+            internationally recognised curriculum has, in most of Europe, required either paying
+            private school fees or living in one of a handful of pioneering cities.
+          </p>
+          <p>
+            Bulgaria's decision to authorise a <strong>public</strong> school for the IB is a signal
+            that this is changing. PGKPI — Profesionalna Gimnazia po Kompyutarni Programi i Inovacii
+            (Professional High School of Computer Programming and Innovations) — now offers the IB
+            Middle Years Programme and the Diploma Programme to students who would not otherwise have
+            had access to this level of internationally-minded education.
+          </p>
+
+          <h2>About this directory</h2>
+          <p>
+            IB Schools of Europe is a curated index of International Baccalaureate schools across the
+            continent. We treat each school as a case study: noting its programmes, its type (public or
+            private), the language of instruction, and the year it was first authorised by the IBO.
+          </p>
+          <p>
+            The directory ships with fifteen seeded entries — real schools, carefully researched.
+            You can <a href="add.html" style="color:var(--accent);border-bottom:1px solid var(--accent-soft);padding-bottom:1px">add your own school</a>,
+            edit your entries, mark favourites, and search and filter the full list.
+            Your additions persist across sessions.
+          </p>
+
+          <h2>The four IB programmes</h2>
+          <ul class="about__progs">
+            <li>
+              <span class="badge badge--prog">PYP</span>
+              <div>
+                <strong>Primary Years Programme</strong> — ages 3 to 12.<br>
+                A transdisciplinary framework that builds curiosity, reflection,
+                and internationally-minded attitudes in young learners.
+              </div>
+            </li>
+            <li>
+              <span class="badge badge--prog">MYP</span>
+              <div>
+                <strong>Middle Years Programme</strong> — ages 11 to 16.<br>
+                Develops critical thinking and practical skills through a rigorous, concept-driven
+                framework across eight subject groups.
+              </div>
+            </li>
+            <li>
+              <span class="badge badge--prog">DP</span>
+              <div>
+                <strong>Diploma Programme</strong> — ages 16 to 19.<br>
+                The globally recognised pre-university qualification, accepted by thousands of
+                universities in over 90 countries. Includes Theory of Knowledge and the Extended Essay.
+              </div>
+            </li>
+            <li>
+              <span class="badge badge--prog">CP</span>
+              <div>
+                <strong>Career-related Programme</strong> — ages 16 to 19.<br>
+                Combines IB Diploma courses with a career-related study, preparing students
+                for both further education and the world of work.
+              </div>
+            </li>
+          </ul>
+
+          <div class="about__cta">
+            <a href="../index.html#schools" class="btn btn--primary">Explore the directory</a>
+            <a href="add.html" class="btn btn--outline">Add your school</a>
+          </div>
+
+        </div><!-- /about__body -->
+      </div><!-- /about__grid -->
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__wordmark" aria-hidden="true">IB Schools of Europe</div>
+      <div class="footer__base">
+        <span>© 2026 — An independent index</span>
+        <span>Burgas · Brussels · Vienna</span>
+        <a href="../index.html">Back to directory</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Mobile nav — inline because this page doesn't load main.js */
+    (function () {
+      var burger = document.getElementById('nav-burger');
+      var links  = document.getElementById('nav-links');
+      if (!burger || !links) return;
+      burger.addEventListener('click', function () {
+        var open = links.classList.toggle('open');
+        burger.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
+      });
+    }());
+
+    /* Scroll reveal */
+    (function () {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+    }());
+  </script>
+</body>
+</html>

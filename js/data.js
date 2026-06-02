@@ -1,66 +1,214 @@
-// Base connections — always shown (first 5 are fixed on network page)
-const connectionsData = [
-    { id: 1,  initials: 'AM', name: 'Alex Marinov',      headline: 'UI/UX Designer at Design Studio',       mutualConnections: 5  },
-    { id: 2,  initials: 'ET', name: 'Elena Todorova',     headline: 'Full Stack Developer at Tech Corp',      mutualConnections: 8  },
-    { id: 3,  initials: 'MP', name: 'Maria Petrova',      headline: 'Front-End Developer at StartUp Inc',     mutualConnections: 3  },
-    { id: 4,  initials: 'GS', name: 'Georgi Stoyanov',    headline: 'Product Manager at Innovation Labs',     mutualConnections: 12 },
-    { id: 5,  initials: 'NP', name: 'Nikola Petrov',      headline: 'Backend Developer at Cloud Systems',     mutualConnections: 7  },
-    // extra — only used for other pages
-    { id: 6,  initials: 'IK', name: 'Iva Kostadinova',    headline: 'Graphic Designer at Creative Agency',    mutualConnections: 4  },
-    { id: 7,  initials: 'SD', name: 'Sofia Dimitrova',    headline: 'Marketing Specialist at Brand Co',       mutualConnections: 6  },
-    { id: 8,  initials: 'JK', name: 'James Kumar',        headline: 'Senior Developer at Code Labs',          mutualConnections: 9  },
-    { id: 9,  initials: 'RC', name: 'Rachel Chen',        headline: 'UX Researcher at Design Corp',           mutualConnections: 5  },
-    { id: 10, initials: 'LS', name: 'Lucas Silva',        headline: 'Data Scientist at Analytics Inc',        mutualConnections: 11 },
-    { id: 11, initials: 'VK', name: 'Vasil Karapandzov',  headline: 'DevOps Engineer at Infrastructure Co',   mutualConnections: 6  },
-    { id: 12, initials: 'AP', name: 'Anna Petkova',       headline: 'Product Designer at Digital Studio',     mutualConnections: 8  }
+/* IB Schools of Europe — seeded directory data (15 real schools).
+   This array is read-only at runtime; user additions live in localStorage via store.js. */
+const SEEDED_SCHOOLS = [
+  {
+    id: "pgkpi-burgas",
+    name: "PGKPI Burgas",
+    city: "Burgas",
+    country: "Bulgaria",
+    programmes: ["MYP", "DP"],
+    type: "public",
+    language: "Bulgarian",
+    yearAuthorized: 2024,
+    favorite: false,
+    userAdded: false,
+    featured: true,
+    description: "The first public school in Bulgaria authorised to deliver IB programmes — a historic milestone for public education in the country."
+  },
+  {
+    id: "vienna-international",
+    name: "Vienna International School",
+    city: "Vienna",
+    country: "Austria",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1978,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "One of Austria's oldest international schools, offering the full IB continuum to a diverse global student body."
+  },
+  {
+    id: "ecolint-geneva",
+    name: "Ecolint — International School of Geneva",
+    city: "Geneva",
+    country: "Switzerland",
+    programmes: ["PYP", "MYP", "DP", "CP"],
+    type: "private",
+    language: "English / French",
+    yearAuthorized: 1924,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "The world's oldest international school, Ecolint has shaped internationally-minded students since 1924."
+  },
+  {
+    id: "aics-amsterdam",
+    name: "Amsterdam International Community School",
+    city: "Amsterdam",
+    country: "Netherlands",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "public",
+    language: "English",
+    yearAuthorized: 2009,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "A state-funded international school in Amsterdam, serving the city's international community."
+  },
+  {
+    id: "isc-copenhagen",
+    name: "International School of Copenhagen",
+    city: "Copenhagen",
+    country: "Denmark",
+    programmes: ["PYP", "MYP", "DP", "CP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1963,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "Denmark's leading international school, with a strong tradition of IB excellence spanning six decades."
+  },
+  {
+    id: "st-julians-lisbon",
+    name: "St. Julian's School",
+    city: "Cascais",
+    country: "Portugal",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1932,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "A historic British-tradition school near Lisbon offering the IB alongside A-Levels."
+  },
+  {
+    id: "bbis-berlin",
+    name: "Berlin Brandenburg International School",
+    city: "Berlin",
+    country: "Germany",
+    programmes: ["PYP", "MYP", "DP", "CP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1990,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "A leading international school in the Berlin–Potsdam region offering all four IB programmes."
+  },
+  {
+    id: "pbis-prague",
+    name: "Prague British International School",
+    city: "Prague",
+    country: "Czechia",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1994,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "Prague's longest-running international school, combining British tradition with IB excellence."
+  },
+  {
+    id: "isstockholm",
+    name: "International School of Stockholm",
+    city: "Stockholm",
+    country: "Sweden",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1951,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "Stockholm's premier international school, offering a rigorous IB education in one of Europe's most livable cities."
+  },
+  {
+    id: "bfis-barcelona",
+    name: "Benjamin Franklin International School",
+    city: "Barcelona",
+    country: "Spain",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1986,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "An American-tradition school in Barcelona, offering IB alongside a US-style curriculum."
+  },
+  {
+    id: "isp-paris",
+    name: "International School of Paris",
+    city: "Paris",
+    country: "France",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "private",
+    language: "English / French",
+    yearAuthorized: 1964,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "Paris's oldest IB school, situated in the 16th arrondissement with a diverse international student body."
+  },
+  {
+    id: "munich-international",
+    name: "Munich International School",
+    city: "Munich",
+    country: "Germany",
+    programmes: ["PYP", "MYP", "DP", "CP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1966,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "Located on a purpose-built campus in Starnberg, MIS is Bavaria's leading international school."
+  },
+  {
+    id: "isb-brussels",
+    name: "International School of Brussels",
+    city: "Brussels",
+    country: "Belgium",
+    programmes: ["PYP", "MYP", "DP", "CP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1951,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "At the heart of Europe's capital, ISB serves the international community with all four IB programmes."
+  },
+  {
+    id: "asw-warsaw",
+    name: "American School of Warsaw",
+    city: "Warsaw",
+    country: "Poland",
+    programmes: ["PYP", "MYP", "DP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 1953,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "One of Central Europe's premier international schools, serving Warsaw's international community since 1953."
+  },
+  {
+    id: "bbis-budapest",
+    name: "Budapest British International School",
+    city: "Budapest",
+    country: "Hungary",
+    programmes: ["MYP", "DP"],
+    type: "private",
+    language: "English",
+    yearAuthorized: 2002,
+    favorite: false,
+    userAdded: false,
+    featured: false,
+    description: "Hungary's leading British-curriculum international school, offering the IB Diploma Programme."
+  }
 ];
-
-// Large suggestion pool — shown in "People you may know" sidebar
-const allSuggestionsPool = [
-    { id: 101, initials: 'MV', name: 'Marina Vasileva',     headline: 'Data Engineer at TechFlow',              mutualConnections: 4  },
-    { id: 102, initials: 'TG', name: 'Tigran Grigoryan',    headline: 'Full Stack Developer at AppWorks',        mutualConnections: 6  },
-    { id: 103, initials: 'KB', name: 'Katrina Borova',      headline: 'UI Designer at Pixel Studio',             mutualConnections: 2  },
-    { id: 104, initials: 'OT', name: 'Ognyan Todorov',      headline: 'DevOps Engineer at CloudBase',            mutualConnections: 9  },
-    { id: 105, initials: 'DS', name: 'Diana Slavova',       headline: 'Product Manager at ScaleUp',              mutualConnections: 5  },
-    { id: 106, initials: 'MM', name: 'Martin Marinov',      headline: 'Frontend Developer at WebCraft',          mutualConnections: 7  },
-    { id: 107, initials: 'VN', name: 'Vilma Nikolova',      headline: 'QA Engineer at TestLab',                  mutualConnections: 3  },
-    { id: 108, initials: 'RK', name: 'Radostin Karamfilov', headline: 'Database Administrator at DataCore',      mutualConnections: 8  },
-    { id: 109, initials: 'ES', name: 'Emilia Stefanova',    headline: 'Business Analyst at Insight Co',          mutualConnections: 5  },
-    { id: 110, initials: 'BZ', name: 'Borislav Zhekov',     headline: 'Security Engineer at CipherNet',          mutualConnections: 11 },
-    { id: 111, initials: 'KH', name: 'Kalina Hristova',     headline: 'Product Designer at Forma Studio',        mutualConnections: 4  },
-    { id: 112, initials: 'TV', name: 'Todor Vasilev',       headline: 'Backend Developer at Node Systems',       mutualConnections: 6  },
-    { id: 113, initials: 'MI', name: 'Milena Ivanova',      headline: 'Marketing Manager at GrowthLab',          mutualConnections: 3  },
-    { id: 114, initials: 'SK', name: 'Stefan Kolev',        headline: 'Solutions Architect at CloudArch',        mutualConnections: 13 },
-    { id: 115, initials: 'LP', name: 'Lilia Petanova',      headline: 'Data Scientist at AI Metrics',            mutualConnections: 7  },
-    { id: 116, initials: 'NM', name: 'Nikolay Martinov',    headline: 'Mobile Developer at AppForge',            mutualConnections: 5  },
-    { id: 117, initials: 'PG', name: 'Petya Georgieva',     headline: 'HR Manager at PeopleFirst',               mutualConnections: 2  },
-    { id: 118, initials: 'GK', name: 'Gergana Karimova',    headline: 'Content Strategist at MediaHouse',        mutualConnections: 6  },
-    { id: 119, initials: 'DM', name: 'Dimitar Mitev',       headline: 'Cloud Engineer at SkyOps',                mutualConnections: 8  },
-    { id: 120, initials: 'YB', name: 'Yana Boyanova',       headline: 'Frontend Engineer at ReactLab',           mutualConnections: 4  },
-    { id: 121, initials: 'HN', name: 'Hristo Nenov',        headline: 'Platform Engineer at Infra Hub',          mutualConnections: 10 },
-    { id: 122, initials: 'CI', name: 'Cristina Ivanova',    headline: 'UX Lead at ExperienceCo',                 mutualConnections: 7  },
-    { id: 123, initials: 'BT', name: 'Boris Tanev',         headline: 'Backend Engineer at ByteStream',          mutualConnections: 5  },
-    { id: 124, initials: 'ZP', name: 'Zdravka Popova',      headline: 'Product Analyst at DataDriven',           mutualConnections: 3  },
-    { id: 125, initials: 'IB', name: 'Ivan Borisov',        headline: 'DevOps Lead at PipelineOps',              mutualConnections: 9  },
-    { id: 126, initials: 'RN', name: 'Rositsa Nedeva',      headline: 'Mobile Designer at AppShape',             mutualConnections: 6  },
-    { id: 127, initials: 'TT', name: 'Teodora Tsvetanova',  headline: 'Scrum Master at AgileTeam',               mutualConnections: 4  },
-    { id: 128, initials: 'PD', name: 'Plamen Denchev',      headline: 'Fullstack Engineer at CodeVault',         mutualConnections: 11 },
-    { id: 129, initials: 'AL', name: 'Aneta Lazarova',      headline: 'Software Engineer at SoftSys',            mutualConnections: 2  },
-    { id: 130, initials: 'VV', name: 'Vladimir Vladimirov', headline: 'Machine Learning Engineer at AI Works',   mutualConnections: 8  }
-];
-
-/**
- * Returns a stable-random subset for this page load, excluding already-connected IDs.
- * Uses a per-load seed so toggling expand/collapse doesn't re-shuffle.
- */
-function getRandomSuggestions(count, excludeIds = []) {
-    const pool = allSuggestionsPool.filter(p => !excludeIds.includes(p.id));
-    // Seed from the second the page loaded — stable for this load, different next refresh
-    const seed = Math.floor(Date.now() / 1000);
-    const shuffled = pool.slice().sort((a, b) => {
-        const ha = (Math.sin(seed * 9301 + a.id * 49297) * 233280) % 1;
-        const hb = (Math.sin(seed * 9301 + b.id * 49297) * 233280) % 1;
-        return ha - hb;
-    });
-    return shuffled.slice(0, count);
-}

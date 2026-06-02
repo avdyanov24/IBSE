@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>School Details — IB Schools of Europe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav solid" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="../index.html" class="nav__brand" aria-label="IB Schools of Europe — home">
+      <b>IB Schools</b><span>of Europe</span>
+    </a>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__links" id="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#schools">Schools</a>
+      <a href="about.html">Story</a>
+      <a href="add.html">Add School</a>
+    </div>
+  </nav>
+
+  <!-- MAIN — populated by JS -->
+  <main>
+    <section class="detail-page" aria-labelledby="detail-name">
+      <div class="wrap" id="detail-root">
+        <!-- loading placeholder replaced immediately by JS -->
+        <p style="padding-top:120px;color:var(--ink-faint);font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase">
+          Loading…
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__wordmark" aria-hidden="true">IB Schools of Europe</div>
+      <div class="footer__base">
+        <span>© 2026 — An independent index</span>
+        <a href="../index.html">Back to directory</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script>
+    (function () {
+      /* ---- helpers ------------------------------------------- */
+      function esc(str) {
+        var d = document.createElement('div');
+        d.textContent = String(str == null ? '' : str);
+        return d.innerHTML;
+      }
+
+      /* ---- resolve school ------------------------------------ */
+      var params = new URLSearchParams(location.search);
+      var id     = params.get('id') || '';
+      var root   = document.getElementById('detail-root');
+      var school = id ? getSchoolById(id) : null;
+
+      /* ---- not found ----------------------------------------- */
+      if (!school) {
+        document.title = 'Not Found — IB Schools of Europe';
+        root.innerHTML =
+          '<div class="detail-error">' +
+            '<h1>School not found</h1>' +
+            '<p>The school you\'re looking for doesn\'t exist or may have been deleted.</p>' +
+            '<a href="../index.html" class="btn btn--primary">Back to directory</a>' +
+          '</div>';
+        initNav();
+        return;
+      }
+
+      /* ---- page title --------------------------------------- */
+      document.title = esc(school.name) + ' — IB Schools of Europe';
+
+      /* ---- build programme badges --------------------------- */
+      var progBadges = school.programmes.map(function (p) {
+        return '<span class="badge badge--prog">' + esc(p) + '</span>';
+      }).join('');
+
+      /* ---- user badge --------------------------------------- */
+      var userBadge = school.userAdded
+        ? '<span class="detail-user-badge">Added by you</span>'
+        : '';
+
+      /* ---- render ------------------------------------------- */
+      root.innerHTML =
+        '<a href="../index.html#schools" class="detail-back">← All schools</a>' +
+
+        '<div class="detail-kicker">' +
+          '<span class="badge badge--type">' + esc(school.type) + '</span>' +
+          userBadge +
+          (school.featured ? '<span class="badge badge--prog" style="background:var(--accent-soft);color:var(--accent);border-color:var(--accent-soft)">Featured</span>' : '') +
+        '</div>' +
+
+        '<h1 class="display detail-name" id="detail-name">' + esc(school.name) + '</h1>' +
+
+        '<div class="detail-progs">' + progBadges + '</div>' +
+
+        (school.description
+          ? '<p class="detail-desc">' + esc(school.description) + '</p>'
+          : '') +
+
+        '<div class="detail-meta" role="list" aria-label="School details">' +
+          '<div class="detail-meta__item" role="listitem">' +
+            '<span class="detail-meta__label">City</span>' +
+            '<span class="detail-meta__value">' + esc(school.city) + '</span>' +
+          '</div>' +
+          '<div class="detail-meta__item" role="listitem">' +
+            '<span class="detail-meta__label">Country</span>' +
+            '<span class="detail-meta__value">' + esc(school.country) + '</span>' +
+          '</div>' +
+          '<div class="detail-meta__item" role="listitem">' +
+            '<span class="detail-meta__label">Type</span>' +
+            '<span class="detail-meta__value">' + esc(school.type.charAt(0).toUpperCase() + school.type.slice(1)) + '</span>' +
+          '</div>' +
+          '<div class="detail-meta__item" role="listitem">' +
+            '<span class="detail-meta__label">Language</span>' +
+            '<span class="detail-meta__value">' + esc(school.language || 'Not specified') + '</span>' +
+          '</div>' +
+          '<div class="detail-meta__item" role="listitem">' +
+            '<span class="detail-meta__label">IB since</span>' +
+            '<span class="detail-meta__value">' + esc(school.yearAuthorized) + '</span>' +
+          '</div>' +
+          '<div class="detail-meta__item" role="listitem">' +
+            '<span class="detail-meta__label">Programmes</span>' +
+            '<span class="detail-meta__value">' + esc(school.programmes.join(', ')) + '</span>' +
+          '</div>' +
+        '</div>' +
+
+        '<div class="detail-actions">' +
+          '<button class="btn btn--outline detail-fav' + (school.favorite ? ' active' : '') + '" id="detail-fav" data-id="' + esc(school.id) + '" aria-pressed="' + school.favorite + '">' +
+            (school.favorite ? '&#9829; Favorited' : '&#9825; Add to favorites') +
+          '</button>' +
+          (school.userAdded
+            ? '<a href="add.html?id=' + encodeURIComponent(school.id) + '" class="btn btn--outline">Edit school</a>' +
+              '<button class="btn btn--danger" id="detail-delete" data-id="' + esc(school.id) + '">Delete school</button>'
+            : '') +
+        '</div>' +
+
+        '<div id="detail-status" class="status-msg" role="status" aria-live="polite" hidden></div>';
+
+      /* ---- favorite toggle ---------------------------------- */
+      var favBtn = document.getElementById('detail-fav');
+      if (favBtn) {
+        favBtn.addEventListener('click', function () {
+          var isFav = toggleFavorite(this.dataset.id);
+          this.classList.toggle('active', isFav);
+          this.setAttribute('aria-pressed', String(isFav));
+          this.innerHTML = isFav ? '&#9829; Favorited' : '&#9825; Add to favorites';
+          var statusEl = document.getElementById('detail-status');
+          statusEl.textContent = isFav ? 'Added to favorites.' : 'Removed from favorites.';
+          statusEl.className = 'status-msg status-msg--success';
+          statusEl.hidden = false;
+          clearTimeout(statusEl._t);
+          statusEl._t = setTimeout(function () { statusEl.hidden = true; }, 3500);
+        });
+      }
+
+      /* ---- delete ------------------------------------------- */
+      var delBtn = document.getElementById('detail-delete');
+      if (delBtn) {
+        delBtn.addEventListener('click', function () {
+          if (window.confirm('Delete "' + school.name + '"? This cannot be undone.')) {
+            deleteSchool(this.dataset.id);
+            location.href = '../index.html?deleted=1';
+          }
+        });
+      }
+
+      /* ---- mobile nav --------------------------------------- */
+      function initNav() {
+        var burger   = document.getElementById('nav-burger');
+        var navLinks = document.getElementById('nav-links');
+        if (!burger || !navLinks) return;
+        burger.addEventListener('click', function () {
+          var open = navLinks.classList.toggle('open');
+          burger.classList.toggle('open', open);
+          burger.setAttribute('aria-expanded', String(open));
+        });
+      }
+      initNav();
+    }());
+  </script>
+</body>
+</html>
