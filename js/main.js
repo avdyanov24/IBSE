@@ -68,14 +68,36 @@ function resetFilters() {
   refresh();
 }
 
+/* ---- clock ---------------------------------------------- */
+function initClock() {
+  const el = document.getElementById('hero-clock');
+  if (!el) return;
+  function tick() {
+    const d = new Date();
+    let h = d.getHours(), m = d.getMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    el.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}`;
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
 /* ---- nav ------------------------------------------------- */
 function initNav() {
-  const nav    = document.getElementById('nav');
-  const burger = document.getElementById('nav-burger');
-  const links  = document.getElementById('nav-links');
+  const nav      = document.getElementById('nav');
+  const burger   = document.getElementById('nav-burger');
+  const links    = document.getElementById('nav-links');
+  const tagline  = document.querySelector('.hero-tagline');
+  const scrollHint = document.querySelector('.hero-scroll');
 
   if (nav) {
-    const onScroll = () => nav.classList.toggle('solid', window.scrollY > window.innerHeight * 0.72);
+    const onScroll = () => {
+      const past = window.scrollY > window.innerHeight * 0.72;
+      nav.classList.toggle('solid', past);
+      if (tagline)    tagline.classList.toggle('hidden', past);
+      if (scrollHint) scrollHint.classList.toggle('hidden', past);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -223,6 +245,7 @@ function checkDeletedParam() {
 /* ---- init ----------------------------------------------- */
 function init() {
   populateCountrySelect(getAllSchools());
+  initClock();
   initNav();
   initControls();
   initGrid();

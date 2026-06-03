@@ -7,7 +7,7 @@
   <meta name="description" content="A curated directory of International Baccalaureate schools across Europe, starting with the first public IB school in Bulgaria." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,700;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -17,16 +17,19 @@
   ======================================================== -->
   <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
     <a href="index.html" class="nav__brand" aria-label="IB Schools of Europe — home">
-      <b>IB Schools</b><span>of Europe</span>
+      IB Schools
     </a>
     <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
       <span></span><span></span><span></span>
     </button>
     <div class="nav__links" id="nav-links">
-      <a href="#top">Home</a>
-      <a href="#schools">Schools</a>
-      <a href="pages/about.html">Story</a>
+      <a href="#schools">Schools</a><span class="nav__sep" aria-hidden="true">,</span>
+      <a href="pages/about.html">Story</a><span class="nav__sep" aria-hidden="true">,</span>
       <a href="pages/add.html">Add School</a>
+    </div>
+    <div class="nav__right" aria-hidden="true">
+      <span class="nav__clock" id="hero-clock">12:00 AM</span>
+      <span class="nav__location">Burgas, BGR</span>
     </div>
   </nav>
 
@@ -38,26 +41,15 @@
       <div class="hero__bg"></div>
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
-
-    <div class="hero__inner wrap">
-      <span class="eyebrow hero__eyebrow">Index 01 — Burgas, Bulgaria</span>
-      <h1 class="display">
-        The first public <em>IB</em><br>school in Bulgaria.
-      </h1>
-      <div class="hero__meta" aria-label="Site description">
-        <span>A directory of International Baccalaureate schools</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span>Across Europe</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span>PYP · MYP · DP · CP</span>
-      </div>
-      <a href="#schools" class="btn btn--outline hero__cta">Explore the directory</a>
-    </div>
-
-    <a class="hero__scrollcue" href="#schools" aria-label="Scroll to schools">
-      Scroll <span class="bar" aria-hidden="true"></span>
-    </a>
   </header>
+
+  <div class="hero-tagline" aria-hidden="true">
+    The first public IB<br>school in Bulgaria
+  </div>
+
+  <a class="hero-scroll" href="#schools" aria-label="Scroll to schools section">
+    Scroll down <span class="hero-scroll__arrow" aria-hidden="true">↓</span>
+  </a>
 
   <!-- ======================================================
        MAIN
