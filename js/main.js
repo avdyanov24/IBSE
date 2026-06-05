@@ -32,7 +32,7 @@ function refresh() {
   var hasFilters = state.query || state.country !== 'all' ||
     state.programmes.length > 0 || state.type !== 'all' || state.favoritesOnly;
 
-  var resetBtn = document.querySelector('.controls__reset');
+  var resetBtn = document.querySelector('.controlsReset');
   if (resetBtn) resetBtn.style.display = hasFilters ? '' : 'none';
 }
 
@@ -85,7 +85,7 @@ function initNav() {
 
 /* ---- hero parallax -------------------------------------- */
 function initParallax() {
-  var wrap = document.querySelector('.hero__img-wrap');
+  var wrap = document.querySelector('.heroImgWrap');
   if (!wrap) return;
   var raf = 0;
   window.addEventListener('scroll', function() {
@@ -146,7 +146,7 @@ function initControls() {
     });
   }
 
-  var resetBtn = document.querySelector('.controls__reset');
+  var resetBtn = document.querySelector('.controlsReset');
   if (resetBtn) resetBtn.addEventListener('click', resetFilters);
 
   var emptyReset = document.getElementById('empty-reset');
@@ -164,7 +164,7 @@ function initGrid() {
       e.preventDefault();
       var id   = fav.dataset.id;
       var isFav = toggleFavorite(id);
-      fav.classList.toggle('is-fav', isFav);
+      fav.classList.toggle('isFav', isFav);
       fav.setAttribute('aria-pressed', String(isFav));
       fav.setAttribute('aria-label', isFav ? 'Remove favorite' : 'Mark favorite');
       fav.innerHTML = isFav ? '&#9733;' : '&#9734;';
@@ -234,10 +234,10 @@ function populateForm(school) {
   setValue('f-imageurl', school.imageUrl && school.imageUrl.startsWith('http') ? school.imageUrl : '');
   setValue('f-description', school.description || '');
 
-  document.querySelectorAll('.toggle-btn[data-prog]').forEach(function(b) {
+  document.querySelectorAll('.toggleBtn[data-prog]').forEach(function(b) {
     b.classList.toggle('active', school.programmes.indexOf(b.dataset.prog) !== -1);
   });
-  document.querySelectorAll('.toggle-btn[data-type]').forEach(function(b) {
+  document.querySelectorAll('.toggleBtn[data-type]').forEach(function(b) {
     b.classList.toggle('active', b.dataset.type === school.type);
   });
 }
@@ -246,8 +246,8 @@ function clearForm() {
   ['f-name','f-city','f-country','f-year','f-language','f-imageurl','f-description'].forEach(function(id) {
     setValue(id, id === 'f-year' ? new Date().getFullYear() : '');
   });
-  document.querySelectorAll('.toggle-btn[data-prog]').forEach(function(b) { b.classList.remove('active'); });
-  document.querySelectorAll('.toggle-btn[data-type]').forEach(function(b) {
+  document.querySelectorAll('.toggleBtn[data-prog]').forEach(function(b) { b.classList.remove('active'); });
+  document.querySelectorAll('.toggleBtn[data-type]').forEach(function(b) {
     b.classList.toggle('active', b.dataset.type === 'private');
   });
 }
@@ -258,8 +258,8 @@ function setValue(id, val) {
 }
 
 function clearFormErrors() {
-  document.querySelectorAll('.field-error').forEach(function(el) { el.textContent = ''; });
-  document.querySelectorAll('.field-input.invalid').forEach(function(el) { el.classList.remove('invalid'); });
+  document.querySelectorAll('.fieldError').forEach(function(el) { el.textContent = ''; });
+  document.querySelectorAll('.fieldInput.invalid').forEach(function(el) { el.classList.remove('invalid'); });
 }
 
 function validateForm() {
@@ -276,10 +276,10 @@ function validateForm() {
   var description = getVal('f-description').trim();
 
   var programmes = [];
-  document.querySelectorAll('.toggle-btn[data-prog].active').forEach(function(b) {
+  document.querySelectorAll('.toggleBtn[data-prog].active').forEach(function(b) {
     programmes.push(b.dataset.prog);
   });
-  var typeBtn = document.querySelector('.toggle-btn[data-type].active');
+  var typeBtn = document.querySelector('.toggleBtn[data-type].active');
   var type = typeBtn ? typeBtn.dataset.type : '';
 
   if (!name || name.length < 2) { setErr('err-name', 'Name is required (min 2 chars).'); markInvalid('f-name'); ok = false; }
@@ -319,10 +319,12 @@ function initFormModal() {
   if (!overlay) return;
 
   // Close on backdrop click
-  overlay.querySelector('.modal-backdrop').addEventListener('click', closeFormModal);
+  overlay.querySelector('.modalBackdrop').addEventListener('click', closeFormModal);
 
-  // Close button
-  overlay.querySelector('.modal-close').addEventListener('click', closeFormModal);
+  // Close buttons (top-right X and Cancel)
+  overlay.querySelectorAll('.modalClose').forEach(function(btn) {
+    btn.addEventListener('click', closeFormModal);
+  });
 
   // Escape key
   document.addEventListener('keydown', function(e) {
@@ -333,14 +335,14 @@ function initFormModal() {
   });
 
   // Programme toggle buttons
-  overlay.querySelectorAll('.toggle-btn[data-prog]').forEach(function(btn) {
+  overlay.querySelectorAll('.toggleBtn[data-prog]').forEach(function(btn) {
     btn.addEventListener('click', function() { btn.classList.toggle('active'); });
   });
 
   // Type toggle buttons (single select)
-  overlay.querySelectorAll('.toggle-btn[data-type]').forEach(function(btn) {
+  overlay.querySelectorAll('.toggleBtn[data-type]').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      overlay.querySelectorAll('.toggle-btn[data-type]').forEach(function(b) { b.classList.remove('active'); });
+      overlay.querySelectorAll('.toggleBtn[data-type]').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
     });
   });
@@ -395,7 +397,7 @@ function initConfirmModal() {
   var overlay = document.getElementById('confirm-modal');
   if (!overlay) return;
 
-  overlay.querySelector('.modal-backdrop').addEventListener('click', closeConfirmModal);
+  overlay.querySelector('.modalBackdrop').addEventListener('click', closeConfirmModal);
   document.getElementById('confirm-cancel').addEventListener('click', closeConfirmModal);
   document.getElementById('confirm-delete-btn').addEventListener('click', function() {
     if (!deletingId) return;
@@ -442,7 +444,7 @@ function init() {
   checkUrlParams();
 
   // hide reset button initially
-  var resetBtn = document.querySelector('.controls__reset');
+  var resetBtn = document.querySelector('.controlsReset');
   if (resetBtn) resetBtn.style.display = 'none';
 }
 

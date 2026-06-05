@@ -14,23 +14,23 @@
 
   <!-- NAV -->
   <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-    <a href="../index.html" class="nav__brand" aria-label="IB Schools of Europe — home">
-      <span class="nav__brand-serif">IB Europe</span>
-      <span class="nav__brand-mono">Directory &amp; Archive</span>
+    <a href="../index.html" class="navBrand" aria-label="IB Schools of Europe — home">
+      <span class="navBrandSerif">IB Europe</span>
+      <span class="navBrandMono">Directory &amp; Archive</span>
     </a>
-    <ul class="nav__links" role="list">
+    <ul class="navLinks" role="list">
       <li><a href="../index.html#home">Home</a></li>
       <li><a href="../index.html#schools">Schools</a></li>
       <li><a href="about.html">Story</a></li>
       <li><a href="add.html" aria-current="page">Add School</a></li>
     </ul>
-    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+    <button class="navBurger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
   <!-- MOBILE DRAWER -->
-  <nav class="nav__drawer" id="nav-drawer" aria-label="Mobile navigation">
+  <nav class="navDrawer" id="nav-drawer" aria-label="Mobile navigation">
     <a href="../index.html#home">Home</a>
     <a href="../index.html#schools">Schools</a>
     <a href="about.html">Story</a>
@@ -38,91 +38,91 @@
   </nav>
 
   <main>
-    <section class="form-page" aria-labelledby="form-heading">
-      <div class="form-page__grid">
+    <section class="formPage" aria-labelledby="form-heading">
+      <div class="formPageGrid">
 
-        <div class="form-page__sidebar">
-          <p class="page-hero__eyebrow" id="form-eyebrow">New entry</p>
+        <div class="formPageSidebar">
+          <p class="pageHeroEyebrow" id="form-eyebrow">New entry</p>
           <h1 id="form-heading">Add an institution.</h1>
           <p>Fill in the details below to add a new IB school to the directory. Only schools you add can be edited or deleted.</p>
         </div>
 
-        <form class="school-form" id="school-form" novalidate aria-labelledby="form-heading">
+        <form class="schoolForm" id="school-form" novalidate aria-labelledby="form-heading">
 
-          <div class="form-field">
-            <label class="field-label" for="f-name">School name *</label>
-            <input class="field-input" type="text" id="f-name" maxlength="120" placeholder="e.g. Copenhagen Nord School" autocomplete="organization" />
-            <p class="field-error" id="err-name" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-name">School name *</label>
+            <input class="fieldInput" type="text" id="f-name" maxlength="120" placeholder="e.g. Copenhagen Nord School" autocomplete="organization" />
+            <p class="fieldError" id="err-name" role="alert"></p>
           </div>
 
-          <div class="form-field-row">
-            <div class="form-field">
-              <label class="field-label" for="f-city">City *</label>
-              <input class="field-input" type="text" id="f-city" maxlength="80" placeholder="e.g. Copenhagen" />
-              <p class="field-error" id="err-city" role="alert"></p>
+          <div class="formFieldRow">
+            <div class="formField">
+              <label class="fieldLabel" for="f-city">City *</label>
+              <input class="fieldInput" type="text" id="f-city" maxlength="80" placeholder="e.g. Copenhagen" />
+              <p class="fieldError" id="err-city" role="alert"></p>
             </div>
-            <div class="form-field">
-              <label class="field-label" for="f-country">Country *</label>
-              <input class="field-input" type="text" id="f-country" maxlength="80" placeholder="e.g. Denmark" />
-              <p class="field-error" id="err-country" role="alert"></p>
+            <div class="formField">
+              <label class="fieldLabel" for="f-country">Country *</label>
+              <input class="fieldInput" type="text" id="f-country" maxlength="80" placeholder="e.g. Denmark" />
+              <p class="fieldError" id="err-country" role="alert"></p>
             </div>
           </div>
 
-          <div class="form-field">
-            <span class="field-label" id="prog-lbl">IB Programmes *</span>
-            <div class="toggle-group" role="group" aria-labelledby="prog-lbl">
-              <button type="button" class="toggle-btn" data-prog="PYP">PYP</button>
-              <button type="button" class="toggle-btn" data-prog="MYP">MYP</button>
-              <button type="button" class="toggle-btn" data-prog="DP">DP</button>
-              <button type="button" class="toggle-btn" data-prog="CP">CP</button>
+          <div class="formField">
+            <span class="fieldLabel" id="prog-lbl">IB Programmes *</span>
+            <div class="toggleGroup" role="group" aria-labelledby="prog-lbl">
+              <button type="button" class="toggleBtn" data-prog="PYP">PYP</button>
+              <button type="button" class="toggleBtn" data-prog="MYP">MYP</button>
+              <button type="button" class="toggleBtn" data-prog="DP">DP</button>
+              <button type="button" class="toggleBtn" data-prog="CP">CP</button>
             </div>
-            <p class="field-error" id="err-programmes" role="alert"></p>
+            <p class="fieldError" id="err-programmes" role="alert"></p>
           </div>
 
-          <hr class="form-divider" />
+          <hr class="formDivider" />
 
-          <div class="form-field-row">
-            <div class="form-field">
-              <span class="field-label" id="type-lbl">School type *</span>
-              <div class="toggle-group" role="group" aria-labelledby="type-lbl">
-                <button type="button" class="toggle-btn active" data-type="private">Private</button>
-                <button type="button" class="toggle-btn" data-type="public">Public</button>
+          <div class="formFieldRow">
+            <div class="formField">
+              <span class="fieldLabel" id="type-lbl">School type *</span>
+              <div class="toggleGroup" role="group" aria-labelledby="type-lbl">
+                <button type="button" class="toggleBtn active" data-type="private">Private</button>
+                <button type="button" class="toggleBtn" data-type="public">Public</button>
               </div>
-              <p class="field-error" id="err-type" role="alert"></p>
+              <p class="fieldError" id="err-type" role="alert"></p>
             </div>
-            <div class="form-field">
-              <label class="field-label" for="f-year">Year authorised *</label>
-              <input class="field-input" type="number" id="f-year" min="1968" max="2026" placeholder="e.g. 2010" />
-              <p class="field-error" id="err-year" role="alert"></p>
+            <div class="formField">
+              <label class="fieldLabel" for="f-year">Year authorised *</label>
+              <input class="fieldInput" type="number" id="f-year" min="1968" max="2099" placeholder="e.g. 2010" />
+              <p class="fieldError" id="err-year" role="alert"></p>
             </div>
           </div>
 
-          <div class="form-field">
-            <label class="field-label" for="f-language">Language of instruction *</label>
-            <input class="field-input" type="text" id="f-language" maxlength="80" placeholder="e.g. English" />
-            <p class="field-error" id="err-language" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-language">Language of instruction *</label>
+            <input class="fieldInput" type="text" id="f-language" maxlength="80" placeholder="e.g. English" />
+            <p class="fieldError" id="err-language" role="alert"></p>
           </div>
 
-          <hr class="form-divider" />
+          <hr class="formDivider" />
 
-          <div class="form-field">
-            <label class="field-label" for="f-imageurl">Image URL <span style="opacity:.5;font-style:italic">(optional)</span></label>
-            <input class="field-input" type="url" id="f-imageurl" maxlength="2048" placeholder="https://&hellip;" />
-            <p class="field-error" id="err-imageurl" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-imageurl">Image URL <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <input class="fieldInput" type="url" id="f-imageurl" maxlength="2048" placeholder="https://&hellip;" />
+            <p class="fieldError" id="err-imageurl" role="alert"></p>
           </div>
 
-          <div class="form-field">
-            <label class="field-label" for="f-description">Description <span style="opacity:.5;font-style:italic">(optional)</span></label>
-            <textarea class="field-input" id="f-description" rows="3" maxlength="400" placeholder="A brief description of the school &mdash; its history, campus, or what makes it distinctive." style="resize:vertical"></textarea>
-            <p class="field-error" id="err-description" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-description">Description <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <textarea class="fieldInput" id="f-description" rows="3" maxlength="400" placeholder="A brief description of the school &mdash; its history, campus, or what makes it distinctive." style="resize:vertical"></textarea>
+            <p class="fieldError" id="err-description" role="alert"></p>
           </div>
 
-          <div class="form-actions">
-            <button type="submit" class="btn-primary" id="submit-btn">Add school</button>
-            <a href="../index.html" class="btn-outline">Cancel</a>
+          <div class="formActions">
+            <button type="submit" class="btnPrimary" id="submit-btn">Add school</button>
+            <a href="../index.html" class="btnOutline">Cancel</a>
           </div>
 
-          <div class="form-status" id="form-status" role="alert"></div>
+          <div class="formStatus" id="form-status" role="alert"></div>
 
         </form>
       </div>
@@ -130,152 +130,48 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer__brand">
-      <span class="footer__name">IB Schools of Europe</span>
-      <p class="footer__desc">A curated archive of institutions across the European continent.</p>
-      <p class="footer__legal">Maintained independently &mdash; not affiliated with the IB Organization.</p>
-    </div>
-    <div class="footer__cols">
-      <div class="footer__col">
-        <span class="footer__col-head">Navigate</span>
-        <ul>
-          <li><a href="../index.html#schools">All Schools</a></li>
-          <li><a href="about.html">Our Story</a></li>
-          <li class="footer__col-muted">&copy; 2026</li>
-        </ul>
+  <footer class="footer" id="contact">
+
+    <div class="footerBody">
+      <div class="footerCta">
+        <p class="footerCtaSub">A living archive of IB education across Europe.</p>
+        <a href="../index.html#schools" class="footerCtaLink">Browse the directory &rarr;</a>
+      </div>
+      <nav class="footerNav" aria-label="Footer navigation">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#schools">Schools</a>
+        <a href="about.html">Story</a>
+        <a href="add.html">Add School</a>
+      </nav>
+      <div class="footerInfo">
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">L</span>
+          <span>Burgas, Bulgaria</span>
+        </div>
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">S</span>
+          <span>PGKPI &mdash; first public IB school in Bulgaria</span>
+        </div>
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">C</span>
+          <a href="about.html">Read the story &rarr;</a>
+        </div>
       </div>
     </div>
+
+    <div class="footerWordmark">
+      <span class="footerWordmarkText" aria-hidden="true">IB Schools in Europe</span>
+      <div class="footerBase">
+        <span>&copy; 2026 IB Schools of Europe</span>
+        <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a>
+        <span class="footerDisclaimer">Not affiliated with the IB Organization</span>
+      </div>
+    </div>
+
   </footer>
 
   <script src="../js/data.js"></script>
   <script src="../js/store.js"></script>
-  <script>
-  (function() {
-    var params   = new URLSearchParams(location.search);
-    var editId   = params.get('id');
-    var isEdit   = Boolean(editId && editId.trim());
-    var TODAY    = new Date().getFullYear();
-    var form     = document.getElementById('school-form');
-    var statusEl = document.getElementById('form-status');
-    var submitBtn = document.getElementById('submit-btn');
-
-    /* ---- mobile nav ------------------------------------ */
-    var burger = document.getElementById('nav-burger');
-    var drawer = document.getElementById('nav-drawer');
-    if (burger && drawer) {
-      burger.addEventListener('click', function() {
-        var open = drawer.classList.toggle('open');
-        burger.classList.toggle('open', open);
-        burger.setAttribute('aria-expanded', String(open));
-        document.body.style.overflow = open ? 'hidden' : '';
-      });
-    }
-
-    /* ---- toggle buttons -------------------------------- */
-    form.querySelectorAll('.toggle-btn[data-prog]').forEach(function(btn) {
-      btn.addEventListener('click', function() { btn.classList.toggle('active'); });
-    });
-    form.querySelectorAll('.toggle-btn[data-type]').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        form.querySelectorAll('.toggle-btn[data-type]').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-      });
-    });
-
-    /* ---- edit mode ------------------------------------- */
-    if (isEdit) {
-      var school = getSchoolById(editId);
-      if (!school || !school.userAdded) {
-        form.innerHTML = '<p class="field-error" style="font-size:15px;padding-top:20px">Only schools you have added can be edited.</p><div style="margin-top:20px"><a href="../index.html" class="btn-outline">Back to directory</a></div>';
-      } else {
-        document.title = 'Edit School — IB Schools of Europe';
-        document.getElementById('form-eyebrow').textContent = 'Edit entry';
-        document.getElementById('form-heading').textContent = 'Revise this institution.';
-        submitBtn.textContent = 'Save changes';
-
-        document.getElementById('f-name').value     = school.name;
-        document.getElementById('f-city').value     = school.city;
-        document.getElementById('f-country').value  = school.country;
-        document.getElementById('f-year').value     = school.yearAuthorized;
-        document.getElementById('f-language').value = school.language || '';
-        document.getElementById('f-description').value = school.description || '';
-        if (school.imageUrl && /^https?:\/\//i.test(school.imageUrl)) {
-          document.getElementById('f-imageurl').value = school.imageUrl;
-        }
-        form.querySelectorAll('.toggle-btn[data-prog]').forEach(function(b) {
-          b.classList.toggle('active', school.programmes.indexOf(b.dataset.prog) !== -1);
-        });
-        form.querySelectorAll('.toggle-btn[data-type]').forEach(function(b) {
-          b.classList.toggle('active', b.dataset.type === school.type);
-        });
-      }
-    }
-
-    /* ---- helpers --------------------------------------- */
-    function setErr(id, msg) { var el = document.getElementById(id); if (el) el.textContent = msg; }
-    function markInvalid(id, v) { var el = document.getElementById(id); if (el) el.classList.toggle('invalid', v); }
-    function clearErrors() {
-      form.querySelectorAll('.field-error').forEach(function(e) { e.textContent = ''; });
-      form.querySelectorAll('.invalid').forEach(function(e) { e.classList.remove('invalid'); });
-    }
-    function showStatus(msg, err) {
-      statusEl.textContent = msg;
-      statusEl.className = 'form-status show' + (err ? ' error' : '');
-      statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    /* ---- validation ------------------------------------ */
-    function validate() {
-      clearErrors();
-      var ok = true;
-      var name     = document.getElementById('f-name').value.trim();
-      var city     = document.getElementById('f-city').value.trim();
-      var country  = document.getElementById('f-country').value.trim();
-      var yearRaw  = document.getElementById('f-year').value.trim();
-      var language = document.getElementById('f-language').value.trim();
-      var imgUrl   = document.getElementById('f-imageurl').value.trim();
-      var desc     = document.getElementById('f-description').value.trim();
-      var progs    = [];
-      form.querySelectorAll('.toggle-btn[data-prog].active').forEach(function(b) { progs.push(b.dataset.prog); });
-      var typeBtn  = form.querySelector('.toggle-btn[data-type].active');
-      var type     = typeBtn ? typeBtn.dataset.type : '';
-
-      if (!name || name.length < 2) { setErr('err-name', 'Name is required (min 2 characters).'); markInvalid('f-name', true); ok = false; }
-      if (!city) { setErr('err-city', 'City is required.'); markInvalid('f-city', true); ok = false; }
-      if (!country) { setErr('err-country', 'Country is required.'); markInvalid('f-country', true); ok = false; }
-      if (!language) { setErr('err-language', 'Language is required.'); markInvalid('f-language', true); ok = false; }
-      var yearNum = parseInt(yearRaw, 10);
-      if (!yearRaw || isNaN(yearNum) || yearNum < 1968 || yearNum > TODAY) {
-        setErr('err-year', 'Enter a valid year between 1968 and ' + TODAY + '.'); markInvalid('f-year', true); ok = false;
-      }
-      if (progs.length === 0) { setErr('err-programmes', 'Select at least one programme.'); ok = false; }
-      if (!type) { setErr('err-type', 'Select a school type.'); ok = false; }
-      if (imgUrl && !/^https?:\/\//i.test(imgUrl)) { setErr('err-imageurl', 'Must be a URL (https://…) or empty.'); markInvalid('f-imageurl', true); ok = false; }
-      if (!ok) return null;
-      return { name: name, city: city, country: country, language: language,
-               yearAuthorized: yearNum, programmes: progs, type: type,
-               imageUrl: imgUrl, description: desc };
-    }
-
-    /* ---- submit ---------------------------------------- */
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      var data = validate();
-      if (!data) { showStatus('Please fix the errors above.', true); return; }
-
-      if (isEdit) {
-        var ok = updateSchool(editId, data);
-        if (!ok) { showStatus('Could not update — school not found.', true); return; }
-        showStatus('School updated successfully!', false);
-        setTimeout(function() { location.href = 'details.html?id=' + encodeURIComponent(editId); }, 1100);
-      } else {
-        addSchool(data);
-        showStatus('School added to the directory!', false);
-        setTimeout(function() { location.href = '../index.html?added=1'; }, 1100);
-      }
-    });
-  }());
-  </script>
+  <script src="../js/add.js"></script>
 </body>
 </html>

@@ -14,23 +14,23 @@
 
   <!-- NAV -->
   <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-    <a href="index.html" class="nav__brand" aria-label="IB Schools of Europe — home">
-      <span class="nav__brand-serif">IB Europe</span>
-      <span class="nav__brand-mono">Directory &amp; Archive</span>
+    <a href="index.html" class="navBrand" aria-label="IB Schools of Europe — home">
+      <span class="navBrandSerif">IB Europe</span>
+      <span class="navBrandMono">Directory &amp; Archive</span>
     </a>
-    <ul class="nav__links" role="list">
+    <ul class="navLinks" role="list">
       <li><a href="#home">Home</a></li>
       <li><a href="#schools">Schools</a></li>
       <li><a href="#story">Story</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+    <button class="navBurger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
   <!-- MOBILE DRAWER -->
-  <nav class="nav__drawer" id="nav-drawer" aria-label="Mobile navigation">
+  <nav class="navDrawer" id="nav-drawer" aria-label="Mobile navigation">
     <a href="#home">Home</a>
     <a href="#schools">Schools</a>
     <a href="#story">Story</a>
@@ -40,71 +40,71 @@
 
   <!-- HERO -->
   <section id="home" class="hero">
-    <div class="hero__img-wrap" aria-hidden="true">
+    <div class="heroImgWrap" aria-hidden="true">
       <img src="images/homepagepgkpi.jpeg" alt="PGKPI Burgas — the Vocational School of Computer Programming and Innovations" />
     </div>
-    <div class="hero__scrim-top" aria-hidden="true"></div>
-    <div class="hero__scrim-left" aria-hidden="true"></div>
-    <div class="hero__scrim-bottom" aria-hidden="true"></div>
+    <div class="heroScrimTop" aria-hidden="true"></div>
+    <div class="heroScrimLeft" aria-hidden="true"></div>
+    <div class="heroScrimBottom" aria-hidden="true"></div>
 
-    <div class="hero__content">
-      <p class="hero__eyebrow">Vol. I &nbsp;/&nbsp; Burgas &nbsp;/&nbsp; PGKPI &nbsp;/&nbsp; Est. 2018</p>
-      <h1 class="hero__title">A programmer's<br><em>gymnasium by the sea.</em></h1>
-      <p class="hero__body">On the Bulgarian Black Sea coast, the Professional Gymnasium of Computer Programming and Innovations trains the country's next generation of software engineers — pairing state secondary education with the IB Career-related Programme.</p>
+    <div class="heroContent">
+      <p class="heroEyebrow">Vol. I &nbsp;/&nbsp; Burgas &nbsp;/&nbsp; PGKPI &nbsp;/&nbsp; Est. 2018</p>
+      <h1 class="heroTitle">A programmer's<br><em>gymnasium by the sea.</em></h1>
+      <p class="heroBody">On the Bulgarian Black Sea coast, the Professional Gymnasium of Computer Programming and Innovations trains the country's next generation of software engineers — pairing state secondary education with the IB Career-related Programme.</p>
     </div>
 
-    <div class="hero__scroll" aria-hidden="true">Scroll — Explore the archive</div>
+    <div class="heroScroll" aria-hidden="true">Scroll — Explore the archive</div>
   </section>
 
   <main>
 
     <!-- STORY -->
     <section id="story" class="story reveal" aria-labelledby="story-heading">
-      <div class="story__left">
-        <span class="mono-label mono-label--accent">The Narrative</span>
-        <h2 class="story__heading" id="story-heading">Designing the future of European classrooms.</h2>
+      <div class="storyLeft">
+        <span class="monoLabel monoLabelAccent">The Narrative</span>
+        <h2 class="storyHeading" id="story-heading">Designing the future of European classrooms.</h2>
       </div>
-      <div class="story__right">
-        <p class="story__lead">The International Baccalaureate in Europe is more than a curriculum &mdash; it is an architectural approach to the mind. From the cloisters of Oxford to the brutalist wings of Berlin, these institutions are the physical manifestations of critical thinking and cross-cultural dialogue.</p>
-        <p class="story__body">This directory curates the institutions reshaping that continent: from century-old private colleges in Switzerland to brand-new public schools quietly authorising their first Diploma cohorts. Browse, search, and add what you discover.</p>
+      <div class="storyRight">
+        <p class="storyLead">The International Baccalaureate in Europe is more than a curriculum &mdash; it is an architectural approach to the mind. From the cloisters of Oxford to the brutalist wings of Berlin, these institutions are the physical manifestations of critical thinking and cross-cultural dialogue.</p>
+        <p class="storyBody">This directory curates the institutions reshaping that continent: from century-old private colleges in Switzerland to brand-new public schools quietly authorising their first Diploma cohorts. Browse, search, and add what you discover.</p>
       </div>
     </section>
 
     <!-- DIRECTORY -->
     <section id="schools" class="dir" aria-labelledby="dir-heading">
 
-      <header class="dir__head">
+      <header class="dirHead">
         <div>
-          <p class="dir__eyebrow">The Index &mdash; <span id="dir-count">0</span> institutions</p>
-          <h2 class="dir__title" id="dir-heading">Schools, plate by plate.</h2>
+          <p class="dirEyebrow">The Index &mdash; <span id="dir-count">0</span> institutions</p>
+          <h2 class="dirTitle" id="dir-heading">Schools, plate by plate.</h2>
         </div>
-        <button class="btn-add-school" id="btn-add-school" type="button">
+        <button class="btnAddSchool" id="btn-add-school" type="button">
           <span>+</span> Add a school
         </button>
       </header>
 
       <!-- Controls -->
       <div class="controls" aria-label="Filter and sort schools">
-        <div class="controls__top">
-          <div class="search-wrap">
-            <label class="search-label" for="search-input">Search</label>
+        <div class="controlsTop">
+          <div class="searchWrap">
+            <label class="searchLabel" for="search-input">Search</label>
             <input
               type="search"
-              class="search-input"
+              class="searchInput"
               id="search-input"
               placeholder="Search schools, cities or countries&hellip;"
               autocomplete="off"
               aria-label="Search schools"
             />
           </div>
-          <div class="controls__selects">
-            <div class="ctrl-group">
-              <label class="ctrl-label" for="country-select">Country</label>
-              <select class="ctrl-select" id="country-select" aria-label="Filter by country"></select>
+          <div class="controlsSelects">
+            <div class="ctrlGroup">
+              <label class="ctrlLabel" for="country-select">Country</label>
+              <select class="ctrlSelect" id="country-select" aria-label="Filter by country"></select>
             </div>
-            <div class="ctrl-group">
-              <label class="ctrl-label" for="sort-select">Sort</label>
-              <select class="ctrl-select" id="sort-select" aria-label="Sort schools">
+            <div class="ctrlGroup">
+              <label class="ctrlLabel" for="sort-select">Sort</label>
+              <select class="ctrlSelect" id="sort-select" aria-label="Sort schools">
                 <option value="name-asc">Name A&ndash;Z</option>
                 <option value="name-desc">Name Z&ndash;A</option>
                 <option value="year-asc">Year &uarr;</option>
@@ -113,39 +113,39 @@
                 <option value="country">Country</option>
               </select>
             </div>
-            <button class="btn-add-school-mobile" id="btn-add-school-mobile" type="button">+ Add</button>
+            <button class="btnAddSchoolMobile" id="btn-add-school-mobile" type="button">+ Add</button>
           </div>
         </div>
 
-        <div class="controls__pills" role="group" aria-label="Filter pills">
-          <span class="pill-label">Programme</span>
+        <div class="controlsPills" role="group" aria-label="Filter pills">
+          <span class="pillLabel">Programme</span>
           <button class="pill" data-prog="PYP" aria-pressed="false">PYP</button>
           <button class="pill" data-prog="MYP" aria-pressed="false">MYP</button>
           <button class="pill" data-prog="DP"  aria-pressed="false">DP</button>
           <button class="pill" data-prog="CP"  aria-pressed="false">CP</button>
 
-          <span class="pill-sep" aria-hidden="true"></span>
+          <span class="pillSep" aria-hidden="true"></span>
 
-          <span class="pill-label">Type</span>
+          <span class="pillLabel">Type</span>
           <button class="pill active" data-type="all"     aria-pressed="true">All</button>
           <button class="pill"        data-type="public"  aria-pressed="false">Public</button>
           <button class="pill"        data-type="private" aria-pressed="false">Private</button>
 
-          <span class="pill-sep" aria-hidden="true"></span>
+          <span class="pillSep" aria-hidden="true"></span>
 
-          <button class="pill pill--fav" id="fav-pill" aria-pressed="false">&#9733; Favorites</button>
+          <button class="pill pillFav" id="fav-pill" aria-pressed="false">&#9733; Favorites</button>
 
-          <button class="controls__reset" type="button" aria-label="Reset all filters" style="display:none">Reset</button>
+          <button class="controlsReset" type="button" aria-label="Reset all filters" style="display:none">Reset</button>
         </div>
       </div>
 
       <!-- Grid -->
-      <div class="grid-wrap">
-        <div class="school-grid" id="schools-grid" role="list" aria-label="Schools directory"></div>
+      <div class="gridWrap">
+        <div class="schoolGrid" id="schools-grid" role="list" aria-label="Schools directory"></div>
 
-        <div id="empty-state" class="empty-state" hidden role="status">
-          <p class="empty-state__text">No institutions match your current search.</p>
-          <button class="empty-state__reset" id="empty-reset" type="button">Reset filters</button>
+        <div id="empty-state" class="emptyState" hidden role="status">
+          <p class="emptyStateText">No institutions match your current search.</p>
+          <button class="emptyStateReset" id="empty-reset" type="button">Reset filters</button>
         </div>
       </div>
 
@@ -155,115 +155,129 @@
 
   <!-- FOOTER -->
   <footer class="footer" id="contact">
-    <div class="footer__brand">
-      <span class="footer__name">IB Schools of Europe</span>
-      <p class="footer__desc">A curated archive of institutions redefining the intersection of pedagogy and place across the European continent.</p>
-      <p class="footer__legal">Maintained independently &mdash; not affiliated with the IB Organization.</p>
-    </div>
-    <div class="footer__cols">
-      <div class="footer__col">
-        <span class="footer__col-head">Directory</span>
-        <ul>
-          <li><a href="#schools">All Schools</a></li>
-          <li><a href="#story">Featured Story</a></li>
-          <li><a href="pages/about.html">About</a></li>
-        </ul>
+
+    <div class="footerBody">
+      <div class="footerCta">
+        <p class="footerCtaSub">A living archive of IB education across Europe.</p>
+        <a href="pages/about.html" class="footerCtaLink">Discover our story &rarr;</a>
       </div>
-      <div class="footer__col">
-        <span class="footer__col-head">Archive</span>
-        <ul>
-          <li><a href="pages/about.html">Our Story</a></li>
-          <li><a href="pages/add.html">Add a School</a></li>
-          <li class="footer__col-muted">&copy; 2026</li>
-        </ul>
+      <nav class="footerNav" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#schools">Schools</a>
+        <a href="pages/about.html">Story</a>
+        <a href="pages/add.html">Add School</a>
+      </nav>
+      <div class="footerInfo">
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">L</span>
+          <span>Burgas, Bulgaria</span>
+        </div>
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">S</span>
+          <span>PGKPI &mdash; first public IB school in Bulgaria</span>
+        </div>
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">C</span>
+          <a href="pages/about.html">Read the story &rarr;</a>
+        </div>
       </div>
     </div>
+
+    <div class="footerWordmark">
+      <span class="footerWordmarkText" aria-hidden="true">IB Schools in Europe</span>
+      <div class="footerBase">
+        <span>&copy; 2026 IB Schools of Europe</span>
+        <a href="#home">Back to top &uarr;</a>
+        <span class="footerDisclaimer">Not affiliated with the IB Organization</span>
+      </div>
+    </div>
+
   </footer>
 
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- ADD / EDIT MODAL -->
-  <div class="modal-overlay" id="form-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <button class="modal-backdrop" aria-label="Close dialog" tabindex="-1"></button>
-    <div class="modal-panel">
-      <div class="modal-inner">
-        <div class="modal-header">
+  <div class="modalOverlay" id="form-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modalBackdrop" aria-label="Close dialog" tabindex="-1"></button>
+    <div class="modalPanel">
+      <div class="modalInner">
+        <div class="modalHeader">
           <div>
-            <p class="modal-eyebrow" id="modal-eyebrow">New entry</p>
-            <h2 class="modal-title" id="modal-title">Add an institution</h2>
+            <p class="modalEyebrow" id="modal-eyebrow">New entry</p>
+            <h2 class="modalTitle" id="modal-title">Add an institution</h2>
           </div>
-          <button class="modal-close" type="button" aria-label="Close">Close</button>
+          <button class="modalClose" type="button" aria-label="Close">Close</button>
         </div>
 
         <form id="modal-form" novalidate>
-          <div class="form-field">
-            <label class="field-label" for="f-name">School name</label>
-            <input class="field-input" type="text" id="f-name" maxlength="120" autocomplete="off" />
-            <p class="field-error" id="err-name" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-name">School name</label>
+            <input class="fieldInput" type="text" id="f-name" maxlength="120" autocomplete="off" />
+            <p class="fieldError" id="err-name" role="alert"></p>
           </div>
 
-          <div class="form-field-row">
-            <div class="form-field">
-              <label class="field-label" for="f-city">City</label>
-              <input class="field-input" type="text" id="f-city" maxlength="80" />
-              <p class="field-error" id="err-city" role="alert"></p>
+          <div class="formFieldRow">
+            <div class="formField">
+              <label class="fieldLabel" for="f-city">City</label>
+              <input class="fieldInput" type="text" id="f-city" maxlength="80" />
+              <p class="fieldError" id="err-city" role="alert"></p>
             </div>
-            <div class="form-field">
-              <label class="field-label" for="f-country">Country</label>
-              <input class="field-input" type="text" id="f-country" maxlength="80" />
-              <p class="field-error" id="err-country" role="alert"></p>
+            <div class="formField">
+              <label class="fieldLabel" for="f-country">Country</label>
+              <input class="fieldInput" type="text" id="f-country" maxlength="80" />
+              <p class="fieldError" id="err-country" role="alert"></p>
             </div>
           </div>
 
-          <div class="form-field">
-            <span class="field-label" id="prog-lbl">Programmes</span>
-            <div class="toggle-group" role="group" aria-labelledby="prog-lbl">
-              <button type="button" class="toggle-btn" data-prog="PYP">PYP</button>
-              <button type="button" class="toggle-btn" data-prog="MYP">MYP</button>
-              <button type="button" class="toggle-btn" data-prog="DP">DP</button>
-              <button type="button" class="toggle-btn" data-prog="CP">CP</button>
+          <div class="formField">
+            <span class="fieldLabel" id="prog-lbl">Programmes</span>
+            <div class="toggleGroup" role="group" aria-labelledby="prog-lbl">
+              <button type="button" class="toggleBtn" data-prog="PYP">PYP</button>
+              <button type="button" class="toggleBtn" data-prog="MYP">MYP</button>
+              <button type="button" class="toggleBtn" data-prog="DP">DP</button>
+              <button type="button" class="toggleBtn" data-prog="CP">CP</button>
             </div>
-            <p class="field-error" id="err-programmes" role="alert"></p>
+            <p class="fieldError" id="err-programmes" role="alert"></p>
           </div>
 
-          <div class="form-field-row">
-            <div class="form-field">
-              <span class="field-label" id="type-lbl">Type</span>
-              <div class="toggle-group" role="group" aria-labelledby="type-lbl">
-                <button type="button" class="toggle-btn active" data-type="private">Private</button>
-                <button type="button" class="toggle-btn" data-type="public">Public</button>
+          <div class="formFieldRow">
+            <div class="formField">
+              <span class="fieldLabel" id="type-lbl">Type</span>
+              <div class="toggleGroup" role="group" aria-labelledby="type-lbl">
+                <button type="button" class="toggleBtn active" data-type="private">Private</button>
+                <button type="button" class="toggleBtn" data-type="public">Public</button>
               </div>
-              <p class="field-error" id="err-type" role="alert"></p>
+              <p class="fieldError" id="err-type" role="alert"></p>
             </div>
-            <div class="form-field">
-              <label class="field-label" for="f-year">Year authorised</label>
-              <input class="field-input" type="number" id="f-year" min="1968" max="2026" />
-              <p class="field-error" id="err-year" role="alert"></p>
+            <div class="formField">
+              <label class="fieldLabel" for="f-year">Year authorised</label>
+              <input class="fieldInput" type="number" id="f-year" min="1968" max="2099" />
+              <p class="fieldError" id="err-year" role="alert"></p>
             </div>
           </div>
 
-          <div class="form-field">
-            <label class="field-label" for="f-language">Language</label>
-            <input class="field-input" type="text" id="f-language" maxlength="80" placeholder="e.g. English" />
-            <p class="field-error" id="err-language" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-language">Language</label>
+            <input class="fieldInput" type="text" id="f-language" maxlength="80" placeholder="e.g. English" />
+            <p class="fieldError" id="err-language" role="alert"></p>
           </div>
 
-          <div class="form-field">
-            <label class="field-label" for="f-imageurl">Image URL <span style="opacity:.5;font-style:italic">(optional)</span></label>
-            <input class="field-input" type="url" id="f-imageurl" placeholder="https://&hellip;" maxlength="2048" />
-            <p class="field-error" id="err-imageurl" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-imageurl">Image URL <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <input class="fieldInput" type="url" id="f-imageurl" placeholder="https://&hellip;" maxlength="2048" />
+            <p class="fieldError" id="err-imageurl" role="alert"></p>
           </div>
 
-          <div class="form-field">
-            <label class="field-label" for="f-description">Description <span style="opacity:.5;font-style:italic">(optional)</span></label>
-            <input class="field-input" type="text" id="f-description" maxlength="400" />
-            <p class="field-error" id="err-description" role="alert"></p>
+          <div class="formField">
+            <label class="fieldLabel" for="f-description">Description <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <input class="fieldInput" type="text" id="f-description" maxlength="400" />
+            <p class="fieldError" id="err-description" role="alert"></p>
           </div>
 
-          <div class="modal-footer">
-            <button type="button" class="btn-cancel modal-close">Cancel</button>
-            <button type="submit" class="btn-submit" id="modal-submit">Add school</button>
+          <div class="modalFooter">
+            <button type="button" class="btnCancel modalClose">Cancel</button>
+            <button type="submit" class="btnSubmit" id="modal-submit">Add school</button>
           </div>
         </form>
       </div>
@@ -271,15 +285,15 @@
   </div>
 
   <!-- DELETE CONFIRM MODAL -->
-  <div class="modal-overlay" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-school-name">
-    <button class="modal-backdrop" aria-label="Close" tabindex="-1"></button>
-    <div class="confirm-panel">
-      <p class="confirm-eyebrow">Confirm</p>
-      <h3 class="confirm-title" id="confirm-school-name">Remove this school?</h3>
-      <p class="confirm-body">This deletes the entry from your local archive. Seeded schools cannot be removed.</p>
-      <div class="confirm-actions">
-        <button type="button" class="btn-cancel" id="confirm-cancel">Cancel</button>
-        <button type="button" class="btn-submit" id="confirm-delete-btn">Delete</button>
+  <div class="modalOverlay" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-school-name">
+    <button class="modalBackdrop" aria-label="Close" tabindex="-1"></button>
+    <div class="confirmPanel">
+      <p class="confirmEyebrow">Confirm</p>
+      <h3 class="confirmTitle" id="confirm-school-name">Remove this school?</h3>
+      <p class="confirmBody">This deletes the entry from your local archive. Only schools you added can be removed.</p>
+      <div class="confirmActions">
+        <button type="button" class="btnCancel" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btnSubmit" id="confirm-delete-btn">Delete</button>
       </div>
     </div>
   </div>

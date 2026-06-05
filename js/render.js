@@ -1,4 +1,4 @@
-/* render.js — DOM rendering for the new design. */
+/* render.js — DOM rendering for the school directory. */
 
 function _esc(str) {
   var d = document.createElement('div');
@@ -8,43 +8,43 @@ function _esc(str) {
 
 function _progBadges(programmes) {
   return programmes.map(function(p) {
-    return '<span class="prog-badge">' + _esc(p) + '</span>';
+    return '<span class="progBadge">' + _esc(p) + '</span>';
   }).join('');
 }
 
 function renderCard(school, index) {
   var num      = String(index + 1).padStart(3, '0');
-  var favClass = school.favorite ? ' is-fav' : '';
+  var favClass = school.favorite ? ' isFav' : '';
   var favIcon  = school.favorite ? '&#9733;' : '&#9734;';
-  var offset   = (index % 3 === 1) ? ' card--offset' : '';
+  var offset   = (index % 3 === 1) ? ' cardOffset' : '';
   var imgSrc   = school.imageUrl || 'images/school-00.jpg';
 
   var userBtns = school.userAdded
-    ? '<button class="card__hover-btn card__hover-btn--edit" data-action="edit" data-id="' + _esc(school.id) + '">Edit</button>' +
-      '<button class="card__hover-btn card__hover-btn--delete" data-action="delete" data-id="' + _esc(school.id) + '">Delete</button>'
+    ? '<button class="cardHoverBtn cardHoverBtnEdit" data-action="edit" data-id="' + _esc(school.id) + '">Edit</button>' +
+      '<button class="cardHoverBtn cardHoverBtnDelete" data-action="delete" data-id="' + _esc(school.id) + '">Delete</button>'
     : '';
 
   return [
     '<article class="card' + offset + '" role="listitem" data-id="' + _esc(school.id) + '">',
-      '<a href="pages/details.html?id=' + _esc(school.id) + '" class="card__media-link" aria-label="View ' + _esc(school.name) + '">',
-        '<div class="card__media">',
-          '<img class="card__img" src="' + _esc(imgSrc) + '" alt="' + _esc(school.name) + '" loading="lazy" onerror="this.src=\'images/school-00.jpg\'">',
-          '<div class="card__media-hover"></div>',
-          '<button class="card__fav' + favClass + '" data-action="fav" data-id="' + _esc(school.id) + '" aria-label="' + (school.favorite ? 'Remove favorite' : 'Mark favorite') + '" aria-pressed="' + school.favorite + '">' + favIcon + '</button>',
-          '<div class="card__hover-bar">',
-            '<span class="card__hover-index">&#8470;&nbsp;' + num + ' &middot; View &rarr;</span>',
-            '<div class="card__hover-btns">' + userBtns + '</div>',
+      '<a href="pages/details.html?id=' + _esc(school.id) + '" class="cardMediaLink" aria-label="View ' + _esc(school.name) + '">',
+        '<div class="cardMedia">',
+          '<img class="cardImg" src="' + _esc(imgSrc) + '" alt="' + _esc(school.name) + '" loading="lazy" onerror="this.src=\'images/school-00.jpg\'">',
+          '<div class="cardMediaHover"></div>',
+          '<button class="cardFav' + favClass + '" data-action="fav" data-id="' + _esc(school.id) + '" aria-label="' + (school.favorite ? 'Remove favorite' : 'Mark favorite') + '" aria-pressed="' + school.favorite + '">' + favIcon + '</button>',
+          '<div class="cardHoverBar">',
+            '<span class="cardHoverIndex">&#8470;&nbsp;' + num + ' &middot; View &rarr;</span>',
+            '<div class="cardHoverBtns">' + userBtns + '</div>',
           '</div>',
         '</div>',
       '</a>',
-      '<div class="card__body">',
-        '<div class="card__text">',
+      '<div class="cardBody">',
+        '<div class="cardText">',
           '<a href="pages/details.html?id=' + _esc(school.id) + '">',
-            '<h3 class="card__name">' + _esc(school.name) + '</h3>',
+            '<h3 class="cardName">' + _esc(school.name) + '</h3>',
           '</a>',
-          '<p class="card__meta">' + _esc(school.country) + ' / ' + _esc(school.city) + ' &middot; ' + _esc(school.type === 'public' ? 'Public' : 'Private') + ' &middot; Auth. ' + _esc(school.yearAuthorized) + '</p>',
+          '<p class="cardMeta">' + _esc(school.country) + ' / ' + _esc(school.city) + ' &middot; ' + _esc(school.type === 'public' ? 'Public' : 'Private') + ' &middot; Auth. ' + _esc(school.yearAuthorized) + '</p>',
         '</div>',
-        '<div class="card__progs">' + _progBadges(school.programmes) + '</div>',
+        '<div class="cardProgs">' + _progBadges(school.programmes) + '</div>',
       '</div>',
     '</article>'
   ].join('');
@@ -112,7 +112,7 @@ function showToast(text, isError) {
   var el = document.getElementById('toast');
   if (!el) return;
   el.textContent = text;
-  el.className = 'toast show' + (isError ? ' toast--error' : '');
+  el.className = 'toast show' + (isError ? ' toastError' : '');
   clearTimeout(el._t);
   el._t = setTimeout(function() { el.className = 'toast'; }, 4000);
 }
