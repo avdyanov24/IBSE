@@ -1,91 +1,288 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SyncedIn — Your Professional Network</title>
-    <link rel="stylesheet" href="css/style.css" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
-  </head>
-  <body class="login-page">
-    <main class="login-container">
-      <section class="login-left-panel">
-        <header class="login-left-header">
-          <span class="logo logo-light">SyncedIn</span>
-        </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IB Schools of Europe — Directory</title>
+  <meta name="description" content="A curated directory of International Baccalaureate schools across Europe, starting with the first public IB school in Bulgaria." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <!-- Leaflet (interactive map) — before our stylesheet so overrides win -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+        crossorigin="" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
 
-        <div class="login-left-content">
-          <h1 class="login-tagline">
-            Your work.<br />Your story.<br />Your network.
-          </h1>
+  <!-- ======================================================
+       NAV
+  ======================================================== -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav__brand" aria-label="IB Schools of Europe — home">
+      <b>IB Schools</b><span>of Europe</span>
+    </a>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__links" id="nav-links">
+      <a href="#top">Home</a>
+      <a href="#schools">Schools</a>
+      <a href="pages/about.html">Story</a>
+      <a href="pages/add.html">Add School</a>
+    </div>
+  </nav>
 
-          <div class="preview-cards-container">
-            <article class="preview-card preview-card-1">
-              <div class="preview-avatar">AM</div>
-              <div class="preview-info">
-                <span class="preview-name">Alex Marinov</span>
-                <span class="preview-headline">UI/UX Designer</span>
-              </div>
-            </article>
+  <!-- ======================================================
+       HERO
+  ======================================================== -->
+  <header class="hero" id="top">
+    <div class="hero__bg-wrap" aria-hidden="true">
+      <div class="hero__bg"></div>
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
 
-            <article class="preview-card preview-card-2">
-              <div class="preview-avatar">ET</div>
-              <div class="preview-info">
-                <span class="preview-name">Elena Todorova</span>
-                <span class="preview-headline">Full Stack Developer</span>
-              </div>
-            </article>
+    <div class="hero__inner wrap">
+      <span class="eyebrow hero__eyebrow">Index 01 — Burgas, Bulgaria</span>
+      <h1 class="display">
+        The first public <em>IB</em><br>school in Bulgaria.
+      </h1>
+      <div class="hero__meta" aria-label="Site description">
+        <span>A directory of International Baccalaureate schools</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>Across Europe</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>PYP · MYP · DP · CP</span>
+      </div>
+      <a href="#schools" class="btn btn--outline hero__cta">Explore the directory</a>
+    </div>
 
-            <article class="preview-card preview-card-3">
-              <div class="preview-avatar">GS</div>
-              <div class="preview-info">
-                <span class="preview-name">Georgi Stoyanov</span>
-                <span class="preview-headline">Product Manager</span>
-              </div>
-            </article>
+    <a class="hero__scrollcue" href="#schools" aria-label="Scroll to schools">
+      Scroll <span class="bar" aria-hidden="true"></span>
+    </a>
+  </header>
+
+  <!-- ======================================================
+       MAIN
+  ======================================================== -->
+  <main>
+
+    <!-- ---- STORY TEASER --------------------------------- -->
+    <section class="story-teaser" aria-labelledby="story-heading">
+      <div class="wrap story-teaser__inner reveal">
+        <div>
+          <span class="eyebrow">Our Story</span>
+          <p class="story-teaser__lead" id="story-heading">
+            We document the schools across Europe carrying the IB continuum —
+            beginning with a <em>landmark</em>: the first public school in Bulgaria
+            to open its doors to the full programme.
+          </p>
+          <a href="pages/about.html" class="link-arrow">Read the full story</a>
+        </div>
+        <div>
+          <div class="story-teaser__stats" role="list" aria-label="Directory statistics">
+            <div class="stat" role="listitem">
+              <div class="stat__n" id="stat-total">15</div>
+              <div class="stat__l">Schools indexed</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="stat__n">12</div>
+              <div class="stat__l">Countries</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="stat__n">04</div>
+              <div class="stat__l">IB programmes</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- SCHOOLS MAP ---------------------------------- -->
+    <section class="map-section reveal" aria-labelledby="map-section-heading">
+      <div class="wrap">
+        <div class="map-section__head">
+          <div>
+            <span class="eyebrow">Mapped</span>
+            <h2 class="map-section__title" id="map-section-heading">Schools across Europe.</h2>
+          </div>
+          <span class="about-map__count" id="map-count" aria-live="polite"></span>
+        </div>
+        <div id="schools-map" class="about-map__frame"
+             role="application" aria-label="Interactive map of IB schools across Europe"></div>
+        <div class="about-map__legend" aria-hidden="true">
+          <span><i></i> IB school</span>
+          <span><i class="is-feature"></i> PGKPI Burgas — first public IB school in Bulgaria</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- DIRECTORY ------------------------------------ -->
+    <section class="dir" id="schools" aria-labelledby="dir-heading">
+      <div class="wrap">
+
+        <!-- head -->
+        <div class="dir__head">
+          <div>
+            <span class="eyebrow">Index — Schools</span>
+            <h2 class="dir__head__title" id="dir-heading">The directory.</h2>
+          </div>
+          <div class="dir__actions">
+            <a href="pages/add.html" class="btn btn--primary">+ Add School</a>
+            <div class="dir__count" aria-live="polite" aria-atomic="true">
+              <b id="count-shown">00</b> / <span id="count-total">00</span>&nbsp;schools
+            </div>
           </div>
         </div>
 
-        <footer class="login-left-footer">
-          <p class="login-left-tagline-small">
-            Join thousands of professionals already on SyncedIn
-          </p>
-        </footer>
-      </section>
+        <!-- controls -->
+        <div class="controls" role="search" aria-label="Filter and search schools">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.2-3.2" stroke-linecap="round" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Search schools, cities, countries…"
+              aria-label="Search schools"
+              autocomplete="off"
+            />
+          </div>
 
-      <section class="login-right-panel">
-        <div class="login-right-content">
-          <span class="logo logo-accent">SyncedIn</span>
-          <h1 class="login-welcome">Welcome back</h1>
-          <p class="login-subtext">Sign in to continue building your network.</p>
-
-          <form class="login-form">
-            <div class="form-group">
-              <input type="email" name="email" class="login-input" placeholder="Email" required />
+          <div class="controls__row">
+            <div class="ctrl">
+              <label class="ctrl__label" for="country-select">Country</label>
+              <div class="select">
+                <select id="country-select" aria-label="Filter by country">
+                  <option value="all">All countries</option>
+                </select>
+              </div>
             </div>
 
-            <div class="form-group">
-              <input type="password" name="password" class="login-input" placeholder="Password" required />
+            <div class="ctrl">
+              <span class="ctrl__label" id="prog-lbl">Programme</span>
+              <div class="seg" role="group" aria-labelledby="prog-lbl">
+                <button class="seg__btn active" data-filter="prog" data-value="all" aria-pressed="true">All</button>
+                <button class="seg__btn" data-filter="prog" data-value="PYP"  aria-pressed="false">PYP</button>
+                <button class="seg__btn" data-filter="prog" data-value="MYP"  aria-pressed="false">MYP</button>
+                <button class="seg__btn" data-filter="prog" data-value="DP"   aria-pressed="false">DP</button>
+                <button class="seg__btn" data-filter="prog" data-value="CP"   aria-pressed="false">CP</button>
+              </div>
             </div>
 
-            <p class="auth-error" style="color:#d93025;"></p>
+            <div class="ctrl">
+              <span class="ctrl__label" id="type-lbl">Type</span>
+              <div class="seg" role="group" aria-labelledby="type-lbl">
+                <button class="seg__btn active" data-filter="type" data-value="all"     aria-pressed="true">All</button>
+                <button class="seg__btn"        data-filter="type" data-value="public"  aria-pressed="false">Public</button>
+                <button class="seg__btn"        data-filter="type" data-value="private" aria-pressed="false">Private</button>
+              </div>
+            </div>
 
-            <button type="submit" class="btn-primary btn-full">Login</button>
-          </form>
+            <div class="ctrl">
+              <label class="ctrl__label" for="sort-select">Sort</label>
+              <div class="select">
+                <select id="sort-select" aria-label="Sort schools">
+                  <option value="featured">Featured first</option>
+                  <option value="name">Name · A–Z</option>
+                  <option value="city">City · A–Z</option>
+                  <option value="country">Country · A–Z</option>
+                  <option value="newest">IB since · newest</option>
+                  <option value="oldest">IB since · oldest</option>
+                </select>
+              </div>
+            </div>
 
-          <p class="login-terms">
-            Don’t have an account?
-            <a href="register.html">Create one</a>
-          </p>
+            <div class="ctrl">
+              <span class="ctrl__label" id="fav-lbl">Favorites</span>
+              <button class="seg__btn" id="fav-toggle" aria-pressed="false" aria-labelledby="fav-lbl">
+                ♡ Only favorites
+              </button>
+            </div>
+          </div>
+
+          <div id="reset-bar" class="reset-bar" hidden>
+            <button id="reset-filters" class="controls__reset">Clear all filters ×</button>
+          </div>
+        </div><!-- /controls -->
+
+        <!-- status -->
+        <div id="status-msg" class="status-msg" role="status" aria-live="polite" hidden></div>
+
+        <!-- grid -->
+        <div class="grid" id="schools-grid" role="list" aria-label="Schools directory"></div>
+
+        <!-- empty state -->
+        <div id="empty-state" class="grid--empty" role="status" hidden>
+          <p>No schools match these filters — try clearing them.</p>
+          <button class="btn btn--outline" id="empty-reset">Clear filters</button>
         </div>
-      </section>
-    </main>
-    <script src="js/auth.js"></script>
-  </body>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       FOOTER
+  ======================================================== -->
+  <footer class="footer" id="contact">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <span class="eyebrow footer__cta-eyebrow">Contribute</span>
+          <a href="pages/add.html" class="footer__cta-link">Submit a school →</a>
+        </div>
+        <nav class="footer__cols" aria-label="Footer navigation">
+          <div>
+            <h4>Directory</h4>
+            <ul>
+              <li><a href="#schools">All schools</a></li>
+              <li><a href="#schools">By country</a></li>
+              <li><a href="#schools">By programme</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>About</h4>
+            <ul>
+              <li><a href="pages/about.html">Our story</a></li>
+              <li><a href="pages/about.html">PGKPI Burgas</a></li>
+              <li><a href="pages/about.html">IB programmes</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Contribute</h4>
+            <ul>
+              <li><a href="pages/add.html">Add a school</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer__wordmark" aria-hidden="true">IB Schools of Europe</div>
+
+      <div class="footer__base">
+        <span>© 2026 — An independent index</span>
+        <span>Burgas · Brussels · Vienna</span>
+        <span>Made with care</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================
+       SCRIPTS  (order matters: data → store → filters → render → main)
+  ======================================================== -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+          crossorigin=""></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/filters.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>

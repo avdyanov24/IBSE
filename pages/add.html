@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add a School — IB Schools of Europe</title>
+  <meta name="description" content="Add a new International Baccalaureate school to the European directory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav solid" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="../index.html" class="nav__brand" aria-label="IB Schools of Europe — home">
+      <b>IB Schools</b><span>of Europe</span>
+    </a>
+    <button class="nav__burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav__links" id="nav-links">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#schools">Schools</a>
+      <a href="about.html">Story</a>
+      <a href="add.html" aria-current="page">Add School</a>
+    </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main>
+    <section class="form-page" aria-labelledby="form-heading">
+      <div class="wrap form-page__inner">
+
+        <!-- sticky sidebar header -->
+        <div class="form-page__header">
+          <span class="eyebrow" id="form-eyebrow">Add a school</span>
+          <h1 class="display" id="form-heading">Share your school.</h1>
+          <p>
+            Fill in the details below to add a new IB school to the directory.
+            Fields marked <strong>*</strong> are required.
+          </p>
+          <p style="margin-top:14px; font-size:14px; color:var(--ink-faint)">
+            Only schools you add can be edited or deleted. Seeded schools are read-only.
+          </p>
+        </div>
+
+        <!-- form -->
+        <form class="school-form" id="school-form" novalidate aria-label="Add or edit school">
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="f-name">School name *</label>
+            <input
+              type="text" id="f-name" name="name"
+              placeholder="e.g. Copenhagen Nord School"
+              required minlength="3" autocomplete="organization"
+            />
+            <p class="form-error" id="err-name" aria-live="polite" role="alert"></p>
+          </div>
+
+          <!-- City -->
+          <div class="form-group">
+            <label for="f-city">City *</label>
+            <input
+              type="text" id="f-city" name="city"
+              placeholder="e.g. Copenhagen"
+              required autocomplete="address-level2"
+            />
+            <p class="form-error" id="err-city" aria-live="polite" role="alert"></p>
+          </div>
+
+          <!-- Country -->
+          <div class="form-group">
+            <label for="f-country">Country *</label>
+            <input
+              type="text" id="f-country" name="country"
+              placeholder="e.g. Denmark"
+              required autocomplete="country-name"
+            />
+            <p class="form-error" id="err-country" aria-live="polite" role="alert"></p>
+          </div>
+
+          <!-- Year -->
+          <div class="form-group">
+            <label for="f-year">Year IB authorized *</label>
+            <input
+              type="number" id="f-year" name="yearAuthorized"
+              placeholder="e.g. 2010"
+              min="1968" max="2026" step="1" required
+            />
+            <p class="form-error" id="err-year" aria-live="polite" role="alert"></p>
+          </div>
+
+          <hr class="form-divider" />
+
+          <!-- Type -->
+          <div class="form-group">
+            <span class="ctrl__label" id="type-lbl">School type *</span>
+            <div class="form-radios" role="group" aria-labelledby="type-lbl">
+              <label class="radio-label">
+                <input type="radio" name="type" value="public" required />
+                Public
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="type" value="private" />
+                Private
+              </label>
+            </div>
+            <p class="form-error" id="err-type" aria-live="polite" role="alert"></p>
+          </div>
+
+          <!-- Language -->
+          <div class="form-group">
+            <label for="f-language">Language of instruction *</label>
+            <input
+              type="text" id="f-language" name="language"
+              placeholder="e.g. English"
+              required
+            />
+            <p class="form-error" id="err-language" aria-live="polite" role="alert"></p>
+          </div>
+
+          <hr class="form-divider" />
+
+          <!-- Programmes -->
+          <div class="form-group">
+            <span class="ctrl__label" id="prog-lbl">IB programmes offered *</span>
+            <div class="form-checkboxes" role="group" aria-labelledby="prog-lbl">
+              <label class="checkbox-label">
+                <input type="checkbox" name="programmes" value="PYP" />
+                <span class="badge badge--prog">PYP</span>
+                Primary Years Programme (ages 3–12)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="programmes" value="MYP" />
+                <span class="badge badge--prog">MYP</span>
+                Middle Years Programme (ages 11–16)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="programmes" value="DP" />
+                <span class="badge badge--prog">DP</span>
+                Diploma Programme (ages 16–19)
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" name="programmes" value="CP" />
+                <span class="badge badge--prog">CP</span>
+                Career-related Programme (ages 16–19)
+              </label>
+            </div>
+            <p class="form-error" id="err-programmes" aria-live="polite" role="alert"></p>
+          </div>
+
+          <hr class="form-divider" />
+
+          <!-- Description -->
+          <div class="form-group">
+            <label for="f-description">Short description <span style="font-style:italic;color:var(--ink-faint)">(optional)</span></label>
+            <textarea
+              id="f-description" name="description"
+              rows="4"
+              placeholder="A brief description of the school — its history, campus, or what makes it distinctive. Max 300 characters."
+              maxlength="300"
+            ></textarea>
+            <div class="form-hint">
+              <span id="desc-count">0</span> / 300 characters
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn--primary" id="submit-btn">Add school</button>
+            <a href="../index.html" class="btn btn--outline">Cancel</a>
+          </div>
+
+          <!-- Global status -->
+          <div id="form-status" class="status-msg" role="alert" aria-live="assertive" hidden></div>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__wordmark" aria-hidden="true">IB Schools of Europe</div>
+      <div class="footer__base">
+        <span>© 2026 — An independent index</span>
+        <a href="../index.html">Back to directory</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script>
+    /* --------------------------------------------------------
+       Add / Edit page logic
+    -------------------------------------------------------- */
+    (function () {
+      var params  = new URLSearchParams(location.search);
+      var editId  = params.get('id');
+      var isEdit  = Boolean(editId && editId.trim());
+
+      var form    = document.getElementById('school-form');
+      var statusEl = document.getElementById('form-status');
+      var submitBtn = document.getElementById('submit-btn');
+      var TODAY_YEAR = new Date().getFullYear();
+
+      /* ---- Switch to edit mode -------------------------------- */
+      if (isEdit) {
+        var school = getSchoolById(editId);
+
+        if (!school || !school.userAdded) {
+          form.innerHTML = '<p class="form-error" style="font-size:16px">This school cannot be edited — only schools you have added can be modified.</p><div style="margin-top:22px"><a href="../index.html" class="btn btn--outline">Back to directory</a></div>';
+        } else {
+          document.title = 'Edit School — IB Schools of Europe';
+          document.getElementById('form-eyebrow').textContent = 'Edit school';
+          document.getElementById('form-heading').textContent = 'Update the details.';
+          submitBtn.textContent = 'Save changes';
+
+          document.getElementById('f-name').value     = school.name;
+          document.getElementById('f-city').value     = school.city;
+          document.getElementById('f-country').value  = school.country;
+          document.getElementById('f-year').value     = school.yearAuthorized;
+          document.getElementById('f-language').value = school.language || '';
+          document.getElementById('f-description').value = school.description || '';
+          document.getElementById('desc-count').textContent = (school.description || '').length;
+
+          var typeRadio = form.querySelector('input[name="type"][value="' + school.type + '"]');
+          if (typeRadio) typeRadio.checked = true;
+
+          form.querySelectorAll('input[name="programmes"]').forEach(function (cb) {
+            cb.checked = school.programmes.indexOf(cb.value) !== -1;
+          });
+        }
+      }
+
+      /* ---- Description counter ------------------------------- */
+      var descField = document.getElementById('f-description');
+      var descCount = document.getElementById('desc-count');
+      if (descField && descCount) {
+        descField.addEventListener('input', function () {
+          descCount.textContent = descField.value.length;
+        });
+      }
+
+      /* ---- Helpers ------------------------------------------- */
+      function showFieldError(id, msg) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = msg;
+      }
+      function clearFieldError(id) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = '';
+      }
+      function markInvalid(fieldId, invalid) {
+        var el = document.getElementById(fieldId);
+        if (el) {
+          if (invalid) el.classList.add('invalid');
+          else         el.classList.remove('invalid');
+        }
+      }
+      function showStatus(msg, type) {
+        statusEl.textContent = msg;
+        statusEl.className = 'status-msg status-msg--' + (type || 'success');
+        statusEl.hidden = false;
+        statusEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      /* ---- Validation ---------------------------------------- */
+      function validate() {
+        var ok   = true;
+        var name = document.getElementById('f-name').value.trim();
+        var city = document.getElementById('f-city').value.trim();
+        var country = document.getElementById('f-country').value.trim();
+        var yearRaw = document.getElementById('f-year').value.trim();
+        var language = document.getElementById('f-language').value.trim();
+        var typeEl = form.querySelector('input[name="type"]:checked');
+        var programmes = Array.from(form.querySelectorAll('input[name="programmes"]:checked')).map(function (c) { return c.value; });
+
+        /* name */
+        if (!name) {
+          showFieldError('err-name', 'School name is required.');
+          markInvalid('f-name', true); ok = false;
+        } else if (name.length < 3) {
+          showFieldError('err-name', 'Name must be at least 3 characters.');
+          markInvalid('f-name', true); ok = false;
+        } else {
+          clearFieldError('err-name'); markInvalid('f-name', false);
+        }
+
+        /* city */
+        if (!city) {
+          showFieldError('err-city', 'City is required.');
+          markInvalid('f-city', true); ok = false;
+        } else {
+          clearFieldError('err-city'); markInvalid('f-city', false);
+        }
+
+        /* country */
+        if (!country) {
+          showFieldError('err-country', 'Country is required.');
+          markInvalid('f-country', true); ok = false;
+        } else {
+          clearFieldError('err-country'); markInvalid('f-country', false);
+        }
+
+        /* year */
+        var yearNum = parseInt(yearRaw, 10);
+        if (!yearRaw || isNaN(yearNum) || yearNum < 1968 || yearNum > TODAY_YEAR) {
+          showFieldError('err-year', 'Enter a valid year between 1968 and ' + TODAY_YEAR + '.');
+          markInvalid('f-year', true); ok = false;
+        } else {
+          clearFieldError('err-year'); markInvalid('f-year', false);
+        }
+
+        /* type */
+        if (!typeEl) {
+          showFieldError('err-type', 'Please select a school type (public or private).');
+          ok = false;
+        } else {
+          clearFieldError('err-type');
+        }
+
+        /* language */
+        if (!language) {
+          showFieldError('err-language', 'Language of instruction is required.');
+          markInvalid('f-language', true); ok = false;
+        } else {
+          clearFieldError('err-language'); markInvalid('f-language', false);
+        }
+
+        /* programmes */
+        if (programmes.length === 0) {
+          showFieldError('err-programmes', 'Select at least one IB programme.');
+          ok = false;
+        } else {
+          clearFieldError('err-programmes');
+        }
+
+        return ok ? {
+          name:           name,
+          city:           city,
+          country:        country,
+          yearAuthorized: yearNum,
+          type:           typeEl.value,
+          language:       language,
+          programmes:     programmes,
+          description:    document.getElementById('f-description').value.trim(),
+        } : null;
+      }
+
+      /* ---- Submit -------------------------------------------- */
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var data = validate();
+
+          if (!data) {
+            showStatus('Please fix the errors above before continuing.', 'error');
+            return;
+          }
+
+          if (isEdit) {
+            var updated = updateSchool(editId, data);
+            if (!updated) {
+              showStatus('Could not update — school not found.', 'error');
+              return;
+            }
+            showStatus('School updated successfully!', 'success');
+            setTimeout(function () {
+              location.href = 'details.html?id=' + encodeURIComponent(editId);
+            }, 1100);
+          } else {
+            var added = addSchool(data);
+            showStatus('School added to the directory!', 'success');
+            setTimeout(function () {
+              location.href = '../index.html?added=1';
+            }, 1100);
+          }
+        });
+      }
+
+      /* ---- Mobile nav --------------------------------------- */
+      var burger = document.getElementById('nav-burger');
+      var navLinks = document.getElementById('nav-links');
+      if (burger && navLinks) {
+        burger.addEventListener('click', function () {
+          var open = navLinks.classList.toggle('open');
+          burger.classList.toggle('open', open);
+          burger.setAttribute('aria-expanded', String(open));
+        });
+      }
+    }());
+  </script>
+</body>
+</html>
