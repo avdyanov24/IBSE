@@ -1,0 +1,133 @@
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card { cursor: pointer; }
+.cardOffset { padding-top: clamp(40px, 6vh, 96px); }
+
+.cardMedia {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(20,20,20,0.05);
+  margin-bottom: 20px;
+}
+.cardImg {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1200ms cubic-bezier(.22,1,.36,1);
+}
+.card:hover .cardImg { transform: scale(1.04); }
+
+.cardMediaHover {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0);
+  transition: background 0.3s;
+  pointer-events: none;
+}
+.card:hover .cardMediaHover { background: rgba(0,0,0,0.05); }
+
+.cardFav {
+  position: absolute; top: 14px; right: 14px; z-index: 2;
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.5);
+  background: transparent;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+.cardFav:hover, .cardFav.isFav { background: #fff; color: var(--ink); }
+
+.cardHoverBar {
+  position: absolute; bottom: 14px; left: 14px; right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.card:hover .cardHoverBar { opacity: 1; transform: none; pointer-events: auto; }
+
+.cardHoverIndex {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.9);
+}
+.cardHoverBtns { display: flex; gap: 6px; }
+.cardHoverBtn {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border: 0; cursor: pointer;
+  transition: background 0.15s;
+}
+.cardHoverBtnEdit { background: rgba(255,255,255,0.9); color: var(--ink); }
+.cardHoverBtnEdit:hover { background: #fff; }
+.cardHoverBtnDelete { background: rgba(20,20,20,0.8); color: #fff; }
+.cardHoverBtnDelete:hover { background: var(--ink); }
+
+.cardBody { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.cardText { min-width: 0; }
+.cardName {
+  font-family: var(--serif);
+  font-size: clamp(19px, 2vw, 27px);
+  line-height: 1.1;
+  margin-bottom: 7px;
+  transition: color 0.2s;
+}
+.card:hover .cardName { color: var(--accent); }
+.cardMeta {
+  font-family: var(--mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(20,20,20,0.5);
+  line-height: 1.4;
+}
+.cardProgs {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  justify-content: flex-end; flex-shrink: 0; max-width: 120px;
+}
+.progBadge {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.08em;
+  padding: 3px 8px;
+  background: rgba(20,20,20,0.06);
+}
+
+/* ---- Empty State ---------------------------------------- */
+.emptyState {
+  padding: clamp(80px, 15vh, 192px) 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+}
+.emptyState[hidden] { display: none; }
+.emptyStateText {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 3vw, 34px);
+  color: rgba(20,20,20,0.5);
+  margin-bottom: 20px;
+}
+.emptyStateReset {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  background: none; border: 0;
+  border-bottom: 1px solid rgba(20,20,20,0.4);
+  padding-bottom: 3px;
+  cursor: pointer; color: var(--ink);
+  transition: color 0.2s, border-color 0.2s;
+}
+.emptyStateReset:hover { color: var(--accent); border-color: var(--accent); }

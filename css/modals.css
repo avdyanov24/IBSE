@@ -1,0 +1,162 @@
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modalOverlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(20,20,20,0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.modalOverlay[hidden] { display: none; }
+@media (min-width: 768px) { .modalOverlay { align-items: center; } }
+
+.modalBackdrop { position: absolute; inset: 0; cursor: default; }
+
+.modalPanel {
+  position: relative;
+  background: var(--canvas);
+  width: 100%;
+  overflow-y: auto;
+  max-height: 95svh;
+}
+@media (min-width: 768px) {
+  .modalPanel {
+    max-width: 640px;
+    max-height: 88vh;
+    margin: 48px 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+  }
+}
+
+.modalInner { padding: clamp(28px, 4vh, 52px) clamp(22px, 4vw, 48px); }
+
+.modalHeader {
+  display: flex; justify-content: space-between;
+  align-items: flex-start; margin-bottom: 36px;
+}
+.modalEyebrow {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.3em;
+  color: var(--accent); margin-bottom: 10px;
+}
+.modalTitle { font-family: var(--serif); font-size: clamp(24px, 3vw, 36px); }
+.modalClose {
+  font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  background: none; border: 0; cursor: pointer;
+  color: rgba(20,20,20,0.6); flex-shrink: 0;
+  margin-left: 14px; transition: color 0.2s;
+}
+.modalClose:hover { color: var(--ink); }
+
+/* ---- Form Fields ---------------------------------------- */
+.formField { margin-bottom: 28px; }
+.formFieldRow {
+  display: grid; grid-template-columns: 1fr;
+  gap: 22px; margin-bottom: 28px;
+}
+@media (min-width: 480px) { .formFieldRow { grid-template-columns: 1fr 1fr; } }
+
+.fieldLabel {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.25em;
+  color: rgba(20,20,20,0.5); display: block; margin-bottom: 4px;
+}
+.fieldInput {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(20,20,20,0.2);
+  padding: 7px 0 10px;
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 21px);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.fieldInput:focus { border-bottom-color: var(--accent); }
+.fieldInput.invalid { border-bottom-color: #c0392b; }
+.fieldError {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: #c0392b; margin-top: 5px; min-height: 15px;
+}
+
+.toggleGroup { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 8px; }
+.toggleBtn {
+  font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 6px 14px;
+  border: 1px solid rgba(20,20,20,0.15);
+  background: transparent; color: rgba(20,20,20,0.7);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.toggleBtn:hover { border-color: rgba(20,20,20,0.4); }
+.toggleBtn.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+
+.modalFooter {
+  display: flex; justify-content: flex-end;
+  gap: 10px; padding-top: 24px;
+  border-top: 1px solid var(--border); margin-top: 8px;
+}
+.btnCancel {
+  font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 10px 20px;
+  border: 1px solid rgba(20,20,20,0.15);
+  background: transparent; color: var(--ink);
+  cursor: pointer; transition: border-color 0.2s;
+}
+.btnCancel:hover { border-color: rgba(20,20,20,0.4); }
+.btnSubmit {
+  font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 10px 20px;
+  background: var(--ink); color: var(--canvas);
+  border: 0; cursor: pointer; transition: background 0.2s;
+}
+.btnSubmit:hover { background: var(--accent); }
+
+/* ---- Delete Confirm ------------------------------------- */
+.confirmPanel {
+  position: relative;
+  background: var(--canvas);
+  max-width: 440px; width: 92%;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 80px rgba(0,0,0,0.2);
+  padding: clamp(28px, 4vw, 40px);
+}
+.confirmEyebrow {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.3em;
+  color: var(--accent); margin-bottom: 10px;
+}
+.confirmTitle { font-family: var(--serif); font-size: clamp(20px, 2.5vw, 26px); margin-bottom: 10px; }
+.confirmBody {
+  font-family: var(--sans); font-size: 14px;
+  color: rgba(20,20,20,0.6); line-height: 1.55; margin-bottom: 28px;
+}
+.confirmActions { display: flex; justify-content: flex-end; gap: 10px; }
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+.toast {
+  position: fixed;
+  bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: var(--canvas);
+  font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 12px 22px;
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(.22,1,.36,1), opacity 0.4s;
+  z-index: 200; white-space: nowrap; pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toastError { background: #c0392b; }
