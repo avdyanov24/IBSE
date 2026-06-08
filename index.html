@@ -7,7 +7,7 @@
   <meta name="description" content="A curated directory of International Baccalaureate schools across Europe, starting with the first public IB school in Bulgaria." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <!-- Leaflet — before our stylesheet so our overrides win -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
@@ -45,16 +45,20 @@
   <!-- HERO -->
   <section id="home" class="hero">
     <div class="heroImgWrap" aria-hidden="true">
-      <img src="images/homepagepgkpi.jpeg" alt="PGKPI Burgas — the Vocational School of Computer Programming and Innovations" />
+      <img src="images/homepagepgkpi.png" alt="PGKPI — the Professional Gymnasium of Computer Programming and Innovations, Burgas, Bulgaria, the first public IB school in Bulgaria" />
     </div>
     <div class="heroScrimTop" aria-hidden="true"></div>
     <div class="heroScrimLeft" aria-hidden="true"></div>
     <div class="heroScrimBottom" aria-hidden="true"></div>
 
     <div class="heroContent">
-      <p class="heroEyebrow">Vol. I &nbsp;/&nbsp; Burgas &nbsp;/&nbsp; PGKPI &nbsp;/&nbsp; Est. 2018</p>
-      <h1 class="heroTitle">A programmer's<br><em>gymnasium by the sea.</em></h1>
-      <p class="heroBody">On the Bulgarian Black Sea coast, the Professional Gymnasium of Computer Programming and Innovations trains the country's next generation of software engineers — pairing state secondary education with the IB Career-related Programme.</p>
+      <p class="heroEyebrow">Bulgaria's first public IB school &nbsp;&middot;&nbsp; Burgas &nbsp;&middot;&nbsp; PGKPI</p>
+      <h1 class="heroTitle">A programmer's gymnasium<br><em>by the sea.</em></h1>
+      <p class="heroBody">On the Black Sea coast, PGKPI trains Bulgaria's next generation of engineers — pairing public secondary education with the IB Career-related Programme. This directory is their archive.</p>
+      <div class="heroActions">
+        <a href="#schools" class="heroCta">Explore the archive <span aria-hidden="true">&darr;</span></a>
+        <a href="pages/about.html" class="heroCtaSecondary">Our story <span aria-hidden="true">&rarr;</span></a>
+      </div>
     </div>
 
     <div class="heroScroll" aria-hidden="true">Scroll — Explore the archive</div>
@@ -71,6 +75,7 @@
       <div class="storyRight">
         <p class="storyLead">The International Baccalaureate in Europe is more than a curriculum &mdash; it is an architectural approach to the mind. From the cloisters of Oxford to the brutalist wings of Berlin, these institutions are the physical manifestations of critical thinking and cross-cultural dialogue.</p>
         <p class="storyBody">This directory curates the institutions reshaping that continent: from century-old private colleges in Switzerland to brand-new public schools quietly authorising their first Diploma cohorts. Browse, search, and add what you discover.</p>
+        <a href="pages/about.html" class="storyReadMore">Read the full story <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
 
@@ -87,7 +92,6 @@
            role="application" aria-label="Interactive map of IB schools across Europe"></div>
       <div class="mapLegend" aria-hidden="true">
         <span><i></i> IB school</span>
-        <span><i class="featured"></i> PGKPI Burgas — first public IB school in Bulgaria</span>
       </div>
     </section>
 
@@ -190,15 +194,15 @@
       </nav>
       <div class="footerInfo">
         <div class="footerInfoRow">
-          <span class="footerInfoLabel">L</span>
+          <span class="footerInfoLabel" aria-label="Location">L</span>
           <span>Burgas, Bulgaria</span>
         </div>
         <div class="footerInfoRow">
-          <span class="footerInfoLabel">S</span>
+          <span class="footerInfoLabel" aria-label="School">S</span>
           <span>PGKPI &mdash; first public IB school in Bulgaria</span>
         </div>
         <div class="footerInfoRow">
-          <span class="footerInfoLabel">C</span>
+          <span class="footerInfoLabel" aria-label="Contact">C</span>
           <a href="pages/about.html">Read the story &rarr;</a>
         </div>
       </div>

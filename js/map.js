@@ -126,5 +126,53 @@
     setTimeout(function () { map.invalidateSize(); }, 200);
   }
 
+  function initSingleSchoolMap(elementId, school) {
+    var host = document.getElementById(elementId);
+    if (!host) return;
+
+    if (typeof L === 'undefined') {
+      host.innerHTML = '<p style="padding:28px;text-align:center;opacity:.5">Map unavailable.</p>';
+      return;
+    }
+
+    var ll = coordsFor(school);
+    if (!ll) {
+      host.innerHTML = '<p style="padding:28px;text-align:center;opacity:.5">Location not available.</p>';
+      return;
+    }
+
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    var map = L.map(host, {
+      center: ll,
+      zoom: 14,
+      zoomControl: true,
+      scrollWheelZoom: false,
+      fadeAnimation:       !reduce,
+      zoomAnimation:       !reduce,
+      markerZoomAnimation: !reduce
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      subdomains: 'abcd',
+      maxZoom: 18,
+      attribution:
+        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> ' +
+        'contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+
+    L.marker(ll, {
+      icon: markerIcon(school.featured),
+      title: school.name,
+      riseOnHover: true
+    }).addTo(map).bindPopup(popupHtml(school)).openPopup();
+
+    map.on('click',    function () { map.scrollWheelZoom.enable(); });
+    map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
+
+    setTimeout(function () { map.invalidateSize(); }, 200);
+  }
+
   window.initSchoolsMap = initSchoolsMap;
+  window.initSingleSchoolMap = initSingleSchoolMap;
 }());

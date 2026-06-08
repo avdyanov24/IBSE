@@ -10,10 +10,20 @@
 
   --serif: "Cormorant Garamond", ui-serif, Georgia, serif;
   --sans:  "Inter", ui-sans-serif, system-ui, sans-serif;
-  --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --mono:  "IBM Plex Mono", ui-monospace, "Courier New", monospace;
 
-  --px: clamp(24px, 5vw, 96px);
+  --px:   clamp(24px, 5vw, 96px);
   --navH: clamp(110px, calc(86px + 3vw), 120px);
+
+  /* Spacing scale — multiples of a 6px base unit */
+  --sp-1: 6px;
+  --sp-2: 12px;
+  --sp-3: 18px;
+  --sp-4: 24px;
+  --sp-5: 36px;
+  --sp-6: 48px;
+  --sp-7: 72px;
+  --sp-8: 96px;
 }
 
 /* ---- reset ----------------------------------------------- */
@@ -31,6 +41,14 @@ a     { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 ul, ol { list-style: none; }
 ::selection { background: var(--accent); color: #fff; }
+
+/* Global keyboard focus ring — editorial square, uses accent */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+/* Don't show ring for pointer/mouse */
+*:focus:not(:focus-visible) { outline: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

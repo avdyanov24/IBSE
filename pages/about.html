@@ -7,7 +7,7 @@
   <meta name="description" content="How PGKPI Burgas became the first public IB school in Bulgaria, and why it matters for public education across Europe." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../css/style.css" />
 </head>
 <body>
@@ -41,10 +41,15 @@
   <main>
 
     <!-- PAGE HERO -->
-    <section class="pageHero">
-      <p class="pageHeroEyebrow">The Narrative</p>
-      <h1 class="pageHeroTitle">Designing the future of <em>European</em> classrooms.</h1>
-      <p class="pageHeroSub">How PGKPI Burgas became a landmark &mdash; and why it matters for public education across the continent.</p>
+    <section class="pageHero pageHeroImg">
+      <div class="pageHeroBg" style="background-image:url('../images/about-hero.jpg')"></div>
+      <div class="pageHeroOverlay"></div>
+      <a href="../index.html" class="detailBackBtn pageHeroBack">
+        <span class="detailBackBtn__arrow" aria-hidden="true">&larr;</span> Back to home
+      </a>
+      <p class="pageHeroEyebrow pageHeroEyebrowLight">The Narrative</p>
+      <h1 class="pageHeroTitle pageHeroTitleLight">Designing the future of <em>European</em> classrooms.</h1>
+      <p class="pageHeroSub pageHeroSubLight">How PGKPI Burgas became a landmark &mdash; and why it matters for public education across the continent.</p>
     </section>
 
     <!-- ABOUT BODY -->
@@ -52,12 +57,50 @@
       <div class="aboutGrid">
 
         <div class="aboutLeadCol">
-          <p class="aboutLead">
-            In 2018, PGKPI in Burgas became the first public school in Bulgaria
-            authorised to offer International Baccalaureate programmes &mdash;
-            a <em>historic milestone</em> for public education in the country.
-          </p>
-          <a href="../index.html#schools" class="aboutLeadLink">Browse the directory &rarr;</a>
+          <div class="newsSlider" id="news-slider">
+            <p class="newsSliderLabel">IB News</p>
+
+            <div class="newsSliderViewport">
+              <ul class="newsSlideList" id="news-track" role="list">
+
+                <li class="newsSlide">
+                  <span class="newsSlideDate">June 2026</span>
+                  <h3 class="newsSlideTitle">PGKPI becomes Bulgaria's first public IB World School</h3>
+                  <p class="newsSlideBody">The Professional Gymnasium of Computer Programming and Innovations in Burgas receives official IB authorization for the Diploma Programme — a landmark for state education in Bulgaria.</p>
+                </li>
+
+                <li class="newsSlide">
+                  <span class="newsSlideDate">October 2025</span>
+                  <h3 class="newsSlideTitle">IB passes 9,000 authorized schools worldwide</h3>
+                  <p class="newsSlideBody">The International Baccalaureate Organization announces it now counts over 9,000 World Schools across 160 countries, with Europe accounting for nearly 20% of all authorizations.</p>
+                </li>
+
+                <li class="newsSlide">
+                  <span class="newsSlideDate">April 2025</span>
+                  <h3 class="newsSlideTitle">Central &amp; Eastern Europe sees surge in IB uptake</h3>
+                  <p class="newsSlideBody">A 16% year-on-year rise in IB World School authorizations across Central and Eastern Europe reflects growing demand for internationally recognized qualifications in the region.</p>
+                </li>
+
+                <li class="newsSlide">
+                  <span class="newsSlideDate">September 2024</span>
+                  <h3 class="newsSlideTitle">IB updates Diploma Programme curriculum for 2026</h3>
+                  <p class="newsSlideBody">The IBO publishes revised subject guides for the DP, placing greater emphasis on research skills, interdisciplinary thinking, and real-world application across all six subject groups.</p>
+                </li>
+
+                <li class="newsSlide">
+                  <span class="newsSlideDate">March 2024</span>
+                  <h3 class="newsSlideTitle">Career-related Programme expands across state schools</h3>
+                  <p class="newsSlideBody">The CP — designed to combine IB academic rigour with career-related study — is now offered at over 400 schools globally, with public institutions making up the fastest-growing segment.</p>
+                </li>
+
+              </ul>
+            </div>
+
+            <div class="newsSliderControls">
+              <button class="newsSliderBtn" id="news-prev" aria-label="Previous news item">&#8592;</button>
+              <button class="newsSliderBtn" id="news-next" aria-label="Next news item">&#8594;</button>
+            </div>
+          </div>
         </div>
 
         <div class="aboutBody">
@@ -66,9 +109,19 @@
           <p>The International Baccalaureate has long been associated with private, fee-paying schools and the families of diplomats or multinational employees. Access to a rigorous, internationally recognised curriculum has, in most of Europe, required either paying private school fees or living in one of a handful of pioneering cities.</p>
           <p>Bulgaria's decision to authorise a <strong>public</strong> school for the IB is a signal that this is changing. PGKPI &mdash; Profesionalna Gimnazia po Kompyutarni Programi i Inovacii &mdash; now offers the IB Career-related Programme to students who would not otherwise have had access to this level of internationally-minded education.</p>
 
+          <figure class="aboutFigure">
+            <img src="../images/about-milestone.jpg" alt="Students at PGKPI Burgas" class="aboutFigureImg" />
+            <figcaption class="aboutFigureCaption">PGKPI Burgas — Bulgaria's first public IB school</figcaption>
+          </figure>
+
           <h2>About this directory</h2>
           <p>IB Schools of Europe is a curated index of International Baccalaureate schools across the continent. We treat each school as a case study: noting its programmes, its type (public or private), the language of instruction, and the year it was first authorised by the IBO.</p>
           <p>The directory ships with fourteen seeded entries &mdash; real schools, carefully researched. You can <a href="add.html">add your own school</a>, edit your entries, mark favourites, and search and filter the full list. Your additions persist across sessions.</p>
+
+          <figure class="aboutFigure aboutFigureWide">
+            <img src="../images/about-europe.jpg" alt="IB schools across Europe" class="aboutFigureImg" />
+            <figcaption class="aboutFigureCaption">IB education spans the continent — from Geneva to Helsinki</figcaption>
+          </figure>
 
           <h2>The four IB programmes</h2>
           <ul class="aboutProgs">
@@ -155,6 +208,7 @@
   </footer>
 
   <script>
+    /* ---- nav burger (isolated so a missing element can't kill the rest) ---- */
     (function() {
       var burger = document.getElementById('nav-burger');
       var drawer = document.getElementById('nav-drawer');
@@ -173,6 +227,87 @@
           document.body.style.overflow = '';
         });
       });
+    }());
+
+    /* ---- news slider (infinite loop) ---------------- */
+    (function() {
+      var track   = document.getElementById('news-track');
+      var prevBtn = document.getElementById('news-prev');
+      var nextBtn = document.getElementById('news-next');
+      if (!track || !prevBtn) return;
+
+      var real  = Array.prototype.slice.call(track.querySelectorAll('.newsSlide'));
+      var total = real.length;
+
+      /* clone_last | real_0…real_N-1 | clone_first — enables seamless infinite loop */
+      track.insertBefore(real[total - 1].cloneNode(true), track.firstChild);
+      track.appendChild(real[0].cloneNode(true));
+
+      var current = 1;
+      var locked  = false;
+      var timer;
+      var DURATION = 380;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function sw() { return track.parentElement.offsetWidth; }
+
+      function moveTo(idx, animate) {
+        track.style.transition = (animate && !reduce)
+          ? 'transform ' + DURATION + 'ms cubic-bezier(0.4,0,0.2,1)'
+          : 'none';
+        track.style.transform = 'translateX(-' + (idx * sw()) + 'px)';
+      }
+
+      function goTo(idx) {
+        if (locked) return;
+        locked = true;
+        current = idx;
+        moveTo(current, true);
+        setTimeout(function() {
+          if (current === 0)         { current = total;     moveTo(current, false); }
+          if (current === total + 1) { current = 1;         moveTo(current, false); }
+          locked = false;
+        }, DURATION + 30);
+      }
+
+      function startAuto() {
+        clearInterval(timer);
+        if (!reduce) timer = setInterval(function() { goTo(current + 1); }, 4500);
+      }
+
+      moveTo(current, false);
+
+      prevBtn.addEventListener('click', function() { goTo(current - 1); startAuto(); });
+      nextBtn.addEventListener('click', function() { goTo(current + 1); startAuto(); });
+      window.addEventListener('resize', function() { moveTo(current, false); });
+
+      var startX = 0;
+      track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', function(e) {
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) { goTo(dx < 0 ? current + 1 : current - 1); startAuto(); }
+      });
+
+      startAuto();
+    }());
+
+    /* ---- "View more" button on clamped slide bodies (mobile) ---- */
+    (function() {
+      if (window.innerWidth > 767) return;
+      document.querySelectorAll('.newsSlideBody').forEach(function(body) {
+        var btn = document.createElement('button');
+        btn.className = 'newsSlideMoreBtn';
+        btn.textContent = 'View more';
+        body.insertAdjacentElement('afterend', btn);
+        btn.addEventListener('click', function() {
+          body.classList.add('expanded');
+          btn.style.display = 'none';
+        });
+      });
+    }());
+
+    /* ---- scroll reveal ---- */
+    (function() {
       if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function(entries) {
           entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });

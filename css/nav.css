@@ -48,6 +48,11 @@
 }
 .navLinks a { transition: opacity 0.2s; }
 .navLinks a:hover { opacity: 0.5; }
+.navLinks a:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 5px;
+  opacity: 1;
+}
 
 .navBurger {
   display: none;

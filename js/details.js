@@ -40,6 +40,30 @@
     return '../' + url;
   }
 
+  /* ---- programme metadata ----------------------------- */
+  var PROG_INFO = {
+    PYP: {
+      full: 'Primary Years Programme',
+      ages: 'Ages 3–12',
+      desc: 'An inquiry-based framework that nurtures curiosity and develops foundational academic skills alongside social and emotional growth — designed for young learners across all cultures.'
+    },
+    MYP: {
+      full: 'Middle Years Programme',
+      ages: 'Ages 11–16',
+      desc: 'Encourages students to make practical connections between their studies and the real world. Spans eight subject groups and builds critical, reflective thinking over five years.'
+    },
+    DP: {
+      full: 'Diploma Programme',
+      ages: 'Ages 16–19',
+      desc: 'A rigorous pre-university course recognized by leading universities worldwide. Students study six subjects across groups, plus Theory of Knowledge, an Extended Essay, and CAS activities.'
+    },
+    CP: {
+      full: 'Career-related Programme',
+      ages: 'Ages 16–19',
+      desc: 'Combines IB Diploma courses with career-related studies, developing practical skills alongside academic rigour — preparing students for further education, employment, and lifelong learning.'
+    }
+  };
+
   /* ---- load school ----------------------------------- */
   var params = new URLSearchParams(location.search);
   var id     = params.get('id') || '';
@@ -51,7 +75,7 @@
     document.title = 'Not Found — IB Schools of Europe';
     root.innerHTML =
       '<section style="padding:clamp(120px,18vh,180px) clamp(24px,5vw,96px) 80px">' +
-        '<p style="font-family:\'JetBrains Mono\',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:#8b7e66;margin-bottom:14px">Not found</p>' +
+        '<p style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:#8b7e66;margin-bottom:14px">Not found</p>' +
         '<h1 style="font-family:\'Cormorant Garamond\',serif;font-size:clamp(32px,5vw,64px);line-height:1;margin-bottom:16px">School not found.</h1>' +
         '<p style="font-family:Inter,sans-serif;font-size:15px;color:rgba(20,20,20,.6);margin-bottom:28px">The school you\'re looking for doesn\'t exist or may have been deleted.</p>' +
         '<a href="../index.html" class="btnPrimary">Back to directory</a>' +
@@ -62,7 +86,7 @@
   /* ---- page title ------------------------------------ */
   document.title = school.name + ' — IB Schools of Europe';
 
-  /* ---- programme list -------------------------------- */
+  /* ---- programme list (header strip) ----------------- */
   var progStr = school.programmes.join(' &middot; ');
   var imgSrc  = resolveImg(school.imageUrl);
 
@@ -79,6 +103,44 @@
   /* ---- user badge ------------------------------------ */
   var userBadge = school.userAdded ? '<span class="detailUserBadge">Added by you</span>' : '';
 
+  /* ---- programme accordion HTML ---------------------- */
+  var progCards = school.programmes.map(function(code) {
+    var info = PROG_INFO[code] || { full: code, ages: '', desc: '' };
+    return '<div class="detailProgItem" tabindex="0" role="button" aria-expanded="false">' +
+      '<div class="detailProgItemHead">' +
+        '<span class="detailProgItemCode">' + esc(code) + '</span>' +
+        '<span class="detailProgItemFull">' + esc(info.full) + '</span>' +
+        (info.ages ? '<span class="detailProgItemAges">' + esc(info.ages) + '</span>' : '') +
+        '<span class="detailProgItemChevron" aria-hidden="true">+</span>' +
+      '</div>' +
+      '<div class="detailProgItemBody">' +
+        '<p class="detailProgItemDesc">' + esc(info.desc) + '</p>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+
+  /* ---- stat grid HTML -------------------------------- */
+  var yearsSince = new Date().getFullYear() - school.yearAuthorized;
+  var statGrid =
+    '<div class="detailStatGrid">' +
+      '<div class="detailStatCell">' +
+        '<span class="detailStatValue">' + esc(school.yearAuthorized) + '</span>' +
+        '<span class="detailStatLabel">IB since</span>' +
+      '</div>' +
+      '<div class="detailStatCell">' +
+        '<span class="detailStatValue">' + (yearsSince === 0 ? 'New' : esc(yearsSince)) + '</span>' +
+        '<span class="detailStatLabel">' + (yearsSince === 0 ? 'Just authorized' : 'Years authorized') + '</span>' +
+      '</div>' +
+      '<div class="detailStatCell">' +
+        '<span class="detailStatValue">' + esc(school.type === 'public' ? 'Public' : 'Private') + '</span>' +
+        '<span class="detailStatLabel">Type</span>' +
+      '</div>' +
+      '<div class="detailStatCell">' +
+        '<span class="detailStatValue">' + esc(school.language || '—') + '</span>' +
+        '<span class="detailStatLabel">Language</span>' +
+      '</div>' +
+    '</div>';
+
   /* ---- render ---------------------------------------- */
   root.innerHTML =
     '<section class="detailHero">' +
@@ -89,6 +151,12 @@
         '<h1 class="detailHeroName" id="detail-name">' + esc(school.name) + '</h1>' +
       '</div>' +
     '</section>' +
+
+    '<div class="detailBackBar">' +
+      '<a href="../index.html#schools" class="detailBackBtn">' +
+        '<span class="detailBackBtn__arrow" aria-hidden="true">&larr;</span> Back to directory' +
+      '</a>' +
+    '</div>' +
 
     '<section class="detailMetaStrip" aria-label="School details">' +
       '<div><p class="detailMetaLabel">Type</p><p class="detailMetaValue">' + esc(school.type === 'public' ? 'Public / State' : 'Private') + '</p></div>' +
@@ -108,12 +176,14 @@
       '<div class="detailMain">' +
         '<h2>An institution in profile.</h2>' +
         '<p class="detailDesc">' + esc(descText) + '</p>' +
-        '<dl class="detailDl">' +
-          '<div><dt class="detailDt">Country</dt><dd class="detailDd">' + esc(school.country) + '</dd></div>' +
-          '<div><dt class="detailDt">City</dt><dd class="detailDd">' + esc(school.city) + '</dd></div>' +
-          '<div><dt class="detailDt">Type</dt><dd class="detailDd">' + esc(school.type === 'public' ? 'Public' : 'Private') + '</dd></div>' +
-          '<div><dt class="detailDt">Authorised</dt><dd class="detailDd">' + esc(school.yearAuthorized) + '</dd></div>' +
-        '</dl>' +
+
+        '<div class="detailProgSection">' +
+          '<p class="detailProgSectionTitle">Programmes offered</p>' +
+          '<div class="detailProgList" role="list">' + progCards + '</div>' +
+        '</div>' +
+
+        statGrid +
+
         (school.userAdded
           ? '<div class="detailActions">' +
               '<a href="add.html?id=' + encodeURIComponent(school.id) + '" class="btnOutline">Edit school</a>' +
@@ -122,7 +192,30 @@
           : '') +
         '<a href="../index.html#schools" class="detailBackLink">&larr; Back to the index</a>' +
       '</div>' +
+    '</section>' +
+
+    '<section class="detailMapSection" aria-label="School location map">' +
+      '<span class="detailMapLabel">Location</span>' +
+      '<h2 class="detailMapTitle">' + esc(school.city) + ', ' + esc(school.country) + '</h2>' +
+      '<div id="detail-map" class="mapFrame" role="application" aria-label="Map showing location of ' + esc(school.name) + '"></div>' +
     '</section>';
+
+  /* ---- detail map ------------------------------------ */
+  if (typeof initSingleSchoolMap === 'function') {
+    initSingleSchoolMap('detail-map', school);
+  }
+
+  /* ---- programme accordion toggle ------------------- */
+  root.querySelectorAll('.detailProgItem').forEach(function(item) {
+    function toggle() {
+      var isOpen = item.classList.toggle('open');
+      item.setAttribute('aria-expanded', String(isOpen));
+    }
+    item.addEventListener('click', toggle);
+    item.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
 
   /* ---- favorite toggle ------------------------------ */
   var favBtn = document.getElementById('detail-fav');
