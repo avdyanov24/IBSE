@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add a School — IB Schools of Europe</title>
+  <meta name="description" content="Add a new International Baccalaureate school to the European directory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="../index.html" class="navBrand" aria-label="IB Schools of Europe — home">
+      <span class="navBrandSerif">IB Europe</span>
+      <span class="navBrandMono">Directory &amp; Archive</span>
+    </a>
+    <ul class="navLinks" role="list">
+      <li><a href="../index.html#home">Home</a></li>
+      <li><a href="../index.html#schools">Schools</a></li>
+      <li><a href="about.html">Story</a></li>
+      <li><a href="add.html" aria-current="page">Add School</a></li>
+    </ul>
+    <button class="navBurger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <nav class="navDrawer" id="nav-drawer" aria-label="Mobile navigation">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#schools">Schools</a>
+    <a href="about.html">Story</a>
+    <a href="add.html">Add a School</a>
+  </nav>
+
+  <main>
+    <section class="formPage" aria-labelledby="form-heading">
+      <div class="formPageGrid">
+
+        <div class="formPageSidebar">
+          <p class="pageHeroEyebrow" id="form-eyebrow">New entry</p>
+          <h1 id="form-heading">Add an institution.</h1>
+          <p>Fill in the details below to add a new IB school to the directory. Only schools you add can be edited or deleted.</p>
+        </div>
+
+        <form class="schoolForm" id="school-form" novalidate aria-labelledby="form-heading">
+
+          <div class="formField">
+            <label class="fieldLabel" for="f-name">School name *</label>
+            <input class="fieldInput" type="text" id="f-name" maxlength="120" placeholder="e.g. Copenhagen Nord School" autocomplete="organization" />
+            <p class="fieldError" id="err-name" role="alert"></p>
+          </div>
+
+          <div class="formFieldRow">
+            <div class="formField">
+              <label class="fieldLabel" for="f-city">City *</label>
+              <input class="fieldInput" type="text" id="f-city" maxlength="80" placeholder="e.g. Copenhagen" />
+              <p class="fieldError" id="err-city" role="alert"></p>
+            </div>
+            <div class="formField">
+              <label class="fieldLabel" for="f-country">Country *</label>
+              <input class="fieldInput" type="text" id="f-country" maxlength="80" placeholder="e.g. Denmark" />
+              <p class="fieldError" id="err-country" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="formField">
+            <span class="fieldLabel" id="prog-lbl">IB Programmes *</span>
+            <div class="toggleGroup" role="group" aria-labelledby="prog-lbl">
+              <button type="button" class="toggleBtn" data-prog="PYP">PYP</button>
+              <button type="button" class="toggleBtn" data-prog="MYP">MYP</button>
+              <button type="button" class="toggleBtn" data-prog="DP">DP</button>
+              <button type="button" class="toggleBtn" data-prog="CP">CP</button>
+            </div>
+            <p class="fieldError" id="err-programmes" role="alert"></p>
+          </div>
+
+          <hr class="formDivider" />
+
+          <div class="formFieldRow">
+            <div class="formField">
+              <span class="fieldLabel" id="type-lbl">School type *</span>
+              <div class="toggleGroup" role="group" aria-labelledby="type-lbl">
+                <button type="button" class="toggleBtn active" data-type="private">Private</button>
+                <button type="button" class="toggleBtn" data-type="public">Public</button>
+              </div>
+              <p class="fieldError" id="err-type" role="alert"></p>
+            </div>
+            <div class="formField">
+              <label class="fieldLabel" for="f-year">Year authorised *</label>
+              <input class="fieldInput" type="number" id="f-year" min="1968" max="2099" placeholder="e.g. 2010" />
+              <p class="fieldError" id="err-year" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="formField">
+            <label class="fieldLabel" for="f-language">Language of instruction *</label>
+            <input class="fieldInput" type="text" id="f-language" maxlength="80" placeholder="e.g. English" />
+            <p class="fieldError" id="err-language" role="alert"></p>
+          </div>
+
+          <hr class="formDivider" />
+
+          <div class="formField">
+            <label class="fieldLabel" for="f-imageurl">Image URL <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <input class="fieldInput" type="url" id="f-imageurl" maxlength="2048" placeholder="https://&hellip;" />
+            <p class="fieldError" id="err-imageurl" role="alert"></p>
+          </div>
+
+          <div class="formField">
+            <label class="fieldLabel" for="f-description">Description <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <textarea class="fieldInput" id="f-description" rows="3" maxlength="400" placeholder="A brief description of the school &mdash; its history, campus, or what makes it distinctive." style="resize:vertical"></textarea>
+            <p class="fieldError" id="err-description" role="alert"></p>
+          </div>
+
+          <div class="formActions">
+            <button type="submit" class="btnPrimary" id="submit-btn">Add school</button>
+            <a href="../index.html" class="btnOutline">Cancel</a>
+          </div>
+
+          <div class="formStatus" id="form-status" role="alert"></div>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+
+    <div class="footerBody">
+      <div class="footerCta">
+        <p class="footerCtaSub">A living archive of IB education across Europe.</p>
+        <a href="../index.html#schools" class="footerCtaLink">Browse the directory &rarr;</a>
+      </div>
+      <nav class="footerNav" aria-label="Footer navigation">
+        <a href="../index.html#home">Home</a>
+        <a href="../index.html#schools">Schools</a>
+        <a href="about.html">Story</a>
+        <a href="add.html">Add School</a>
+      </nav>
+      <div class="footerInfo">
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">L</span>
+          <span>Burgas, Bulgaria</span>
+        </div>
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">S</span>
+          <span>PGKPI &mdash; first public IB school in Bulgaria</span>
+        </div>
+        <div class="footerInfoRow">
+          <span class="footerInfoLabel">C</span>
+          <a href="about.html">Read the story &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footerWordmark">
+      <span class="footerWordmarkText" aria-hidden="true">IB Schools in Europe</span>
+      <div class="footerBase">
+        <span>&copy; 2026 IB Schools of Europe</span>
+        <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a>
+        <span class="footerDisclaimer">Not affiliated with the IB Organization</span>
+      </div>
+    </div>
+
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/add.js"></script>
+</body>
+</html>

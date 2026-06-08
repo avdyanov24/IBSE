@@ -2,131 +2,149 @@
    IB Schools of Europe — Footer
    ============================================================ */
 
+:root {
+  --yellow: #f5e642;
+  --yellow-dim: rgba(245, 230, 66, 0.15);
+}
+
 .footer {
   margin-top: clamp(64px, 10vh, 128px);
-  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* ── dark container ──────────────────────────────────────── */
+.footerDark {
+  background: var(--ink);
   overflow: hidden;
 }
 
 /* ── main body ───────────────────────────────────────────── */
 .footerBody {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr 1fr;
+  grid-template-columns: 1.4fr 0.7fr 1fr;
   gap: clamp(32px, 5vw, 80px);
-  padding: clamp(56px, 8vw, 112px) var(--px) clamp(40px, 5vw, 72px);
+  padding: clamp(56px, 8vw, 100px) var(--px) clamp(40px, 5vw, 72px);
   align-items: start;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
 }
 
+/* ── CTA col ─────────────────────────────────────────────── */
 .footerCtaSub {
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: clamp(15px, 1.8vw, 20px);
-  color: rgba(20,20,20,0.65);
-  line-height: 1.4;
-  margin-bottom: 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 20px;
 }
 
 .footerCtaLink {
   font-family: var(--serif);
   font-weight: 700;
-  font-size: clamp(22px, 3vw, 40px);
-  line-height: 1.1;
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 5px;
-  text-decoration-thickness: 1px;
+  font-style: italic;
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.05;
+  color: rgba(255,255,255,0.9);
   display: inline-block;
-  transition: color 0.2s;
+  position: relative;
+  transition: color 0.25s;
 }
-.footerCtaLink:hover { color: var(--accent); }
+.footerCtaLink::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -5px;
+  width: 100%; height: 1px;
+  background: var(--yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.footerCtaLink:hover { color: var(--yellow); }
+.footerCtaLink:hover::after { transform: scaleX(1); }
 
 /* ── nav col ─────────────────────────────────────────────── */
 .footerNav {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  padding-top: 6px;
+  gap: 14px;
+  padding-top: 4px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+  padding-left: clamp(24px, 3vw, 48px);
 }
+
+.footerNavLabel {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--yellow);
+  margin-bottom: 4px;
+}
+
 .footerNav a {
   font-family: var(--sans);
-  font-size: 15px;
-  color: var(--ink);
+  font-size: 14px;
+  color: rgba(255,255,255,0.5);
   transition: color 0.2s;
   width: fit-content;
 }
-.footerNav a:hover { color: var(--accent); }
+.footerNav a:hover { color: var(--yellow); }
 
 /* ── info col ────────────────────────────────────────────── */
 .footerInfo {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding-top: 6px;
+  gap: 22px;
+  padding-top: 4px;
 }
+
 .footerInfoRow {
   display: flex;
-  gap: 18px;
+  gap: 16px;
   align-items: flex-start;
 }
+
 .footerInfoLabel {
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: .14em;
-  color: var(--accent);
-  padding-top: 2px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  padding-top: 3px;
   flex-shrink: 0;
-  width: 10px;
+  width: 12px;
 }
+
 .footerInfoRow span:not(.footerInfoLabel),
 .footerInfoRow a {
   font-family: var(--sans);
   font-size: 13px;
-  line-height: 1.6;
-  color: rgba(20,20,20,0.65);
+  line-height: 1.65;
+  color: rgba(255,255,255,0.45);
+  transition: color 0.2s;
 }
-.footerInfoRow a:hover { color: var(--ink); }
+.footerInfoRow a:hover { color: var(--yellow); }
 
-/* ── wordmark ────────────────────────────────────────────── */
-.footerWordmark {
-  background: var(--ink);
-  overflow: hidden;
-}
-
-.footerWordmarkText {
-  display: block;
-  padding: clamp(20px, 3vw, 52px) var(--px) clamp(24px, 3.5vw, 56px);
-  line-height: 0.85;
-  cursor: default;
-  user-select: none;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 700;
-  font-size: clamp(56px, 13.5vw, 220px);
-  color: var(--canvas);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-/* ── base strip (sits on ink bg below wordmark) ───────────── */
+/* ── base strip ──────────────────────────────────────────── */
 .footerBase {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 16px var(--px);
-  border-top: 1px solid rgba(249,249,247,0.1);
+  padding: 18px var(--px);
   flex-wrap: wrap;
   gap: 8px;
 }
+
 .footerBase span,
 .footerBase a {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(249,249,247,0.55);
+  color: rgba(255,255,255,0.25);
+  transition: color 0.2s;
 }
-.footerBase a { transition: color 0.2s; }
-.footerBase a:hover { color: var(--canvas); }
+.footerBase a:hover { color: var(--yellow); }
 
 /* ── responsive ──────────────────────────────────────────── */
 @media (max-width: 860px) {
@@ -134,6 +152,12 @@
     grid-template-columns: 1fr 1fr;
   }
   .footerCta { grid-column: 1 / -1; }
+  .footerNav {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+  }
 }
 
 @media (max-width: 560px) {
