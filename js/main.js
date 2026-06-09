@@ -365,9 +365,6 @@ function initFormModal() {
     refresh();
   });
 
-  // Add school buttons
-  document.getElementById('btn-add-school') && document.getElementById('btn-add-school').addEventListener('click', function() { openFormModal(null); });
-  document.getElementById('btn-add-school-mobile') && document.getElementById('btn-add-school-mobile').addEventListener('click', function() { openFormModal(null); });
 }
 
 /* ---- confirm delete modal ------------------------------- */
@@ -458,3 +455,22 @@ if (document.readyState === 'loading') {
 } else {
   init();
 }
+
+/* ---- nav scroll state (scroll-linked fade) ------------------- */
+(function() {
+  var nav = document.getElementById('nav');
+  if (!nav) return;
+  var hasHero = document.querySelector('.hero, .pageHeroImg');
+  var FULL_AT   = 300;   /* scrollY (px) at which bg reaches full opacity */
+  var MAX_ALPHA = 0.82;
+
+  function update() {
+    var y     = window.scrollY;
+    var alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
+    nav.style.background = 'rgba(22,22,22,' + alpha.toFixed(3) + ')';
+    /* compact padding kicks in at 80 px — driven by CSS transition */
+    nav.classList.toggle('nav--scrolled', y > 80 || !hasHero);
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}());

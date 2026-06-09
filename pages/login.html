@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in — IB Schools of Europe</title>
+  <meta name="description" content="Sign in or create an account for IB Schools of Europe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <!-- NAV (always opaque on login page — no hero underneath) -->
+  <nav class="nav nav--scrolled" id="nav" role="navigation" aria-label="Main navigation">
+    <a href="../index.html" class="navBrand" aria-label="IB Schools of Europe — home">
+      <span class="navBrandSerif">IB Europe</span>
+      <span class="navBrandMono">Directory &amp; Archive</span>
+    </a>
+    <ul class="navLinks" role="list">
+      <li><a href="../index.html#home">Home</a></li>
+      <li><a href="../index.html#schools">Schools</a></li>
+      <li><a href="about.html">Story</a></li>
+    </ul>
+    <button class="navBurger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE DRAWER -->
+  <nav class="navDrawer" id="nav-drawer" aria-label="Mobile navigation">
+    <a href="../index.html#home">Home</a>
+    <a href="../index.html#schools">Schools</a>
+    <a href="about.html">Story</a>
+    <a href="add.html">Add a School</a>
+  </nav>
+
+  <main>
+    <div class="loginWrap">
+
+      <!-- LEFT: form -->
+      <div class="loginLeft">
+        <a href="../index.html" class="loginBackLink">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
+               fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 5l-7 7 7 7"/>
+          </svg>
+          Back to directory
+        </a>
+
+        <!-- Sign-in form -->
+        <section id="section-login" aria-label="Sign in">
+          <p class="loginEyebrow">IB Schools of Europe</p>
+          <h1 class="loginTitle">Welcome back.</h1>
+
+          <div class="loginFields" id="login-fields">
+            <div class="loginField">
+              <label class="loginFieldLabel" for="li-email">Email</label>
+              <input class="loginFieldInput" type="email" id="li-email"
+                     autocomplete="email" placeholder="you@example.com" />
+              <p class="loginFieldErr" id="li-err-email" role="alert"></p>
+            </div>
+            <div class="loginField">
+              <label class="loginFieldLabel" for="li-password">Password</label>
+              <input class="loginFieldInput" type="password" id="li-password"
+                     autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
+              <p class="loginFieldErr" id="li-err-password" role="alert"></p>
+            </div>
+          </div>
+
+          <button class="loginSubmit" id="btn-login" type="button">
+            Sign in
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <p class="loginStatusMsg" id="login-msg" role="alert"></p>
+
+          <p class="loginToggle">
+            Don&rsquo;t have an account?
+            <button type="button" id="btn-show-register">Create one &rarr;</button>
+          </p>
+        </section>
+
+        <!-- Register form (hidden initially) -->
+        <section id="section-register" aria-label="Create account" hidden>
+          <p class="loginEyebrow">IB Schools of Europe</p>
+          <h1 class="loginTitle">Create an account.</h1>
+
+          <div class="loginFields" id="register-fields">
+            <div class="loginField">
+              <label class="loginFieldLabel" for="re-username">Username</label>
+              <input class="loginFieldInput" type="text" id="re-username"
+                     autocomplete="username" placeholder="Your name" maxlength="60" />
+              <p class="loginFieldErr" id="re-err-username" role="alert"></p>
+            </div>
+            <div class="loginField">
+              <label class="loginFieldLabel" for="re-email">Email</label>
+              <input class="loginFieldInput" type="email" id="re-email"
+                     autocomplete="email" placeholder="you@example.com" />
+              <p class="loginFieldErr" id="re-err-email" role="alert"></p>
+            </div>
+            <div class="loginField">
+              <label class="loginFieldLabel" for="re-password">Password</label>
+              <input class="loginFieldInput" type="password" id="re-password"
+                     autocomplete="new-password" placeholder="Min 6 characters" />
+              <p class="loginFieldErr" id="re-err-password" role="alert"></p>
+            </div>
+            <div class="loginField">
+              <label class="loginFieldLabel" for="re-confirm">Confirm password</label>
+              <input class="loginFieldInput" type="password" id="re-confirm"
+                     autocomplete="new-password" placeholder="Repeat password" />
+              <p class="loginFieldErr" id="re-err-confirm" role="alert"></p>
+            </div>
+          </div>
+
+          <button class="loginSubmit" id="btn-register" type="button">
+            Create account
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <p class="loginStatusMsg" id="register-msg" role="alert"></p>
+
+          <p class="loginToggle">
+            Already have an account?
+            <button type="button" id="btn-show-login">Sign in &rarr;</button>
+          </p>
+        </section>
+      </div>
+
+      <!-- RIGHT: decorative panel -->
+      <div class="loginRight" aria-hidden="true">
+        <img class="loginRightImg" src="../images/homepagepgkpi.png"
+             alt="" loading="lazy"
+             onerror="this.style.display='none'" />
+        <p class="loginRightQuote">
+          &ldquo;Education is the most powerful weapon which you can use to change the world.&rdquo;
+        </p>
+        <p class="loginRightSub">IB Schools of Europe &mdash; the archive</p>
+      </div>
+
+    </div><!-- /.loginWrap -->
+  </main>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    (function () {
+      /* Redirect to home if already signed in */
+      if (IB_AUTH.getSession()) {
+        location.replace('../index.html');
+        return;
+      }
+
+      /* ---- Nav burger ---- */
+      var burger = document.getElementById('nav-burger');
+      var drawer = document.getElementById('nav-drawer');
+      if (burger && drawer) {
+        burger.addEventListener('click', function () {
+          var open = drawer.classList.toggle('open');
+          burger.classList.toggle('open', open);
+          burger.setAttribute('aria-expanded', String(open));
+          document.body.style.overflow = open ? 'hidden' : '';
+        });
+        drawer.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            drawer.classList.remove('open');
+            burger.classList.remove('open');
+            burger.setAttribute('aria-expanded', 'false');
+            document.body.style.overflow = '';
+          });
+        });
+      }
+
+      /* ---- Section toggle ---- */
+      var secLogin    = document.getElementById('section-login');
+      var secRegister = document.getElementById('section-register');
+
+      function showSection(which) {
+        secLogin.hidden    = (which !== 'login');
+        secRegister.hidden = (which !== 'register');
+        clearAll();
+      }
+
+      document.getElementById('btn-show-register').addEventListener('click', function () {
+        showSection('register');
+        document.getElementById('re-username').focus();
+      });
+      document.getElementById('btn-show-login').addEventListener('click', function () {
+        showSection('login');
+        document.getElementById('li-email').focus();
+      });
+
+      /* ---- Helpers ---- */
+      function setErr(id, msg) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = msg;
+      }
+      function markInvalid(id, yes) {
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle('invalid', yes);
+      }
+      function clearAll() {
+        document.querySelectorAll('.loginFieldErr').forEach(function (e) { e.textContent = ''; });
+        document.querySelectorAll('.loginFieldInput').forEach(function (e) { e.classList.remove('invalid'); });
+        document.querySelectorAll('.loginStatusMsg').forEach(function (e) {
+          e.textContent = '';
+          e.className   = 'loginStatusMsg';
+        });
+      }
+      function setStatus(id, msg, ok) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = msg;
+        el.className   = 'loginStatusMsg' + (ok ? ' loginStatusMsg--ok' : '');
+      }
+
+      /* After successful auth, go back or to home */
+      function onSuccess() {
+        var ref = document.referrer;
+        /* If referrer is same origin and not the login page itself, go back */
+        if (ref && ref.indexOf(window.location.origin) === 0 &&
+            ref.indexOf('login.html') === -1) {
+          location.href = ref;
+        } else {
+          location.href = '../index.html';
+        }
+      }
+
+      /* ---- Login ---- */
+      document.getElementById('btn-login').addEventListener('click', function () {
+        clearAll();
+        var email = document.getElementById('li-email').value.trim();
+        var pw    = document.getElementById('li-password').value;
+        var ok    = true;
+        if (!email) { setErr('li-err-email', 'Email is required.'); markInvalid('li-email', true); ok = false; }
+        if (!pw)    { setErr('li-err-password', 'Password is required.'); markInvalid('li-password', true); ok = false; }
+        if (!ok) return;
+
+        var res = IB_AUTH.login(email, pw);
+        if (!res.ok) {
+          setStatus('login-msg', res.msg, false);
+          if (res.msg.indexOf('email') !== -1) markInvalid('li-email', true);
+          else                                  markInvalid('li-password', true);
+        } else {
+          setStatus('login-msg', 'Signed in! Redirecting…', true);
+          setTimeout(onSuccess, 800);
+        }
+      });
+
+      /* Allow Enter key to submit login */
+      ['li-email','li-password'].forEach(function (id) {
+        document.getElementById(id).addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') document.getElementById('btn-login').click();
+        });
+      });
+
+      /* ---- Register ---- */
+      document.getElementById('btn-register').addEventListener('click', function () {
+        clearAll();
+        var username = document.getElementById('re-username').value.trim();
+        var email    = document.getElementById('re-email').value.trim();
+        var pw       = document.getElementById('re-password').value;
+        var cfm      = document.getElementById('re-confirm').value;
+        var ok       = true;
+
+        if (!username || username.length < 2) {
+          setErr('re-err-username', 'Username must be at least 2 characters.');
+          markInvalid('re-username', true); ok = false;
+        }
+        if (!email) {
+          setErr('re-err-email', 'Email is required.');
+          markInvalid('re-email', true); ok = false;
+        }
+        if (!pw || pw.length < 6) {
+          setErr('re-err-password', 'Password must be at least 6 characters.');
+          markInvalid('re-password', true); ok = false;
+        }
+        if (pw && cfm !== pw) {
+          setErr('re-err-confirm', 'Passwords do not match.');
+          markInvalid('re-confirm', true); ok = false;
+        }
+        if (!ok) return;
+
+        var res = IB_AUTH.register(username, email, pw);
+        if (!res.ok) {
+          setStatus('register-msg', res.msg, false);
+          if (res.msg.indexOf('email') !== -1) markInvalid('re-email', true);
+        } else {
+          setStatus('register-msg', 'Account created! Redirecting…', true);
+          setTimeout(onSuccess, 800);
+        }
+      });
+
+      /* Allow Enter key to submit register */
+      ['re-username','re-email','re-password','re-confirm'].forEach(function (id) {
+        document.getElementById(id).addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') document.getElementById('btn-register').click();
+        });
+      });
+
+    }());
+  </script>
+</body>
+</html>

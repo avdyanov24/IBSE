@@ -60,7 +60,9 @@
           <div class="newsSlider" id="news-slider">
             <p class="newsSliderLabel">IB News</p>
 
-            <div class="newsSliderViewport">
+            <div class="newsSliderStage">
+              <button class="newsSliderBtn" id="news-prev" aria-label="Previous news item">&#8592;</button>
+              <div class="newsSliderViewport">
               <ul class="newsSlideList" id="news-track" role="list">
 
                 <li class="newsSlide">
@@ -94,14 +96,12 @@
                 </li>
 
               </ul>
-            </div>
-
-            <div class="newsSliderControls">
-              <button class="newsSliderBtn" id="news-prev" aria-label="Previous news item">&#8592;</button>
+              </div><!-- /.newsSliderViewport -->
               <button class="newsSliderBtn" id="news-next" aria-label="Next news item">&#8594;</button>
-            </div>
-          </div>
-        </div>
+            </div><!-- /.newsSliderStage -->
+          </div><!-- /.newsSlider -->
+
+        </div><!-- /.aboutLeadCol -->
 
         <div class="aboutBody">
 
@@ -160,8 +160,16 @@
             <a href="add.html" class="btnOutline">Add your school</a>
           </div>
 
-        </div>
-      </div>
+        </div><!-- /.aboutBody -->
+
+        <!-- sits in grid-area "img" — the sticky slider stops right here -->
+        <img
+          src="../images/homepagepgkpi.png"
+          alt="PGKPI — Bulgaria's first public IB school, Burgas"
+          class="aboutSideImg"
+        />
+
+      </div><!-- /.aboutGrid -->
     </section>
 
   </main>
@@ -169,35 +177,35 @@
   <!-- FOOTER -->
   <footer class="footer" id="contact">
 
-    <div class="footerBody">
-      <div class="footerCta">
-        <p class="footerCtaSub">A living archive of IB education across Europe.</p>
-        <a href="../index.html#schools" class="footerCtaLink">Browse the directory &rarr;</a>
+    <div class="footerDark">
+      <div class="footerBody">
+        <div class="footerCta">
+          <p class="footerCtaSub">A living archive of IB education across Europe</p>
+          <a href="../index.html#schools" class="footerCtaLink">Browse the directory &rarr;</a>
+        </div>
+        <nav class="footerNav" aria-label="Footer navigation">
+          <span class="footerNavLabel">Navigate</span>
+          <a href="../index.html#home">Home</a>
+          <a href="../index.html#schools">Schools</a>
+          <a href="about.html">Story</a>
+          <a href="add.html">Add School</a>
+        </nav>
+        <div class="footerInfo">
+          <div class="footerInfoRow">
+            <span class="footerInfoLabel" aria-label="Location">L</span>
+            <span>Burgas, Bulgaria</span>
+          </div>
+          <div class="footerInfoRow">
+            <span class="footerInfoLabel" aria-label="School">S</span>
+            <span>PGKPI &mdash; first public IB school in Bulgaria</span>
+          </div>
+          <div class="footerInfoRow">
+            <span class="footerInfoLabel" aria-label="Contact">C</span>
+            <a href="about.html">Read the story &rarr;</a>
+          </div>
+        </div>
       </div>
-      <nav class="footerNav" aria-label="Footer navigation">
-        <a href="../index.html#home">Home</a>
-        <a href="../index.html#schools">Schools</a>
-        <a href="about.html">Story</a>
-        <a href="add.html">Add School</a>
-      </nav>
-      <div class="footerInfo">
-        <div class="footerInfoRow">
-          <span class="footerInfoLabel">L</span>
-          <span>Burgas, Bulgaria</span>
-        </div>
-        <div class="footerInfoRow">
-          <span class="footerInfoLabel">S</span>
-          <span>PGKPI &mdash; first public IB school in Bulgaria</span>
-        </div>
-        <div class="footerInfoRow">
-          <span class="footerInfoLabel">C</span>
-          <a href="about.html">Read the story &rarr;</a>
-        </div>
-      </div>
-    </div>
 
-    <div class="footerWordmark">
-      <span class="footerWordmarkText" aria-hidden="true">IB Schools in Europe</span>
       <div class="footerBase">
         <span>&copy; 2026 IB Schools of Europe</span>
         <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top &uarr;</a>
@@ -208,6 +216,23 @@
   </footer>
 
   <script>
+    /* ---- nav scroll state (scroll-linked fade) ---- */
+    (function() {
+      var nav = document.getElementById('nav');
+      if (!nav) return;
+      var hasHero   = document.querySelector('.hero, .pageHeroImg');
+      var FULL_AT   = 300;
+      var MAX_ALPHA = 0.82;
+      function update() {
+        var y     = window.scrollY;
+        var alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
+        nav.style.background = 'rgba(22,22,22,' + alpha.toFixed(3) + ')';
+        nav.classList.toggle('nav--scrolled', y > 80 || !hasHero);
+      }
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+    }());
+
     /* ---- nav burger (isolated so a missing element can't kill the rest) ---- */
     (function() {
       var burger = document.getElementById('nav-burger');
@@ -318,5 +343,6 @@
       }
     }());
   </script>
+  <script src="../js/auth.js"></script>
 </body>
 </html>

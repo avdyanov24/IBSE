@@ -11,7 +11,18 @@
   align-items: flex-end;
   color: #fff;
   pointer-events: none;
-  mix-blend-mode: difference;
+  /* background is driven by JS (scroll-linked); only padding + shadow get CSS transitions */
+  transition: padding-top    0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              padding-bottom 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow     0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Added once scrollY > 60 — or immediately on pages without a hero */
+.nav--scrolled {
+  background: rgba(22, 22, 22, 0.82);
+  padding-top: 16px;
+  padding-bottom: 20px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .navBrand {

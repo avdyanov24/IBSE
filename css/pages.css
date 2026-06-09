@@ -76,20 +76,61 @@
 /* ============================================================
    ABOUT PAGE
    ============================================================ */
-.about { padding: clamp(48px, 9vh, 120px) var(--px); overflow-x: hidden; }
+/* overflow-x:clip (not hidden) so position:sticky on .newsSlider still works */
+.about { padding: clamp(48px, 9vh, 120px) var(--px); overflow-x: clip; }
 .aboutGrid {
-  display: grid; grid-template-columns: 1fr;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: clamp(40px, 7vw, 120px);
 }
-/* Force grid children to be allowed to shrink — prevents slider from blowing out the column */
 .aboutGrid > * { min-width: 0; }
+
+/* Desktop: two named rows in the left column.
+   The slider (lead) sticky-constraint ends exactly where the image (img) begins. */
 @media (min-width: 768px) {
-  .aboutGrid { grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); }
+  .aboutGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      "lead body"
+      "img  body";
+    grid-template-rows: 1fr auto;
+  }
+  .aboutLeadCol { grid-area: lead; }
+  .aboutBody    { grid-area: body; }
+  .aboutSideImg { grid-area: img;  }
 }
 
-/* sticky wraps both the lead paragraph and the link below it */
-.aboutLeadCol { overflow: hidden; }
-@media (min-width: 768px) { .aboutLeadCol { position: sticky; top: 100px; align-self: start; } }
+/* overflow:clip clips children visually to the column boundary WITHOUT creating a
+   scroll container — so position:sticky on .newsSlider still works against the viewport,
+   but the slider cannot paint into the image row below */
+.aboutLeadCol {
+  overflow: hidden; /* fallback for older browsers */
+  overflow: clip;
+}
+@media (min-width: 768px) {
+  .aboutLeadCol {
+    align-self: stretch; /* fill the full "lead" row height so the clip boundary is correct */
+  }
+  .aboutLeadCol .newsSlider {
+    position: sticky;
+    top: 120px;
+  }
+}
+
+/* School image — placed in grid-area "img" (left column, second row) */
+.aboutSideImg {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+}
+@media (max-width: 767px) {
+  .aboutSideImg {
+    aspect-ratio: 16 / 9;
+  }
+}
 
 .aboutLead {
   font-family: var(--serif);
@@ -136,20 +177,100 @@
 }
 .aboutProgText strong { font-weight: 600; color: var(--ink); }
 
-.aboutCta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
+/* CTA button row — editorial separator + generous spacing */
+.aboutCta {
+  display: flex;
+  justify-content: center; /* center both buttons */
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 52px;
+  padding-top: 36px;
+  border-top: 1px solid var(--border);
+  align-items: center;
+}
+
+/* Base size + unified transition (padding expansion drives the "push siblings" effect) */
+.aboutCta .btnPrimary,
+.aboutCta .btnOutline {
+  padding: 15px 30px;
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  gap: 0;
+  transition:
+    padding      0.3s cubic-bezier(0.4, 0, 0.2, 1),
+    background   0.25s ease,
+    color        0.25s ease,
+    border-color 0.25s ease;
+}
+
+/* Primary: grows wider + ink→accent bg + canvas→white text + arrow slides */
+.aboutCta .btnPrimary::after {
+  content: '\2192';
+  display: inline-block;
+  margin-left: 10px;
+  transition: transform 0.22s ease;
+}
+.aboutCta .btnPrimary:hover {
+  padding: 15px 44px;       /* expands → pushes outline btn sideways */
+  background: var(--accent);
+  color: #fff;
+}
+.aboutCta .btnPrimary:hover::after { transform: translateX(5px); }
+
+/* Outline: grows wider + transparent→ink bg + ink→canvas text */
+.aboutCta .btnOutline:hover {
+  padding: 15px 44px;       /* expands ← pushes primary btn sideways */
+  background: var(--ink);
+  color: var(--canvas);
+  border-color: var(--ink);
+}
 
 /* ---- IB News slider ------------------------------------- */
-.newsSlider { overflow: hidden; width: 100%; }
+.newsSlider { width: 100%; }
+
 .newsSliderLabel {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.3em;
   color: rgba(20,20,20,0.4);
-  padding: 12px 0;
+  padding-bottom: 14px;
 }
+
+/* Stage: [←] [viewport] [→] — bordered editorial frame */
+.newsSliderStage {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+}
+
+/* Prev / next arrow buttons — slim vertical strips on each side */
+.newsSliderBtn {
+  flex-shrink: 0;
+  width: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: rgba(20,20,20,0.28);
+  padding: 0;
+  transition: color 0.22s ease, background 0.22s ease;
+}
+#news-prev { border-right: 1px solid var(--border); }
+#news-next { border-left:  1px solid var(--border); }
+.newsSliderBtn:hover {
+  color: var(--ink);
+  background: rgba(20,20,20,0.04);
+}
+
 .newsSliderViewport {
+  flex: 1;
   overflow: hidden;
-  width: 100%;
+  min-width: 0;
 }
+
 .newsSlideList {
   display: flex;
   list-style: none;
@@ -157,7 +278,8 @@
   will-change: transform;
 }
 .newsSlide {
-  min-width: 100%; padding: 24px 0 28px;
+  min-width: 100%;
+  padding: 24px 20px 28px;
   box-sizing: border-box;
 }
 .newsSlideDate {
@@ -167,28 +289,14 @@
   color: var(--accent); margin-bottom: 12px;
 }
 .newsSlideTitle {
-  font-family: var(--serif); font-size: clamp(22px, 2.3vw, 30px);
+  font-family: var(--serif); font-size: clamp(20px, 2.3vw, 28px);
   line-height: 1.15; letter-spacing: -0.01em;
   font-weight: 400; margin-bottom: 14px;
 }
 .newsSlideBody {
-  font-family: var(--sans); font-size: clamp(14px, 1.2vw, 16px);
+  font-family: var(--sans); font-size: clamp(14px, 1.2vw, 15px);
   line-height: 1.65; color: rgba(20,20,20,0.65);
 }
-.newsSliderControls {
-  display: flex; align-items: center; gap: 14px;
-  padding: 12px 0;
-}
-.newsSliderBtn {
-  width: 32px; height: 32px;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family: var(--mono); font-size: 14px;
-  background: transparent; border: 1px solid var(--border);
-  color: var(--ink); cursor: pointer;
-  transition: background 0.18s, border-color 0.18s, color 0.18s;
-  flex-shrink: 0;
-}
-.newsSliderBtn:hover { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
 .newsSliderCounter {
   font-family: var(--mono); font-size: 11px;
   letter-spacing: 0.1em; color: rgba(20,20,20,0.4);
@@ -229,46 +337,413 @@
 .btnOutline:hover { border-color: rgba(20,20,20,0.55); }
 
 /* ============================================================
-   ADD / EDIT FORM PAGE
+   ADD / EDIT FORM PAGE  (redesigned — numbered section layout)
    ============================================================ */
-.formPage { padding-bottom: clamp(64px, 10vh, 120px); }
-.formPageGrid {
-  padding-inline: var(--px);
-  display: grid; grid-template-columns: 1fr;
-  gap: clamp(40px, 6vw, 100px); align-items: start;
+
+/* Dark entry header — ink title page before the form */
+.addHero {
+  background: var(--ink);
+  padding: clamp(120px, 18vh, 180px) var(--px) clamp(52px, 8vh, 88px);
 }
-@media (min-width: 768px) {
-  .formPageGrid { grid-template-columns: 1fr min(540px, 100%); }
+.addHeroInner { max-width: 660px; }
+.addHeroEyebrow {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.35em;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 22px;
 }
-.formPageSidebar { padding-top: clamp(48px, 7vh, 96px); }
-@media (min-width: 768px) { .formPageSidebar { position: sticky; top: 90px; } }
-.formPageSidebar h1 {
+.addHeroTitle {
   font-family: var(--serif);
-  font-size: clamp(26px, 4vw, 54px);
-  line-height: 1; margin-top: 12px;
+  font-size: clamp(38px, 6.5vw, 88px);
+  font-weight: 300; line-height: 0.93;
+  color: #fff; margin-bottom: 26px;
 }
-.formPageSidebar p {
+.addHeroTitle em { font-style: italic; color: var(--accent); }
+.addHeroSub {
   font-family: var(--sans); font-size: 15px;
-  color: rgba(20,20,20,0.6); margin-top: 14px;
-  max-width: 36ch; line-height: 1.6;
+  line-height: 1.65; color: rgba(255,255,255,0.45);
+  max-width: 50ch;
 }
 
-.schoolForm {
-  padding-top: clamp(48px, 7vh, 96px);
-  display: flex; flex-direction: column; gap: 26px;
+/* Two-column layout: form left ≈ 55 %, image panel right ≈ 45 % */
+.addLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
 }
-.schoolForm .fieldInput { font-size: clamp(16px, 1.8vw, 20px); }
+@media (max-width: 960px) {
+  .addLayout { grid-template-columns: 1fr; }
+}
 
-.formDivider { border: 0; border-top: 1px solid var(--border); margin: 4px 0; }
-.formActions { display: flex; gap: 10px; flex-wrap: wrap; padding-top: 8px; }
+/* Form wrapper — no bottom padding; submit is outside */
+.addForm { padding-bottom: 0; }
 
+/* ---- Image panel (right column, sticky) ---- */
+.addImagePanel {
+  border-left: 1px solid var(--border);
+  padding: clamp(40px, 6vh, 68px) clamp(28px, 3.5vw, 52px);
+  position: sticky;
+  top: 90px;
+  overflow: clip; /* visual clip without breaking sticky */
+}
+@media (max-width: 960px) {
+  .addImagePanel {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding: clamp(32px, 5vh, 48px) var(--px);
+    position: static;
+    overflow: visible;
+  }
+}
+
+/* Panel header: label left, remove button right */
+.addImgHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.addImgLabel {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.3em;
+  color: rgba(20,20,20,0.4);
+}
+.addImgRemoveBtn {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.15em;
+  color: var(--accent); background: none; border: none;
+  cursor: pointer; padding: 0;
+  transition: opacity 0.18s;
+}
+.addImgRemoveBtn:hover { opacity: 0.65; }
+
+/* Drop zone — the entire bordered rectangle is the click/drop target */
+.addDropZone {
+  position: relative;
+  aspect-ratio: 4 / 3;   /* taller main image — uses the wider column well */
+  border: 1px dashed rgba(20,20,20,0.22);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(20,20,20,0.018);
+}
+.addDropZone:hover,
+.addDropZone.drag-over {
+  border-color: var(--accent);
+  background: rgba(226,70,60,0.03);
+  border-style: solid;
+}
+/* Camera icon tints accent on hover/drag */
+.addDropZone:hover .addDropPlus,
+.addDropZone.drag-over .addDropPlus { color: var(--accent); }
+.addGallerySlot:hover .addGalleryPlus,
+.addGallerySlot.drag-over .addGalleryPlus { color: var(--accent); }
+/* When an image is loaded, switch to solid border */
+.addDropZone.has-image { border-style: solid; border-color: var(--border); }
+
+/* Invisible file input stretches over the entire zone */
+.addDropInput {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 0; /* prevent odd height on some browsers */
+}
+
+/* Empty-state centred content */
+.addDropContent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  text-align: center;
+  padding: 16px;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.addDropZone.has-image .addDropContent { opacity: 0; }
+
+.addDropPlus {
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(20,20,20,0.18);
+  margin-bottom: 6px;
+}
+.addDropPlus svg { width: 42px; height: 42px; }
+.addDropPrimary {
+  font-family: var(--sans); font-size: 13px; font-weight: 500;
+  color: rgba(20,20,20,0.5);
+}
+.addDropSecondary {
+  font-family: var(--sans); font-size: 12px;
+  color: rgba(20,20,20,0.32);
+}
+.addDropFormats {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: rgba(20,20,20,0.22);
+  margin-top: 6px;
+}
+
+/* Preview image — fills zone, fades in when ready */
+.addDropPreview {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+.addDropZone.has-image .addDropPreview { opacity: 1; }
+
+/* URL input row below the zone */
+.addImgUrl {
+  margin-top: 18px;
+}
+.addImgUrl .fieldInput { font-size: 14px; }
+
+/* Helper note */
+.addImgNote {
+  font-family: var(--mono); font-size: 9.5px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: rgba(20,20,20,0.3);
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+/* ---- Additional photos gallery (2×2 grid of small slots) ---- */
+.addGallerySection {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.addGalleryLabel {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.3em;
+  color: rgba(20,20,20,0.4);
+  display: block;
+  margin-bottom: 12px;
+}
+/* 2 × 2 grid; gaps match the hairline aesthetic */
+.addGalleryGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+/* Each small slot — square, same mechanics as the big zone */
+.addGallerySlot {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border: 1px dashed rgba(20,20,20,0.18);
+  cursor: pointer;
+  overflow: hidden;
+  background: rgba(20,20,20,0.015);
+  transition: border-color 0.2s, background 0.2s;
+}
+.addGallerySlot:hover,
+.addGallerySlot.drag-over {
+  border-color: var(--accent);
+  border-style: solid;
+  background: rgba(226,70,60,0.03);
+}
+.addGallerySlot.has-image {
+  border-style: solid;
+  border-color: var(--border);
+}
+/* Invisible file input fills the slot */
+.addGalleryInput {
+  position: absolute;
+  inset: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer; font-size: 0;
+}
+/* Camera icon centred placeholder */
+.addGalleryPlus {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(20,20,20,0.18);
+  pointer-events: none;
+  transition: opacity 0.2s;
+  user-select: none;
+}
+.addGalleryPlus svg { width: 24px; height: 24px; }
+.addGallerySlot.has-image .addGalleryPlus { opacity: 0; }
+/* Thumbnail preview */
+.addGalleryPreview {
+  position: absolute;
+  inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.addGallerySlot.has-image .addGalleryPreview { opacity: 1; }
+/* Small × remove button — top-right corner of the slot */
+.addGalleryRemove {
+  position: absolute;
+  top: 5px; right: 5px;
+  width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(22,22,22,0.72);
+  color: #fff;
+  border: none; cursor: pointer;
+  font-family: var(--mono); font-size: 11px; line-height: 1;
+  opacity: 0;
+  transition: opacity 0.18s;
+  z-index: 2;
+}
+.addGallerySlot.has-image:hover .addGalleryRemove,
+.addGallerySlot.has-image:focus-within .addGalleryRemove { opacity: 1; }
+
+/* Each numbered section — two-column: [meta] [fields] */
+.addSection {
+  display: grid;
+  grid-template-columns: clamp(88px, 13vw, 152px) 1fr;
+  border-top: 1px solid var(--border);
+  padding: clamp(40px, 7vh, 68px) var(--px);
+  gap: clamp(28px, 5vw, 72px);
+  align-items: start;
+}
+@media (max-width: 600px) {
+  .addSection {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding-block: clamp(28px, 5vh, 44px);
+  }
+}
+
+/* Left meta column: big ghost number + tiny label */
+.addSectionMeta {
+  display: flex; flex-direction: column; gap: 6px; padding-top: 2px;
+}
+.addSectionNum {
+  font-family: var(--mono);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 400; line-height: 1;
+  color: rgba(20,20,20,0.1);
+  letter-spacing: -0.03em;
+  user-select: none;
+}
+.addSectionName {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.3em;
+  color: rgba(20,20,20,0.38);
+}
+
+/* Right fields column */
+.addSectionFields { max-width: 580px; }
+.addSectionFields .fieldInput {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 22px);
+}
+
+/* Programme selection — 2×2 card grid */
+.addProgGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.addProgCard {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 3px; padding: 16px 18px;
+  border: 1px solid rgba(20,20,20,0.13);
+  background: transparent; cursor: pointer; text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+.addProgCard:hover { border-color: rgba(20,20,20,0.35); background: rgba(20,20,20,0.025); }
+.addProgCard.active { background: var(--ink); border-color: var(--ink); }
+.addProgCode {
+  font-family: var(--mono); font-size: 13px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--ink); transition: color 0.2s;
+}
+.addProgCard.active .addProgCode { color: var(--canvas); }
+.addProgName {
+  font-family: var(--sans); font-size: 12px; font-weight: 500;
+  color: rgba(20,20,20,0.75); transition: color 0.2s;
+}
+.addProgCard.active .addProgName { color: rgba(245,243,238,0.82); }
+.addProgAges {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em;
+  color: rgba(20,20,20,0.38); transition: color 0.2s;
+}
+.addProgCard.active .addProgAges { color: rgba(245,243,238,0.42); }
+
+/* School type — two descriptive options side-by-side */
+.addTypeGroup {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-top: 12px;
+}
+.addTypeBtn {
+  display: flex; flex-direction: column; align-items: flex-start;
+  gap: 5px; padding: 18px 20px;
+  border: 1px solid rgba(20,20,20,0.13);
+  background: transparent; cursor: pointer; text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+.addTypeBtn:hover { border-color: rgba(20,20,20,0.35); background: rgba(20,20,20,0.025); }
+.addTypeBtn.active { background: var(--ink); border-color: var(--ink); }
+.addTypeLabel {
+  font-family: var(--mono); font-size: 12px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--ink); transition: color 0.2s;
+}
+.addTypeBtn.active .addTypeLabel { color: var(--canvas); }
+.addTypeDesc {
+  font-family: var(--sans); font-size: 12px;
+  color: rgba(20,20,20,0.42); transition: color 0.2s;
+}
+.addTypeBtn.active .addTypeDesc { color: rgba(245,243,238,0.48); }
+
+/* Field annotation helpers */
+.fieldReq { color: var(--accent); margin-left: 1px; }
+.fieldOpt {
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
+  color: rgba(20,20,20,0.32); font-style: normal; text-transform: uppercase;
+}
+
+/* Submit area */
+.addSubmit {
+  border-top: 1px solid var(--border);
+  padding: clamp(40px, 6vh, 64px) var(--px);
+}
+.addSubmitInner {
+  display: flex; align-items: center; gap: 28px; flex-wrap: wrap;
+}
+.addSubmitBtn {
+  font-family: var(--mono); font-size: 11px;
+  text-transform: uppercase; letter-spacing: 0.17em;
+  padding: 18px 38px;
+  background: var(--ink); color: var(--canvas);
+  border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 12px;
+  transition: background 0.22s ease,
+              padding  0.3s  cubic-bezier(0.4,0,0.2,1);
+}
+.addSubmitBtn:hover { background: var(--accent); padding: 18px 52px; }
+.addSubmitArrow { display: inline-block; transition: transform 0.22s ease; }
+.addSubmitBtn:hover .addSubmitArrow { transform: translateX(5px); }
+.addCancelLink {
+  font-family: var(--mono); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.2em;
+  color: rgba(20,20,20,0.38); text-decoration: none;
+  transition: color 0.2s;
+}
+.addCancelLink:hover { color: var(--ink); }
+
+/* Status / feedback message */
 .formStatus {
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
   padding: 12px 16px;
-  border-left: 3px solid var(--accent);
-  background: rgba(139,126,102,0.08);
-  display: none;
+  border: 1px solid rgba(20,20,20,0.12);
+  background: rgba(20,20,20,0.03);
+  margin-top: 20px; display: none;
 }
 .formStatus.show { display: block; }
 .formStatus.error { border-color: #c0392b; background: rgba(192,57,43,0.06); color: #c0392b; }
@@ -578,8 +1053,18 @@
   /* CTA: stack on narrow screens */
   .aboutCta {
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: flex-start;
+    align-items: stretch; /* buttons go full-width when stacked */
     gap: 12px;
+  }
+  .aboutCta .btnPrimary,
+  .aboutCta .btnOutline {
+    justify-content: space-between; /* text left, arrow right */
+  }
+  /* No horizontal expand on mobile — buttons are already full-width */
+  .aboutCta .btnPrimary:hover,
+  .aboutCta .btnOutline:hover {
+    padding: 15px 30px;
   }
 
   /* Details page: meta strip already 2-col at this width */
@@ -593,8 +1078,8 @@
   .pageHeroTitle  { font-size: clamp(32px, 9.5vw, 44px); }
   .pageHeroEyebrow { font-size: 10px; }
 
-  /* News slider controls */
-  .newsSliderBtn  { width: 30px; height: 30px; font-size: 13px; }
+  /* News slider side arrows — narrower on small phones */
+  .newsSliderBtn  { width: 28px; font-size: 12px; }
 
   /* Section padding tighter */
   .about { padding-top: clamp(36px, 7vh, 60px); padding-bottom: clamp(36px, 7vh, 60px); }

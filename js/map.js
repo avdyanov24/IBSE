@@ -45,21 +45,51 @@
     return c ? [c[0], c[1]] : null;
   }
 
-  function popupHtml(school) {
+  /* opts:
+       detailBase  'pages/' (index.html) | '' (pages/details.html)
+       imgBase     ''       (index.html) | '../' (pages/details.html)
+       showLink    true (default) — set false when already on the portfolio page */
+  function popupHtml(school, opts) {
+    opts = opts || {};
+    var detailBase = opts.detailBase !== undefined ? opts.detailBase : 'pages/';
+    var imgBase    = opts.imgBase    !== undefined ? opts.imgBase    : '';
+    var showLink   = opts.showLink   !== false; /* default true */
+
+    var rawImg = school.imageUrl || 'images/school-00.jpg';
+    var imgSrc = (/^(https?:\/\/|data:)/i.test(rawImg)) ? rawImg : imgBase + rawImg;
+
+    var detailUrl = detailBase + 'details.html?id=' + encodeURIComponent(school.id);
+
     var progs = (school.programmes || [])
       .map(function (p) { return '<span class="mapPop__badge">' + esc(p) + '</span>'; })
       .join('');
+
+    var imgTag = showLink
+      ? '<a href="' + detailUrl + '" class="mapPop__imgLink" tabindex="-1" aria-hidden="true">' +
+          '<img class="mapPop__img" src="' + esc(imgSrc) + '" alt="' + esc(school.name) + '" ' +
+               'onerror="this.src=\'' + imgBase + 'images/school-00.jpg\'">' +
+        '</a>'
+      : '<div class="mapPop__imgLink">' +
+          '<img class="mapPop__img" src="' + esc(imgSrc) + '" alt="' + esc(school.name) + '" ' +
+               'onerror="this.src=\'' + imgBase + 'images/school-00.jpg\'">' +
+        '</div>';
+
     return '<div class="mapPop">' +
-      '<div class="mapPop__name">' + esc(school.name) + '</div>' +
-      '<div class="mapPop__where">' + esc(school.city) + ', ' + esc(school.country) + '</div>' +
-      (progs ? '<div class="mapPop__progs">' + progs + '</div>' : '') +
-      '<div class="mapPop__meta">' + esc(school.type) +
-        ' &middot; IB since ' + esc(school.yearAuthorized) + '</div>' +
+      imgTag +
+      '<div class="mapPop__body">' +
+        '<div class="mapPop__name">' + esc(school.name) + '</div>' +
+        '<div class="mapPop__where">' + esc(school.city) + ', ' + esc(school.country) + '</div>' +
+        (progs ? '<div class="mapPop__progs">' + progs + '</div>' : '') +
+        '<div class="mapPop__meta">' + esc(school.type === 'public' ? 'Public' : 'Private') +
+          ' &middot; IB since ' + esc(school.yearAuthorized) + '</div>' +
+        (showLink ? '<a href="' + detailUrl + '" class="mapPop__link">View portfolio &rarr;</a>' : '') +
+      '</div>' +
     '</div>';
   }
 
   function markerIcon(featured) {
-    var size = featured ? 21 : 13;
+    /* Featured pin is only a touch larger — same accent colour, no halo ring */
+    var size = featured ? 15 : 13;
     return L.divIcon({
       className: 'schoolPin',
       html: '<span class="schoolPin__dot' + (featured ? ' schoolPin__dot--featured' : '') + '"></span>',
@@ -96,6 +126,7 @@
         'contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
     }).addTo(map);
 
+    var popOpts = { detailBase: 'pages/', imgBase: '' };
     var points = [];
     getAllSchools().forEach(function (school) {
       var ll = coordsFor(school);
@@ -104,7 +135,7 @@
         icon: markerIcon(school.featured),
         title: school.name,
         riseOnHover: true
-      }).addTo(map).bindPopup(popupHtml(school));
+      }).addTo(map).bindPopup(popupHtml(school, popOpts), { maxWidth: 300 });
       points.push(ll);
     });
 
@@ -161,11 +192,13 @@
         'contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
     }).addTo(map);
 
+    /* detailBase '' = same /pages/ dir; showLink false = already on portfolio */
+    var popOpts = { detailBase: '', imgBase: '../', showLink: false };
     L.marker(ll, {
       icon: markerIcon(school.featured),
       title: school.name,
       riseOnHover: true
-    }).addTo(map).bindPopup(popupHtml(school)).openPopup();
+    }).addTo(map).bindPopup(popupHtml(school, popOpts), { maxWidth: 300 }).openPopup();
 
     map.on('click',    function () { map.scrollWheelZoom.enable(); });
     map.on('mouseout', function () { map.scrollWheelZoom.disable(); });

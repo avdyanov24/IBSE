@@ -1,3 +1,20 @@
+/* ---- nav scroll state (scroll-linked fade) ---- */
+(function() {
+  var nav = document.getElementById('nav');
+  if (!nav) return;
+  var hasHero   = document.querySelector('.hero, .pageHeroImg');
+  var FULL_AT   = 300;
+  var MAX_ALPHA = 0.82;
+  function update() {
+    var y     = window.scrollY;
+    var alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
+    nav.style.background = 'rgba(22,22,22,' + alpha.toFixed(3) + ')';
+    nav.classList.toggle('nav--scrolled', y > 80 || !hasHero);
+  }
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+}());
+
 (function() {
   /* ---- mobile nav ------------------------------------ */
   var burger = document.getElementById('nav-burger');
