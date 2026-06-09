@@ -183,6 +183,13 @@ function initGrid() {
     if (delBtn) {
       e.preventDefault();
       openConfirmModal(delBtn.dataset.id);
+      return;
+    }
+
+    /* Navigate to details page when clicking anywhere else on the card */
+    var card = e.target.closest('.card');
+    if (card && card.dataset.id) {
+      location.href = 'pages/details.html?id=' + encodeURIComponent(card.dataset.id);
     }
   });
 }
