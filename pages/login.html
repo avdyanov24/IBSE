@@ -83,6 +83,9 @@
             Don&rsquo;t have an account?
             <button type="button" id="btn-show-register">Create one &rarr;</button>
           </p>
+          <p class="loginToggle">
+            <button type="button" id="btn-show-forgot">Forgot password?</button>
+          </p>
         </section>
 
         <!-- Register form (hidden initially) -->
@@ -134,6 +137,67 @@
         </section>
       </div>
 
+        <!-- Forgot password form -->
+        <section id="section-forgot" aria-label="Reset password" hidden>
+          <p class="loginEyebrow">IB Schools of Europe</p>
+          <h1 class="loginTitle">Forgot password.</h1>
+          <p class="loginSubtitle">Enter your email and we&rsquo;ll send you a reset link.</p>
+
+          <div class="loginFields">
+            <div class="loginField">
+              <label class="loginFieldLabel" for="fp-email">Email</label>
+              <input class="loginFieldInput" type="email" id="fp-email"
+                     autocomplete="email" placeholder="you@example.com" />
+              <p class="loginFieldErr" id="fp-err-email" role="alert"></p>
+            </div>
+          </div>
+
+          <button class="loginSubmit" id="btn-forgot" type="button">
+            Send reset email
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <p class="loginStatusMsg" id="forgot-msg" role="alert"></p>
+
+          <p class="loginToggle">
+            <button type="button" id="btn-back-to-login">&larr; Back to sign in</button>
+          </p>
+        </section>
+
+        <!-- Set new password (shown after clicking reset link in email) -->
+        <section id="section-reset" aria-label="Set new password" hidden>
+          <p class="loginEyebrow">IB Schools of Europe</p>
+          <h1 class="loginTitle">Set new password.</h1>
+
+          <div class="loginFields">
+            <div class="loginField">
+              <label class="loginFieldLabel" for="rp-password">New password</label>
+              <input class="loginFieldInput" type="password" id="rp-password"
+                     autocomplete="new-password" placeholder="Min 6 characters" />
+              <p class="loginFieldErr" id="rp-err-password" role="alert"></p>
+            </div>
+            <div class="loginField">
+              <label class="loginFieldLabel" for="rp-confirm">Confirm password</label>
+              <input class="loginFieldInput" type="password" id="rp-confirm"
+                     autocomplete="new-password" placeholder="Repeat password" />
+              <p class="loginFieldErr" id="rp-err-confirm" role="alert"></p>
+            </div>
+          </div>
+
+          <button class="loginSubmit" id="btn-reset" type="button">
+            Set new password
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+
+          <p class="loginStatusMsg" id="reset-msg" role="alert"></p>
+        </section>
+
       <!-- RIGHT: decorative panel -->
       <div class="loginRight" aria-hidden="true">
         <img class="loginRightImg" src="../images/homepagepgkpi.png"
@@ -148,14 +212,10 @@
     </div><!-- /.loginWrap -->
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/auth.js"></script>
   <script>
     (function () {
-      /* Redirect to home if already signed in */
-      if (IB_AUTH.getSession()) {
-        location.replace('../index.html');
-        return;
-      }
 
       /* ---- Nav burger ---- */
       var burger = document.getElementById('nav-burger');
@@ -177,24 +237,19 @@
         });
       }
 
-      /* ---- Section toggle ---- */
+      /* ---- Sections ---- */
       var secLogin    = document.getElementById('section-login');
       var secRegister = document.getElementById('section-register');
+      var secForgot   = document.getElementById('section-forgot');
+      var secReset    = document.getElementById('section-reset');
 
       function showSection(which) {
-        secLogin.hidden    = (which !== 'login');
-        secRegister.hidden = (which !== 'register');
+        secLogin.hidden    = which !== 'login';
+        secRegister.hidden = which !== 'register';
+        secForgot.hidden   = which !== 'forgot';
+        secReset.hidden    = which !== 'reset';
         clearAll();
       }
-
-      document.getElementById('btn-show-register').addEventListener('click', function () {
-        showSection('register');
-        document.getElementById('re-username').focus();
-      });
-      document.getElementById('btn-show-login').addEventListener('click', function () {
-        showSection('login');
-        document.getElementById('li-email').focus();
-      });
 
       /* ---- Helpers ---- */
       function setErr(id, msg) {
@@ -219,42 +274,73 @@
         el.textContent = msg;
         el.className   = 'loginStatusMsg' + (ok ? ' loginStatusMsg--ok' : '');
       }
+      function setLoading(id, on) {
+        var el = document.getElementById(id);
+        if (el) el.disabled = on;
+      }
 
-      /* After successful auth, go back or to home */
       function onSuccess() {
         var ref = document.referrer;
-        /* If referrer is same origin and not the login page itself, go back */
-        if (ref && ref.indexOf(window.location.origin) === 0 &&
-            ref.indexOf('login.html') === -1) {
+        if (ref && ref.indexOf(window.location.origin) === 0 && ref.indexOf('login.html') === -1) {
           location.href = ref;
         } else {
           location.href = '../index.html';
         }
       }
 
+      /* ---- Listen for PASSWORD_RECOVERY event ---- */
+      IB_AUTH.onAuthStateChange(function (event, session) {
+        if (event === 'PASSWORD_RECOVERY') {
+          showSection('reset');
+        }
+      });
+
+      /* ---- Redirect if already signed in ---- */
+      IB_AUTH.init(function (session) {
+        if (session && secReset.hidden) onSuccess();
+      });
+
+      /* ---- Section toggles ---- */
+      document.getElementById('btn-show-register').addEventListener('click', function () {
+        showSection('register');
+        document.getElementById('re-username').focus();
+      });
+      document.getElementById('btn-show-login').addEventListener('click', function () {
+        showSection('login');
+        document.getElementById('li-email').focus();
+      });
+      document.getElementById('btn-show-forgot').addEventListener('click', function () {
+        showSection('forgot');
+        document.getElementById('fp-email').focus();
+      });
+      document.getElementById('btn-back-to-login').addEventListener('click', function () {
+        showSection('login');
+        document.getElementById('li-email').focus();
+      });
+
       /* ---- Login ---- */
       document.getElementById('btn-login').addEventListener('click', function () {
         clearAll();
         var email = document.getElementById('li-email').value.trim();
         var pw    = document.getElementById('li-password').value;
-        var ok    = true;
-        if (!email) { setErr('li-err-email', 'Email is required.'); markInvalid('li-email', true); ok = false; }
-        if (!pw)    { setErr('li-err-password', 'Password is required.'); markInvalid('li-password', true); ok = false; }
-        if (!ok) return;
+        var valid = true;
+        if (!email) { setErr('li-err-email', 'Email is required.'); markInvalid('li-email', true); valid = false; }
+        if (!pw)    { setErr('li-err-password', 'Password is required.'); markInvalid('li-password', true); valid = false; }
+        if (!valid) return;
 
-        var res = IB_AUTH.login(email, pw);
-        if (!res.ok) {
-          setStatus('login-msg', res.msg, false);
-          if (res.msg.indexOf('email') !== -1) markInvalid('li-email', true);
-          else                                  markInvalid('li-password', true);
-        } else {
-          setStatus('login-msg', 'Signed in! Redirecting…', true);
-          setTimeout(onSuccess, 800);
-        }
+        setLoading('btn-login', true);
+        IB_AUTH.login(email, pw).then(function (res) {
+          setLoading('btn-login', false);
+          if (!res.ok) {
+            setStatus('login-msg', res.msg, false);
+          } else {
+            setStatus('login-msg', 'Signed in! Redirecting…', true);
+            setTimeout(onSuccess, 800);
+          }
+        });
       });
 
-      /* Allow Enter key to submit login */
-      ['li-email','li-password'].forEach(function (id) {
+      ['li-email', 'li-password'].forEach(function (id) {
         document.getElementById(id).addEventListener('keydown', function (e) {
           if (e.key === 'Enter') document.getElementById('btn-login').click();
         });
@@ -267,40 +353,98 @@
         var email    = document.getElementById('re-email').value.trim();
         var pw       = document.getElementById('re-password').value;
         var cfm      = document.getElementById('re-confirm').value;
-        var ok       = true;
+        var valid    = true;
 
         if (!username || username.length < 2) {
           setErr('re-err-username', 'Username must be at least 2 characters.');
-          markInvalid('re-username', true); ok = false;
+          markInvalid('re-username', true); valid = false;
         }
         if (!email) {
           setErr('re-err-email', 'Email is required.');
-          markInvalid('re-email', true); ok = false;
+          markInvalid('re-email', true); valid = false;
         }
         if (!pw || pw.length < 6) {
           setErr('re-err-password', 'Password must be at least 6 characters.');
-          markInvalid('re-password', true); ok = false;
+          markInvalid('re-password', true); valid = false;
         }
         if (pw && cfm !== pw) {
           setErr('re-err-confirm', 'Passwords do not match.');
-          markInvalid('re-confirm', true); ok = false;
+          markInvalid('re-confirm', true); valid = false;
         }
-        if (!ok) return;
+        if (!valid) return;
 
-        var res = IB_AUTH.register(username, email, pw);
-        if (!res.ok) {
-          setStatus('register-msg', res.msg, false);
-          if (res.msg.indexOf('email') !== -1) markInvalid('re-email', true);
-        } else {
-          setStatus('register-msg', 'Account created! Redirecting…', true);
-          setTimeout(onSuccess, 800);
-        }
+        setLoading('btn-register', true);
+        IB_AUTH.register(username, email, pw).then(function (res) {
+          setLoading('btn-register', false);
+          if (!res.ok) {
+            setStatus('register-msg', res.msg, false);
+          } else {
+            setStatus('register-msg', 'Account created! Check your email to verify your address.', true);
+          }
+        });
       });
 
-      /* Allow Enter key to submit register */
-      ['re-username','re-email','re-password','re-confirm'].forEach(function (id) {
+      ['re-username', 're-email', 're-password', 're-confirm'].forEach(function (id) {
         document.getElementById(id).addEventListener('keydown', function (e) {
           if (e.key === 'Enter') document.getElementById('btn-register').click();
+        });
+      });
+
+      /* ---- Forgot password ---- */
+      document.getElementById('btn-forgot').addEventListener('click', function () {
+        clearAll();
+        var email = document.getElementById('fp-email').value.trim();
+        if (!email) {
+          setErr('fp-err-email', 'Email is required.');
+          markInvalid('fp-email', true);
+          return;
+        }
+        setLoading('btn-forgot', true);
+        IB_AUTH.resetPassword(email).then(function (res) {
+          setLoading('btn-forgot', false);
+          if (!res.ok) {
+            setStatus('forgot-msg', res.msg, false);
+          } else {
+            setStatus('forgot-msg', 'Reset link sent — check your inbox.', true);
+          }
+        });
+      });
+
+      document.getElementById('fp-email').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') document.getElementById('btn-forgot').click();
+      });
+
+      /* ---- Set new password (after clicking reset link) ---- */
+      document.getElementById('btn-reset').addEventListener('click', function () {
+        clearAll();
+        var nw    = document.getElementById('rp-password').value;
+        var cfm   = document.getElementById('rp-confirm').value;
+        var valid = true;
+        if (!nw || nw.length < 6) {
+          setErr('rp-err-password', 'Password must be at least 6 characters.');
+          markInvalid('rp-password', true); valid = false;
+        }
+        if (nw && cfm !== nw) {
+          setErr('rp-err-confirm', 'Passwords do not match.');
+          markInvalid('rp-confirm', true); valid = false;
+        }
+        if (!valid) return;
+
+        setLoading('btn-reset', true);
+        IB_AUTH.changePassword(nw).then(function (res) {
+          setLoading('btn-reset', false);
+          if (!res.ok) {
+            setStatus('reset-msg', res.msg, false);
+          } else {
+            setStatus('reset-msg', 'Password updated! Redirecting…', true);
+            setTimeout(onSuccess, 1500);
+          }
+        });
+      });
+
+      ['rp-password', 'rp-confirm'].forEach(function (id) {
+        document.getElementById(id).addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') document.getElementById('btn-reset').click();
         });
       });
 

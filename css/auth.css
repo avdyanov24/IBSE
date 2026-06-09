@@ -12,7 +12,6 @@
 
 /* Components whose bg must stay dark regardless of theme */
 [data-theme="dark"] .navDrawer       { background: #1a1918 !important; }
-[data-theme="dark"] .footerDark      { background: #0c0c0b !important; color: #f5f3ee; }
 
 /* Cards, sections, controls */
 [data-theme="dark"] .card            { background: var(--canvas); }

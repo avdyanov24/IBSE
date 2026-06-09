@@ -1,97 +1,72 @@
 /* ============================================================
-   IB Schools of Europe — Footer
+   IB Schools of Europe — Footer (Telha Clarke-inspired)
    ============================================================ */
-
-:root {
-  --yellow: #f5e642;
-  --yellow-dim: rgba(245, 230, 66, 0.15);
-}
 
 .footer {
   margin-top: clamp(64px, 10vh, 128px);
-  overflow: hidden;
-  background: var(--ink); /* dark bg — all child text is set for dark context */
+  background: var(--canvas);
+  border-top: 1px solid var(--border);
 }
 
-/* kept as utility alias; .footer already carries dark bg */
-.footerDark {
-  background: var(--ink);
-  overflow: hidden;
-}
-
-/* ── main body ───────────────────────────────────────────── */
+/* ── main 3-col body ───────────────────────────────────────── */
 .footerBody {
   display: grid;
-  grid-template-columns: 1.4fr 0.7fr 1fr;
+  grid-template-columns: 1.4fr 0.6fr 1fr;
   gap: clamp(32px, 5vw, 80px);
-  padding: clamp(56px, 8vw, 100px) var(--px) clamp(40px, 5vw, 72px);
+  padding: clamp(64px, 8vw, 100px) var(--px) clamp(48px, 6vw, 80px);
   align-items: start;
-  border-bottom: 1px solid rgba(255,255,255,0.07);
 }
 
-/* ── CTA col ─────────────────────────────────────────────── */
+/* ── CTA col ───────────────────────────────────────────────── */
 .footerCtaSub {
+  display: block;
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: .18em;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: var(--ink);
+  opacity: 0.4;
   margin-bottom: 20px;
 }
 
 .footerCtaLink {
   font-family: var(--serif);
   font-weight: 700;
-  font-style: italic;
   font-size: clamp(28px, 3.6vw, 52px);
   line-height: 1.05;
-  color: rgba(255,255,255,0.9);
+  color: var(--ink);
   display: inline-block;
   position: relative;
-  transition: color 0.25s;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 4px;
+  transition: color 0.25s, border-color 0.25s;
 }
-.footerCtaLink::after {
-  content: '';
-  position: absolute;
-  left: 0; bottom: -5px;
-  width: 100%; height: 1px;
-  background: var(--yellow);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.3s ease;
-}
-.footerCtaLink:hover { color: var(--yellow); }
-.footerCtaLink:hover::after { transform: scaleX(1); }
 
-/* ── nav col ─────────────────────────────────────────────── */
+.footerCtaLink:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── nav col ───────────────────────────────────────────────── */
 .footerNav {
   display: flex;
   flex-direction: column;
   gap: 14px;
   padding-top: 4px;
-  border-left: 1px solid rgba(255,255,255,0.08);
-  padding-left: clamp(24px, 3vw, 48px);
-}
-
-.footerNavLabel {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  color: var(--yellow);
-  margin-bottom: 4px;
 }
 
 .footerNav a {
   font-family: var(--sans);
   font-size: 14px;
-  color: rgba(255,255,255,0.5);
-  transition: color 0.2s;
+  color: var(--ink);
+  opacity: 0.5;
+  transition: opacity 0.2s;
   width: fit-content;
 }
-.footerNav a:hover { color: var(--yellow); }
 
-/* ── info col ────────────────────────────────────────────── */
+.footerNav a:hover { opacity: 1; }
+
+/* ── info col ──────────────────────────────────────────────── */
 .footerInfo {
   display: flex;
   flex-direction: column;
@@ -107,13 +82,13 @@
 
 .footerInfoLabel {
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--yellow);
-  padding-top: 3px;
+  color: var(--ink);
+  opacity: 0.35;
+  padding-top: 2px;
   flex-shrink: 0;
-  width: 12px;
+  width: 16px;
 }
 
 .footerInfoRow span:not(.footerInfoLabel),
@@ -121,69 +96,187 @@
   font-family: var(--sans);
   font-size: 13px;
   line-height: 1.65;
-  color: rgba(255,255,255,0.45);
-  transition: color 0.2s;
+  color: var(--ink);
+  opacity: 0.55;
+  transition: opacity 0.2s;
 }
-.footerInfoRow a:hover { color: var(--yellow); }
 
-/* ── wordmark ─────────────────────────────────────────────── */
+.footerInfoRow a:hover { opacity: 1; }
+
+/* ── newsletter / bottom strip ─────────────────────────────── */
+.footerStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px var(--px);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footerStripLeft {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+.footerNewsletterForm {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(20,20,20,0.25);
+  flex: 1;
+  max-width: 260px;
+}
+
+.footerNewsletterInput {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+  padding: 8px 0;
+  min-width: 0;
+}
+
+.footerNewsletterInput::placeholder { color: var(--ink); opacity: 0.35; }
+
+.footerNewsletterBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
+  font-size: 16px;
+  padding: 4px 4px 4px 8px;
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s;
+  line-height: 1;
+}
+
+.footerNewsletterBtn:hover { opacity: 1; transform: translateX(4px); }
+
+.footerBackTop {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  white-space: nowrap;
+}
+
+.footerBackTop:hover { opacity: 1; }
+
+/* ── invisible scroll trigger zone ────────────────────────── */
+.footerSeam {
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── fixed viewport side bars ──────────────────────────────── */
+.footerSideBar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: clamp(20px, 2.4vw, 44px);
+  background: #141414;
+  z-index: 900;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.footerSideBar--left  { left: 0;  transform: translateX(-100%); }
+.footerSideBar--right { right: 0; transform: translateX(100%); }
+
+.footerSideBar.active { transform: translateX(0); }
+
+/* ── wordmark ──────────────────────────────────────────────── */
 .footerWordmark {
+  background: #141414; /* always dark — intentional, theme-independent */
   overflow: hidden;
+  padding-top: clamp(28px, 4vw, 56px);
+}
+
+.footerWordmarkInner {
+  transform: translateY(72px);
+  opacity: 0;
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.25s,
+              opacity 0.7s ease 0.25s;
+}
+
+.footerWordmark.wm-in .footerWordmarkInner {
+  transform: translateY(0);
+  opacity: 1;
 }
 
 .footerWordmarkText {
   display: block;
-  padding: clamp(20px, 3vw, 52px) var(--px) clamp(24px, 3.5vw, 56px);
+  padding: 0 var(--px) clamp(14px, 2.5vw, 32px);
   line-height: 0.85;
   cursor: default;
   user-select: none;
   font-family: var(--serif);
   font-style: italic;
   font-weight: 700;
-  font-size: clamp(56px, 13.5vw, 220px);
-  color: rgba(255,255,255,0.06); /* ghost text on dark bg */
-  letter-spacing: -0.02em;
+  font-size: clamp(52px, 12vw, 210px);
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: -0.025em;
   white-space: nowrap;
 }
 
-/* ── base strip ──────────────────────────────────────────── */
-.footerBase {
+/* ── legal base ─────────────────────────────────────────────── */
+.footerLegal {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 18px var(--px);
-  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 16px var(--px);
+  background: #141414; /* always dark — intentional, theme-independent */
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
   flex-wrap: wrap;
   gap: 8px;
 }
 
-.footerBase span,
-.footerBase a {
+.footerLegal span,
+.footerLegal a {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.25);
+  color: rgba(255, 255, 255, 0.25);
   transition: color 0.2s;
 }
-.footerBase a:hover { color: var(--yellow); }
 
-/* ── responsive ──────────────────────────────────────────── */
+.footerLegal a:hover { color: rgba(255, 255, 255, 0.6); }
+
+/* ── responsive ─────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .footerBody {
     grid-template-columns: 1fr 1fr;
   }
   .footerCta { grid-column: 1 / -1; }
-  .footerNav {
-    border-left: none;
-    padding-left: 0;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    padding-top: 24px;
-  }
 }
 
 @media (max-width: 560px) {
   .footerBody { grid-template-columns: 1fr; }
-  .footerBase .footerDisclaimer { display: none; }
-  .footerBase { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .footerStrip { flex-direction: column; align-items: flex-start; }
+  .footerNewsletterForm { max-width: 100%; width: 100%; }
+  .footerLegal { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footerWordmarkInner {
+    transition: none;
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .footerSideBar {
+    transition: none;
+    transform: translateX(0) !important;
+  }
 }
