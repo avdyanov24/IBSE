@@ -437,6 +437,30 @@ function initReveal() {
   document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
 }
 
+/* ---- view toggle (mobile list / compact grid) ----------- */
+function initViewToggle() {
+  var toggleGroup = document.getElementById('view-toggle');
+  var gridWrap    = document.querySelector('.gridWrap');
+  if (!toggleGroup || !gridWrap) return;
+
+  // Default to grid (2-col cards); list switches to the single-column view
+  applyView(localStorage.getItem('ib_view') || 'grid');
+
+  toggleGroup.querySelectorAll('.viewToggleBtn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      applyView(btn.dataset.view);
+      localStorage.setItem('ib_view', btn.dataset.view);
+    });
+  });
+
+  function applyView(view) {
+    toggleGroup.querySelectorAll('.viewToggleBtn').forEach(function(b) {
+      b.classList.toggle('active', b.dataset.view === view);
+    });
+    gridWrap.classList.toggle('gridWrap--list', view === 'list');
+  }
+}
+
 /* ---- url params ----------------------------------------- */
 function checkUrlParams() {
   const p = new URLSearchParams(location.search);
@@ -455,6 +479,7 @@ function init() {
   initFormModal();
   initConfirmModal();
   initReveal();
+  initViewToggle();
   checkUrlParams();
 
   // hide reset button initially

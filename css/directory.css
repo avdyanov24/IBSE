@@ -220,6 +220,38 @@
 }
 .controlsReset:hover { color: var(--accent); border-color: var(--accent); }
 
+/* ---- View toggle (mobile only) -------------------------- */
+.viewToggle {
+  display:     none; /* hidden on tablet/desktop */
+  border:      1px solid rgba(20,20,20,.15);
+  overflow:    hidden;
+  flex:        none;
+  align-self:  flex-end;
+}
+@media (max-width: 599px) { .viewToggle { display: flex; } }
+
+.viewToggleBtn {
+  background: transparent;
+  border:     0;
+  padding:    8px 11px;
+  cursor:     pointer;
+  color:      rgba(20,20,20,.38);
+  display:    flex;
+  align-items:     center;
+  justify-content: center;
+  transition: background .15s, color .15s;
+}
+.viewToggleBtn + .viewToggleBtn { border-left: 1px solid rgba(20,20,20,.15); }
+.viewToggleBtn:hover  { color: var(--ink); }
+.viewToggleBtn.active { background: var(--ink); color: #fff; }
+.viewToggleBtn svg    { width: 16px; height: 16px; }
+
+[data-theme="dark"] .viewToggle                      { border-color: var(--border); }
+[data-theme="dark"] .viewToggleBtn                   { color: rgba(245,243,238,.35); }
+[data-theme="dark"] .viewToggleBtn + .viewToggleBtn  { border-left-color: var(--border); }
+[data-theme="dark"] .viewToggleBtn:hover             { color: #f5f3ee; }
+[data-theme="dark"] .viewToggleBtn.active            { background: #f5f3ee; color: #111110; }
+
 /* ---- Grid ----------------------------------------------- */
 .gridWrap { padding: clamp(40px, 7vh, 96px) var(--px); }
 
@@ -230,3 +262,162 @@
 }
 @media (min-width: 600px) { .schoolGrid { grid-template-columns: repeat(2,1fr); } }
 @media (min-width: 1024px) { .schoolGrid { grid-template-columns: repeat(3,1fr); } }
+
+/* ---- Mobile: 2-column card grid (always on phones) ------- */
+@media (max-width: 599px) {
+
+  /* Tighten side padding so both cards fill the screen width */
+  .gridWrap { padding-left: 10px; padding-right: 10px; overflow: hidden; }
+
+  /* 2 columns — minmax(0,1fr) forces each column to share space equally
+     and never grow wider than half the container, regardless of content */
+  .schoolGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-items: start;
+  }
+
+  /* no stagger in 2-col */
+  .cardOffset { padding-top: 0; }
+
+  /* ---- Card surface --------------------------------------- */
+  .card {
+    position: relative;
+    z-index: 1;
+    border-radius: 16px;
+    background: var(--canvas);
+    border: 1px solid rgba(20,20,20,0.08);
+    box-shadow:
+      0 1px 3px  rgba(0,0,0,0.05),
+      0 4px 12px rgba(0,0,0,0.08);
+    transition:
+      transform     .42s cubic-bezier(.34,1.56,.64,1),
+      box-shadow    .35s ease,
+      border-color  .35s ease,
+      margin-bottom .42s cubic-bezier(.34,1.56,.64,1);
+    margin-bottom: 0;
+  }
+
+  /* Image: top corners match the card */
+  .cardMedia {
+    aspect-ratio: 1 / 1;
+    margin-bottom: 0;
+    border-radius: 16px 16px 0 0;
+  }
+
+  /* Text on the card surface */
+  .cardBody {
+    padding: 8px 10px 10px;
+    gap: 3px;
+  }
+
+  .cardName {
+    font-size: 13px;
+    margin-bottom: 3px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .cardMeta {
+    font-size: 9px;
+    letter-spacing: .10em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cardProgs {
+    justify-content: flex-start;
+    max-width: none;
+    margin-top: 5px;
+  }
+
+  .progBadge { font-size: 8px; padding: 2px 5px; }
+
+  .cardFav { width: 30px; height: 30px; font-size: 12px; top: 7px; right: 7px; }
+  .cardHoverBar { bottom: 8px; left: 8px; right: 8px; }
+  .cardHoverIndex { font-size: 9px; }
+
+  /* ---- Lift + push ---------------------------------------- */
+  .card:hover,
+  .card:active {
+    transform: translateY(-14px);
+    margin-bottom: 14px;
+    z-index: 5;
+    border-color: rgba(20,20,20,0.14);
+    box-shadow:
+      0 2px 4px  rgba(0,0,0,0.04),
+      0 14px 32px rgba(0,0,0,0.17),
+      0 30px 64px rgba(0,0,0,0.09);
+  }
+
+  /* ---- Dark mode ------------------------------------------ */
+  [data-theme="dark"] .card {
+    border-color: rgba(255,255,255,0.09);
+    box-shadow:
+      0 1px 3px  rgba(0,0,0,0.28),
+      0 4px 12px rgba(0,0,0,0.34);
+  }
+
+  [data-theme="dark"] .card:hover,
+  [data-theme="dark"] .card:active {
+    border-color: rgba(255,255,255,0.18);
+    box-shadow:
+      0 2px 4px  rgba(0,0,0,0.20),
+      0 14px 32px rgba(0,0,0,0.50),
+      0 30px 64px rgba(0,0,0,0.30);
+  }
+
+  /* ---- List mode (toggle: big single-column view) --------- */
+  .gridWrap--list .schoolGrid {
+    grid-template-columns: 1fr;
+    gap: clamp(48px, 6vh, 80px);
+    align-items: stretch;
+  }
+
+  .gridWrap--list .cardOffset { padding-top: clamp(40px, 6vh, 96px); }
+
+  .gridWrap--list .card {
+    border-radius: 0;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+    margin-bottom: 0;
+  }
+
+  .gridWrap--list .cardMedia {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 20px;
+    border-radius: 0;
+  }
+
+  .gridWrap--list .cardBody { padding: 0; gap: 14px; }
+
+  .gridWrap--list .cardName {
+    font-size: clamp(19px, 4.5vw, 27px);
+    margin-bottom: 7px;
+    display: block;
+    overflow: visible;
+  }
+
+  .gridWrap--list .cardMeta { font-size: 11px; letter-spacing: .18em; }
+  .gridWrap--list .cardProgs { justify-content: flex-end; max-width: 120px; margin-top: 0; }
+  .gridWrap--list .progBadge { font-size: 10px; padding: 3px 8px; }
+  .gridWrap--list .cardFav { width: 38px; height: 38px; font-size: 15px; top: 14px; right: 14px; }
+  .gridWrap--list .cardHoverBar { bottom: 14px; left: 14px; right: 14px; }
+  .gridWrap--list .cardHoverIndex { font-size: 11px; }
+
+  /* reset lift animation in list mode */
+  .gridWrap--list .card:hover,
+  .gridWrap--list .card:active {
+    transform: none;
+    margin-bottom: 0;
+    border: none;
+    box-shadow: none;
+  }
+
+  [data-theme="dark"] .gridWrap--list .card { border: none; box-shadow: none; }
+
+}
