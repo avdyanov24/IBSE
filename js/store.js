@@ -4,23 +4,24 @@ const STORE_KEY = 'ibse:schools:v2';
 
 function _load() {
   try {
-    var raw = localStorage.getItem(STORE_KEY);
+    const raw = localStorage.getItem(STORE_KEY);
     if (!raw) {
-      var seed = SEEDED_SCHOOLS.map(function(s) { return Object.assign({}, s); });
+      const seed = SEEDED_SCHOOLS.map(function(s) { return Object.assign({}, s); });
       localStorage.setItem(STORE_KEY, JSON.stringify(seed));
       return seed;
     }
-    var parsed = JSON.parse(raw);
+    let parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) return SEEDED_SCHOOLS.map(function(s) { return Object.assign({}, s); });
 
-    /* Backfill fields added to SEEDED_SCHOOLS after first cache (e.g. lat/lng, imageUrl) */
-    var seedMap = {};
+    /* If we improved the seeded data after someone already visited,
+       copy the new fields (like lat/lng or a better image) into their saved copy */
+    const seedMap = {};
     SEEDED_SCHOOLS.forEach(function(s) { seedMap[s.id] = s; });
-    var dirty = false;
+    let dirty = false;
     parsed = parsed.map(function(school) {
-      var seed = seedMap[school.id];
+      const seed = seedMap[school.id];
       if (!seed) return school;
-      var upd = Object.assign({}, school);
+      const upd = Object.assign({}, school);
       if (seed.lat  != null && upd.lat  !== seed.lat)  { upd.lat  = seed.lat;  dirty = true; }
       if (seed.lng  != null && upd.lng  !== seed.lng)  { upd.lng  = seed.lng;  dirty = true; }
       if (seed.imageUrl && (!upd.imageUrl || upd.imageUrl.endsWith('.jpeg'))) {
@@ -60,9 +61,9 @@ function getSchoolById(id) {
 }
 
 function addSchool(data) {
-  var schools = _load();
-  var id = 'user-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-  var school = {
+  const schools = _load();
+  const id = 'user-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+  const school = {
     id: id,
     name: data.name,
     city: data.city,
@@ -82,8 +83,8 @@ function addSchool(data) {
 }
 
 function updateSchool(id, data) {
-  var schools = _load();
-  var idx = schools.findIndex(function(s) { return s.id === id; });
+  const schools = _load();
+  const idx = schools.findIndex(function(s) { return s.id === id; });
   if (idx === -1) return false;
   schools[idx] = Object.assign({}, schools[idx], {
     name: data.name,
@@ -101,16 +102,18 @@ function updateSchool(id, data) {
 }
 
 function deleteSchool(id) {
-  var schools = _load();
-  var next = schools.filter(function(s) { return s.id !== id; });
-  if (next.length === schools.length) return false;
+  const schools = _load();
+  // Seeded schools are part of the directory itself — only user-added entries can be removed
+  const school = schools.find(function(s) { return s.id === id; });
+  if (!school || !school.userAdded) return false;
+  const next = schools.filter(function(s) { return s.id !== id; });
   _save(next);
   return true;
 }
 
 function toggleFavorite(id) {
-  var schools = _load();
-  var idx = schools.findIndex(function(s) { return s.id === id; });
+  const schools = _load();
+  const idx = schools.findIndex(function(s) { return s.id === id; });
   if (idx === -1) return false;
   schools[idx].favorite = !schools[idx].favorite;
   _save(schools);

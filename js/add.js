@@ -1,13 +1,13 @@
 /* ---- nav scroll state (scroll-linked fade) ---- */
 (function() {
-  var nav = document.getElementById('nav');
+  const nav = document.getElementById('nav');
   if (!nav) return;
-  var hasHero   = document.querySelector('.hero, .pageHeroImg, .addHero');
-  var FULL_AT   = 300;
-  var MAX_ALPHA = 0.82;
+  const hasHero   = document.querySelector('.hero, .pageHeroImg, .addHero');
+  const FULL_AT   = 300;
+  const MAX_ALPHA = 0.82;
   function update() {
-    var y     = window.scrollY;
-    var alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
+    const y     = window.scrollY;
+    const alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
     nav.style.background = 'rgba(22,22,22,' + alpha.toFixed(3) + ')';
     nav.classList.toggle('nav--scrolled', y > 80 || !hasHero);
   }
@@ -17,27 +17,27 @@
 
 /* ---- image panel: primary zone + 2x2 gallery slots ---- */
 (function() {
-  var MAX_BYTES = 2 * 1024 * 1024; /* 2 MB per image */
+  const MAX_BYTES = 2 * 1024 * 1024; /* 2 MB per image */
 
-  /* FileReader helper -- calls cb(dataUrl) on success */
+  /* Read the chosen image file and hand back a data URL we can store */
   function readFile(file, cb) {
     if (!file || !file.type.startsWith('image/')) return;
     if (file.size > MAX_BYTES) {
       alert('That image is larger than 2 MB and may exceed storage limits.\nPlease paste a URL instead, or choose a smaller file.');
       return;
     }
-    var reader = new FileReader();
+    const reader = new FileReader();
     reader.onload = function(e) { cb(e.target.result); };
     reader.readAsDataURL(file);
   }
 
   /* ---- PRIMARY ZONE ---- */
-  var dropZone  = document.getElementById('drop-zone');
-  var fileInput = document.getElementById('f-image-file');
-  var urlInput  = document.getElementById('f-imageurl');
-  var dataField = document.getElementById('f-imagedata'); /* hidden -- stores data URL */
-  var preview   = document.getElementById('img-preview');
-  var removeBtn = document.getElementById('img-remove');
+  const dropZone  = document.getElementById('drop-zone');
+  const fileInput = document.getElementById('f-image-file');
+  const urlInput  = document.getElementById('f-imageurl');
+  const dataField = document.getElementById('f-imagedata'); /* hidden -- stores data URL */
+  const preview   = document.getElementById('img-preview');
+  const removeBtn = document.getElementById('img-remove');
 
   if (dropZone && fileInput && urlInput) {
     function applyPrimary(src) {
@@ -62,7 +62,7 @@
       });
     });
     urlInput.addEventListener('input', function() {
-      var val = urlInput.value.trim();
+      const val = urlInput.value.trim();
       if (dataField) dataField.value = '';
       if (val && /^https?:\/\//i.test(val)) { applyPrimary(val); }
       else if (!val) { clearPrimary(); }
@@ -95,9 +95,9 @@
 
   /* ---- GALLERY SLOTS (2x2 grid of small slots) ---- */
   document.querySelectorAll('.addGallerySlot').forEach(function(slot) {
-    var input = slot.querySelector('.addGalleryInput');
-    var img   = slot.querySelector('.addGalleryPreview');
-    var rmBtn = slot.querySelector('.addGalleryRemove');
+    const input = slot.querySelector('.addGalleryInput');
+    const img   = slot.querySelector('.addGalleryPreview');
+    const rmBtn = slot.querySelector('.addGalleryRemove');
 
     function applySlot(src) {
       img.src = src;
@@ -140,20 +140,21 @@
 
 /* ---- main form logic ---- */
 (function() {
-  var params    = new URLSearchParams(location.search);
-  var editId    = params.get('id');
-  var isEdit    = Boolean(editId && editId.trim());
-  var TODAY     = new Date().getFullYear();
-  var form      = document.getElementById('school-form');
-  var statusEl  = document.getElementById('form-status');
-  var submitBtn = document.getElementById('submit-btn');
+  const params    = new URLSearchParams(location.search);
+  const editId    = params.get('id');
+  const isEdit    = Boolean(editId && editId.trim());
+  const TODAY     = new Date().getFullYear();
+  const form      = document.getElementById('school-form');
+  const statusEl  = document.getElementById('form-status');
+  const submitBtn = document.getElementById('submit-btn');
+  if (!form) return; // only run on add.html, where the form exists
 
   /* ---- mobile nav ------------------------------------ */
-  var burger = document.getElementById('nav-burger');
-  var drawer = document.getElementById('nav-drawer');
+  const burger = document.getElementById('nav-burger');
+  const drawer = document.getElementById('nav-drawer');
   if (burger && drawer) {
     burger.addEventListener('click', function() {
-      var open = drawer.classList.toggle('open');
+      const open = drawer.classList.toggle('open');
       burger.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
@@ -173,7 +174,7 @@
 
   /* ---- edit mode ------------------------------------- */
   if (isEdit) {
-    var school = getSchoolById(editId);
+    const school = getSchoolById(editId);
     if (!school || !school.userAdded) {
       form.innerHTML = '<p class="fieldError" style="font-size:15px;padding-top:20px">Only schools you have added can be edited.</p><div style="margin-top:20px"><a href="../index.html" class="btnOutline">Back to directory</a></div>';
     } else {
@@ -191,11 +192,11 @@
 
       /* Restore existing cover image */
       if (school.imageUrl) {
-        var urlEl  = document.getElementById('f-imageurl');
-        var dataEl = document.getElementById('f-imagedata');
-        var prev   = document.getElementById('img-preview');
-        var zone   = document.getElementById('drop-zone');
-        var rmBtn  = document.getElementById('img-remove');
+        const urlEl  = document.getElementById('f-imageurl');
+        const dataEl = document.getElementById('f-imagedata');
+        const prev   = document.getElementById('img-preview');
+        const zone   = document.getElementById('drop-zone');
+        const rmBtn  = document.getElementById('img-remove');
         if (/^https?:\/\//i.test(school.imageUrl)) {
           if (urlEl) urlEl.value = school.imageUrl;
         } else if (/^data:image\//i.test(school.imageUrl)) {
@@ -207,11 +208,11 @@
 
       /* Restore additional gallery images */
       if (school.galleryImages && school.galleryImages.length) {
-        var slots = document.querySelectorAll('.addGallerySlot');
+        const slots = document.querySelectorAll('.addGallerySlot');
         school.galleryImages.forEach(function(src, i) {
           if (!slots[i] || !src) return;
-          var img   = slots[i].querySelector('.addGalleryPreview');
-          var rmBtn = slots[i].querySelector('.addGalleryRemove');
+          const img   = slots[i].querySelector('.addGalleryPreview');
+          const rmBtn = slots[i].querySelector('.addGalleryRemove');
           img.src = src;
           slots[i].classList.add('has-image');
           slots[i].dataset.src = src;
@@ -229,8 +230,8 @@
   }
 
   /* ---- helpers --------------------------------------- */
-  function setErr(id, msg) { var el = document.getElementById(id); if (el) el.textContent = msg; }
-  function markInvalid(id, v) { var el = document.getElementById(id); if (el) el.classList.toggle('invalid', v); }
+  function setErr(id, msg) { const el = document.getElementById(id); if (el) el.textContent = msg; }
+  function markInvalid(id, v) { const el = document.getElementById(id); if (el) el.classList.toggle('invalid', v); }
   function clearErrors() {
     /* fieldError spans may be inside the form OR in the aside panel */
     document.querySelectorAll('.fieldError').forEach(function(e) { e.textContent = ''; });
@@ -245,36 +246,36 @@
   /* ---- validation ------------------------------------ */
   function validate() {
     clearErrors();
-    var ok = true;
-    var name     = document.getElementById('f-name').value.trim();
-    var city     = document.getElementById('f-city').value.trim();
-    var country  = document.getElementById('f-country').value.trim();
-    var yearRaw  = document.getElementById('f-year').value.trim();
-    var language = document.getElementById('f-language').value.trim();
-    var desc     = document.getElementById('f-description').value.trim();
+    let ok = true;
+    const name     = document.getElementById('f-name').value.trim();
+    const city     = document.getElementById('f-city').value.trim();
+    const country  = document.getElementById('f-country').value.trim();
+    const yearRaw  = document.getElementById('f-year').value.trim();
+    const language = document.getElementById('f-language').value.trim();
+    const desc     = document.getElementById('f-description').value.trim();
 
     /* Primary image: prefer file data URL, fall back to typed URL */
-    var dataField = document.getElementById('f-imagedata');
-    var imgData   = dataField ? dataField.value.trim() : '';
-    var imgUrl    = document.getElementById('f-imageurl').value.trim();
-    var primaryImg = imgData || imgUrl;
+    const dataField = document.getElementById('f-imagedata');
+    const imgData   = dataField ? dataField.value.trim() : '';
+    const imgUrl    = document.getElementById('f-imageurl').value.trim();
+    const primaryImg = imgData || imgUrl;
 
     /* Gallery images: collect non-empty data-src from each slot */
-    var galleryImages = [];
+    const galleryImages = [];
     document.querySelectorAll('.addGallerySlot').forEach(function(slot) {
       if (slot.dataset.src) galleryImages.push(slot.dataset.src);
     });
 
-    var progs = [];
+    const progs = [];
     form.querySelectorAll('.addProgCard[data-prog].active').forEach(function(b) { progs.push(b.dataset.prog); });
-    var typeBtn = form.querySelector('.addTypeBtn[data-type].active');
-    var type    = typeBtn ? typeBtn.dataset.type : '';
+    const typeBtn = form.querySelector('.addTypeBtn[data-type].active');
+    const type    = typeBtn ? typeBtn.dataset.type : '';
 
     if (!name || name.length < 2) { setErr('err-name', 'Name is required (min 2 characters).'); markInvalid('f-name', true); ok = false; }
     if (!city)    { setErr('err-city',    'City is required.');    markInvalid('f-city',    true); ok = false; }
     if (!country) { setErr('err-country', 'Country is required.'); markInvalid('f-country', true); ok = false; }
     if (!language){ setErr('err-language','Language is required.'); markInvalid('f-language',true); ok = false; }
-    var yearNum = parseInt(yearRaw, 10);
+    const yearNum = parseInt(yearRaw, 10);
     if (!yearRaw || isNaN(yearNum) || yearNum < 1968 || yearNum > TODAY) {
       setErr('err-year', 'Enter a valid year between 1968 and ' + TODAY + '.'); markInvalid('f-year', true); ok = false;
     }
@@ -299,14 +300,14 @@
   /* ---- submit ---------------------------------------- */
   form.addEventListener('submit', function(e) {
     e.preventDefault();
-    var data = validate();
+    const data = validate();
     if (!data) { showStatus('Please fix the errors above.', true); return; }
 
     if (isEdit) {
-      var ok = updateSchool(editId, data);
+      const ok = updateSchool(editId, data);
       if (!ok) { showStatus('Could not update -- school not found.', true); return; }
       showStatus('School updated successfully!', false);
-      setTimeout(function() { location.href = '../index.html?added=1'; }, 1100);
+      setTimeout(function() { location.href = '../index.html?updated=1'; }, 1100);
     } else {
       addSchool(data);
       showStatus('School added to the directory!', false);

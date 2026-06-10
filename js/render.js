@@ -1,36 +1,38 @@
 /* render.js — DOM rendering for the school directory. */
 
-function _esc(str) {
-  var d = document.createElement('div');
+/* Makes text safe to put inside HTML. Also defined in map.js, details.js and
+   auth.js on purpose — each page only loads some of our JS files. */
+function esc(str) {
+  const d = document.createElement('div');
   d.textContent = String(str == null ? '' : str);
   return d.innerHTML;
 }
 
 function _progBadges(programmes) {
   return programmes.map(function(p) {
-    return '<span class="progBadge">' + _esc(p) + '</span>';
+    return '<span class="progBadge">' + esc(p) + '</span>';
   }).join('');
 }
 
 function renderCard(school, index) {
-  var num      = String(index + 1).padStart(3, '0');
-  var favClass = school.favorite ? ' isFav' : '';
-  var favIcon  = school.favorite ? '&#9733;' : '&#9734;';
-  var offset   = (index % 3 === 1) ? ' cardOffset' : '';
-  var imgSrc   = school.imageUrl || 'images/school-00.jpg';
+  const num      = String(index + 1).padStart(3, '0');
+  const favClass = school.favorite ? ' isFav' : '';
+  const favIcon  = school.favorite ? '&#9733;' : '&#9734;';
+  const offset   = (index % 3 === 1) ? ' cardOffset' : '';
+  const imgSrc   = school.imageUrl || 'images/school-00.jpg';
 
-  var userBtns = school.userAdded
-    ? '<button class="cardHoverBtn cardHoverBtnEdit" data-action="edit" data-id="' + _esc(school.id) + '">Edit</button>' +
-      '<button class="cardHoverBtn cardHoverBtnDelete" data-action="delete" data-id="' + _esc(school.id) + '">Delete</button>'
+  const userBtns = school.userAdded
+    ? '<button class="cardHoverBtn cardHoverBtnEdit" data-action="edit" data-id="' + esc(school.id) + '">Edit</button>' +
+      '<button class="cardHoverBtn cardHoverBtnDelete" data-action="delete" data-id="' + esc(school.id) + '">Delete</button>'
     : '';
 
   return [
-    '<article class="card' + offset + '" role="listitem" data-id="' + _esc(school.id) + '">',
+    '<article class="card' + offset + '" role="listitem" data-id="' + esc(school.id) + '">',
       '<div class="cardMediaLink">',
         '<div class="cardMedia">',
-          '<img class="cardImg" src="' + _esc(imgSrc) + '" alt="' + _esc(school.name) + '" loading="lazy" onerror="this.src=\'images/school-00.jpg\'">',
+          '<img class="cardImg" src="' + esc(imgSrc) + '" alt="' + esc(school.name) + '" loading="lazy" onerror="this.src=\'images/school-00.jpg\'">',
           '<div class="cardMediaHover"></div>',
-          '<button class="cardFav' + favClass + '" data-action="fav" data-id="' + _esc(school.id) + '" aria-label="' + (school.favorite ? 'Remove favorite' : 'Mark favorite') + '" aria-pressed="' + school.favorite + '">' + favIcon + '</button>',
+          '<button class="cardFav' + favClass + '" data-action="fav" data-id="' + esc(school.id) + '" aria-label="' + (school.favorite ? 'Remove favorite' : 'Mark favorite') + '" aria-pressed="' + school.favorite + '">' + favIcon + '</button>',
           '<div class="cardHoverBar">',
             '<span class="cardHoverIndex">&#8470;&nbsp;' + num + '</span>',
             '<div class="cardHoverBtns">' + userBtns + '</div>',
@@ -39,28 +41,24 @@ function renderCard(school, index) {
       '</div>',
       '<div class="cardBody">',
         '<div class="cardText">',
-          '<h3 class="cardName">' + _esc(school.name) + '</h3>',
-          '<p class="cardMeta">' + _esc(school.country) + ' / ' + _esc(school.city) + ' &middot; ' + _esc(school.type === 'public' ? 'Public' : 'Private') + ' &middot; Auth. ' + _esc(school.yearAuthorized) + '</p>',
+          '<h3 class="cardName">' + esc(school.name) + '</h3>',
+          '<p class="cardMeta">' + esc(school.country) + ' / ' + esc(school.city) + ' &middot; ' + esc(school.type === 'public' ? 'Public' : 'Private') + ' &middot; Auth. ' + esc(school.yearAuthorized) + '</p>',
+          // User-added entries haven't been checked against the official IB registry, so we say so
+          (school.userAdded ? '<span class="cardUnverified">Unverified entry</span>' : ''),
         '</div>',
-        '<div class="cardProgs">' + _progBadges(school.programmes) + '</div>',
+        '<div class="cardProgs">' + _progBadges(school.programmes || []) + '</div>',
       '</div>',
     '</article>'
   ].join('');
 }
 
 function renderGrid(schools) {
-  var grid  = document.getElementById('schools-grid');
-  var empty = document.getElementById('empty-state');
+  const grid  = document.getElementById('schools-grid');
+  const empty = document.getElementById('empty-state');
   if (!grid) return;
 
   if (schools.length === 0) {
     if (empty) empty.hidden = false;
-
-    // FLIP: capture old positions before clearing
-    var oldRects = new Map();
-    grid.querySelectorAll('[data-id]').forEach(function(el) {
-      oldRects.set(el.dataset.id, el.getBoundingClientRect());
-    });
     grid.innerHTML = '';
     return;
   }
@@ -68,7 +66,7 @@ function renderGrid(schools) {
   if (empty) empty.hidden = true;
 
   // FLIP: capture old positions
-  var oldRects = new Map();
+  const oldRects = new Map();
   grid.querySelectorAll('[data-id]').forEach(function(el) {
     oldRects.set(el.dataset.id, el.getBoundingClientRect());
   });
@@ -76,15 +74,15 @@ function renderGrid(schools) {
   grid.innerHTML = schools.map(renderCard).join('');
 
   // Animate
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduced) {
     grid.querySelectorAll('[data-id]').forEach(function(el) {
-      var id      = el.dataset.id;
-      var newRect = el.getBoundingClientRect();
-      var old     = oldRects.get(id);
+      const id      = el.dataset.id;
+      const newRect = el.getBoundingClientRect();
+      const old     = oldRects.get(id);
       if (old) {
-        var dx = old.left - newRect.left;
-        var dy = old.top  - newRect.top;
+        const dx = old.left - newRect.left;
+        const dy = old.top  - newRect.top;
         if (dx !== 0 || dy !== 0) {
           el.animate(
             [{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'translate(0,0)' }],
@@ -102,12 +100,12 @@ function renderGrid(schools) {
 }
 
 function updateDirCount(total) {
-  var el = document.getElementById('dir-count');
+  const el = document.getElementById('dir-count');
   if (el) el.textContent = total;
 }
 
 function showToast(text, isError) {
-  var el = document.getElementById('toast');
+  const el = document.getElementById('toast');
   if (!el) return;
   el.textContent = text;
   el.className = 'toast show' + (isError ? ' toastError' : '');
@@ -116,10 +114,10 @@ function showToast(text, isError) {
 }
 
 function populateCountrySelect(schools) {
-  var sel = document.getElementById('country-select');
+  const sel = document.getElementById('country-select');
   if (!sel) return;
-  var countries = getCountries(schools);
+  const countries = getCountries(schools);
   sel.innerHTML = countries.map(function(c) {
-    return '<option value="' + _esc(c) + '">' + (c === 'all' ? 'All countries' : _esc(c)) + '</option>';
+    return '<option value="' + esc(c) + '">' + (c === 'all' ? 'All countries' : esc(c)) + '</option>';
   }).join('');
 }

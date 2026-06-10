@@ -93,26 +93,6 @@
   letter-spacing: -0.02em;
 }
 
-.btnAddSchool {
-  display: none;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 14px 20px;
-  background: var(--ink);
-  color: var(--canvas);
-  border: 0;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background 0.2s;
-}
-.btnAddSchool:hover { background: var(--accent); }
-@media (min-width: 768px) { .btnAddSchool { display: inline-flex; } }
-
 /* ---- Controls ------------------------------------------- */
 .controls {
   border-bottom: 1px solid var(--border);
@@ -185,23 +165,6 @@
   transition: border-color 0.2s;
 }
 .ctrlSelect:hover, .ctrlSelect:focus { border-color: rgba(20,20,20,0.45); }
-
-.btnAddSchoolMobile {
-  display: inline-flex;
-  font-family: var(--mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  padding: 10px 16px;
-  background: var(--ink);
-  color: var(--canvas);
-  border: 0;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background 0.2s;
-}
-.btnAddSchoolMobile:hover { background: var(--accent); }
-@media (min-width: 768px) { .btnAddSchoolMobile { display: none; } }
 
 .controlsPills {
   display: flex;

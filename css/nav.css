@@ -5,10 +5,12 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 50;
-  padding: 28px var(--px) 36px;
+  /* equal top/bottom padding + centered alignment keeps every item on one middle line */
+  padding: 24px var(--px);
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
+  gap: 18px;
   color: #fff;
   pointer-events: none;
   /* background is driven by JS (scroll-linked); only padding + shadow get CSS transitions */
@@ -21,7 +23,7 @@
 .nav--scrolled {
   background: rgba(22, 22, 22, 0.82);
   padding-top: 16px;
-  padding-bottom: 20px;
+  padding-bottom: 16px;
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -50,12 +52,17 @@
 .navLinks {
   pointer-events: auto;
   display: flex;
+  align-items: center;
   gap: clamp(20px, 3.5vw, 48px);
   font-family: var(--mono);
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.22em;
-  translate: 0 -2px;
+  /* dead-centre in the bar regardless of how wide the brand or account icon are */
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }
 .navLinks a { transition: opacity 0.2s; }
 .navLinks a:hover { opacity: 0.5; }

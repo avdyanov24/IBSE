@@ -47,6 +47,8 @@
   pointer-events: auto;
   display:        flex;
   align-items:    center;
+  /* push to the right edge so on mobile it sits beside the burger, not mid-bar */
+  margin-left:    auto;
 }
 
 .authNavBtn {

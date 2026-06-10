@@ -2,7 +2,7 @@
 
 function searchSchools(schools, query) {
   if (!query || !query.trim()) return schools;
-  var q = query.trim().toLowerCase();
+  const q = query.trim().toLowerCase();
   return schools.filter(function(s) {
     return s.name.toLowerCase().includes(q) ||
            s.city.toLowerCase().includes(q) ||
@@ -11,10 +11,10 @@ function searchSchools(schools, query) {
 }
 
 function filterSchools(schools, filters) {
-  var country      = (filters && filters.country)      || 'all';
-  var programmes   = (filters && filters.programmes)   || [];
-  var type         = (filters && filters.type)         || 'all';
-  var favoritesOnly = (filters && filters.favoritesOnly) || false;
+  const country      = (filters && filters.country)      || 'all';
+  const programmes   = (filters && filters.programmes)   || [];
+  const type         = (filters && filters.type)         || 'all';
+  const favoritesOnly = (filters && filters.favoritesOnly) || false;
 
   return schools.filter(function(s) {
     if (country !== 'all' && s.country !== country) return false;
@@ -28,8 +28,8 @@ function filterSchools(schools, filters) {
 }
 
 function sortSchools(schools, by) {
-  var copy = schools.slice();
-  var fns = {
+  const copy = schools.slice();
+  const fns = {
     'name-asc':  function(a,b) { return a.name.localeCompare(b.name); },
     'name-desc': function(a,b) { return b.name.localeCompare(a.name); },
     'year-asc':  function(a,b) { return a.yearAuthorized - b.yearAuthorized; },
@@ -45,7 +45,7 @@ function applyFilters(schools, query, filters, sortBy) {
 }
 
 function getCountries(schools) {
-  var unique = [];
+  const unique = [];
   schools.forEach(function(s) {
     if (unique.indexOf(s.country) === -1) unique.push(s.country);
   });

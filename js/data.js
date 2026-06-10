@@ -8,7 +8,7 @@ const SEEDED_SCHOOLS = [
     country: "Bulgaria",
     lat: 42.455716,
     lng: 27.401558,
-    programmes: ["DP"],
+    programmes: ["CP"],
     type: "public",
     language: "Bulgarian",
     yearAuthorized: 2026,

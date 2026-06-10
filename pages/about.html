@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Our Story — IB Schools of Europe</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="How PGKPI Burgas became the first public IB school in Bulgaria, and why it matters for public education across Europe." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -197,7 +198,7 @@
 
     <div class="footerStrip">
       <span class="footerStripLeft">Subscribe to our newsletter</span>
-      <form class="footerNewsletterForm" onsubmit="return false;" aria-label="Newsletter subscription">
+      <form class="footerNewsletterForm" aria-label="Newsletter subscription">
         <input class="footerNewsletterInput" type="email" placeholder="Enter your email" aria-label="Email address" />
         <button class="footerNewsletterBtn" type="submit" aria-label="Subscribe">&rarr;</button>
       </form>
@@ -219,167 +220,9 @@
 
   </footer>
 
-  <script>
-    /* ---- nav scroll state (scroll-linked fade) ---- */
-    (function() {
-      var nav = document.getElementById('nav');
-      if (!nav) return;
-      var hasHero   = document.querySelector('.hero, .pageHeroImg');
-      var FULL_AT   = 300;
-      var MAX_ALPHA = 0.82;
-      function update() {
-        var y     = window.scrollY;
-        var alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
-        nav.style.background = 'rgba(22,22,22,' + alpha.toFixed(3) + ')';
-        nav.classList.toggle('nav--scrolled', y > 80 || !hasHero);
-      }
-      update();
-      window.addEventListener('scroll', update, { passive: true });
-    }());
-
-    /* ---- nav burger (isolated so a missing element can't kill the rest) ---- */
-    (function() {
-      var burger = document.getElementById('nav-burger');
-      var drawer = document.getElementById('nav-drawer');
-      if (!burger || !drawer) return;
-      burger.addEventListener('click', function() {
-        var open = drawer.classList.toggle('open');
-        burger.classList.toggle('open', open);
-        burger.setAttribute('aria-expanded', String(open));
-        document.body.style.overflow = open ? 'hidden' : '';
-      });
-      drawer.querySelectorAll('a').forEach(function(a) {
-        a.addEventListener('click', function() {
-          drawer.classList.remove('open');
-          burger.classList.remove('open');
-          burger.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        });
-      });
-    }());
-
-    /* ---- news slider (infinite loop) ---------------- */
-    (function() {
-      var track   = document.getElementById('news-track');
-      var prevBtn = document.getElementById('news-prev');
-      var nextBtn = document.getElementById('news-next');
-      if (!track || !prevBtn) return;
-
-      var real  = Array.prototype.slice.call(track.querySelectorAll('.newsSlide'));
-      var total = real.length;
-
-      /* clone_last | real_0…real_N-1 | clone_first — enables seamless infinite loop */
-      track.insertBefore(real[total - 1].cloneNode(true), track.firstChild);
-      track.appendChild(real[0].cloneNode(true));
-
-      var current = 1;
-      var locked  = false;
-      var timer;
-      var DURATION = 380;
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      function sw() { return track.parentElement.offsetWidth; }
-
-      function moveTo(idx, animate) {
-        track.style.transition = (animate && !reduce)
-          ? 'transform ' + DURATION + 'ms cubic-bezier(0.4,0,0.2,1)'
-          : 'none';
-        track.style.transform = 'translateX(-' + (idx * sw()) + 'px)';
-      }
-
-      function goTo(idx) {
-        if (locked) return;
-        locked = true;
-        current = idx;
-        moveTo(current, true);
-        setTimeout(function() {
-          if (current === 0)         { current = total;     moveTo(current, false); }
-          if (current === total + 1) { current = 1;         moveTo(current, false); }
-          locked = false;
-        }, DURATION + 30);
-      }
-
-      function startAuto() {
-        clearInterval(timer);
-        if (!reduce) timer = setInterval(function() { goTo(current + 1); }, 4500);
-      }
-
-      moveTo(current, false);
-
-      prevBtn.addEventListener('click', function() { goTo(current - 1); startAuto(); });
-      nextBtn.addEventListener('click', function() { goTo(current + 1); startAuto(); });
-      window.addEventListener('resize', function() { moveTo(current, false); });
-
-      var startX = 0;
-      track.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
-      track.addEventListener('touchend', function(e) {
-        var dx = e.changedTouches[0].clientX - startX;
-        if (Math.abs(dx) > 40) { goTo(dx < 0 ? current + 1 : current - 1); startAuto(); }
-      });
-
-      startAuto();
-    }());
-
-    /* ---- "View more" button on clamped slide bodies (mobile) ---- */
-    (function() {
-      if (window.innerWidth > 767) return;
-      document.querySelectorAll('.newsSlideBody').forEach(function(body) {
-        var btn = document.createElement('button');
-        btn.className = 'newsSlideMoreBtn';
-        btn.textContent = 'View more';
-        body.insertAdjacentElement('afterend', btn);
-        btn.addEventListener('click', function() {
-          body.classList.add('expanded');
-          btn.style.display = 'none';
-        });
-      });
-    }());
-
-    /* ---- scroll reveal ---- */
-    (function() {
-      if ('IntersectionObserver' in window) {
-        var io = new IntersectionObserver(function(entries) {
-          entries.forEach(function(e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
-      } else {
-        document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
-      }
-    }());
-  </script>
+  <script src="../js/about.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/auth.js"></script>
-  <script>
-    (function() {
-      var seam = document.querySelector('.footerSeam');
-      var wm   = document.querySelector('.footerWordmark');
-      if (!seam) return;
-
-      var lb = document.createElement('div');
-      var rb = document.createElement('div');
-      lb.className = 'footerSideBar footerSideBar--left';
-      rb.className = 'footerSideBar footerSideBar--right';
-      document.body.appendChild(lb);
-      document.body.appendChild(rb);
-
-      var wmTriggered = false;
-
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function(entries) {
-          var isIn = entries[0].isIntersecting;
-          lb.classList.toggle('active', isIn);
-          rb.classList.toggle('active', isIn);
-          if (isIn && !wmTriggered) {
-            wmTriggered = true;
-            if (wm) wm.classList.add('wm-in');
-          }
-        }, { threshold: 0 }).observe(seam);
-      } else {
-        lb.classList.add('active');
-        rb.classList.add('active');
-        if (wm) wm.classList.add('wm-in');
-      }
-    }());
-  </script>
+  <script src="../js/footer.js"></script>
 </body>
 </html>

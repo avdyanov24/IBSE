@@ -77,11 +77,6 @@
   box-shadow: 0 0 0 1px rgba(0,0,0,.15);
   flex: none;
 }
-.mapLegend i.featured {
-  background: var(--ink);
-  box-shadow: 0 0 0 1px rgba(0,0,0,.18);
-}
-
 @media (max-width: 560px) {
   .mapFrame { height: clamp(300px, 60vh, 420px); }
 }

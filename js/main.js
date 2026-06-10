@@ -1,6 +1,6 @@
 /* main.js — event wiring, state, modal management. */
 
-var state = {
+const state = {
   query:        '',
   country:      'all',
   programmes:   [],
@@ -9,12 +9,12 @@ var state = {
   favoritesOnly: false,
 };
 
-var editingId = null;
+let editingId = null;
 
 /* ---- refresh -------------------------------------------- */
 function refresh() {
-  var all = getAllSchools();
-  var filtered = applyFilters(all, state.query, {
+  const all = getAllSchools();
+  const filtered = applyFilters(all, state.query, {
     country:       state.country,
     programmes:    state.programmes,
     type:          state.type,
@@ -26,13 +26,13 @@ function refresh() {
   populateCountrySelect(all);
 
   // keep current country selection
-  var cs = document.getElementById('country-select');
+  const cs = document.getElementById('country-select');
   if (cs) cs.value = state.country;
 
-  var hasFilters = state.query || state.country !== 'all' ||
+  const hasFilters = state.query || state.country !== 'all' ||
     state.programmes.length > 0 || state.type !== 'all' || state.favoritesOnly;
 
-  var resetBtn = document.querySelector('.controlsReset');
+  const resetBtn = document.querySelector('.controlsReset');
   if (resetBtn) resetBtn.style.display = hasFilters ? '' : 'none';
 }
 
@@ -44,7 +44,7 @@ function resetFilters() {
   state.type         = 'all';
   state.favoritesOnly = false;
 
-  var si = document.getElementById('search-input');
+  const si = document.getElementById('search-input');
   if (si) si.value = '';
 
   document.querySelectorAll('.pill[data-prog]').forEach(function(b) {
@@ -55,7 +55,7 @@ function resetFilters() {
     b.classList.toggle('active', b.dataset.type === 'all');
     b.setAttribute('aria-pressed', String(b.dataset.type === 'all'));
   });
-  var favPill = document.getElementById('fav-pill');
+  const favPill = document.getElementById('fav-pill');
   if (favPill) { favPill.classList.remove('active'); favPill.setAttribute('aria-pressed', 'false'); }
 
   refresh();
@@ -63,12 +63,12 @@ function resetFilters() {
 
 /* ---- nav ------------------------------------------------- */
 function initNav() {
-  var burger = document.getElementById('nav-burger');
-  var drawer = document.getElementById('nav-drawer');
+  const burger = document.getElementById('nav-burger');
+  const drawer = document.getElementById('nav-drawer');
   if (!burger || !drawer) return;
 
   burger.addEventListener('click', function() {
-    var open = drawer.classList.toggle('open');
+    const open = drawer.classList.toggle('open');
     burger.classList.toggle('open', open);
     burger.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
@@ -85,13 +85,13 @@ function initNav() {
 
 /* ---- hero parallax -------------------------------------- */
 function initParallax() {
-  var wrap = document.querySelector('.heroImgWrap');
+  const wrap = document.querySelector('.heroImgWrap');
   if (!wrap) return;
-  var raf = 0;
+  let raf = 0;
   window.addEventListener('scroll', function() {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(function() {
-      var y = window.scrollY;
+      const y = window.scrollY;
       if (y < window.innerHeight * 1.2) {
         wrap.style.transform = 'translate3d(0,' + (y * 0.22) + 'px,0)';
       }
@@ -101,20 +101,20 @@ function initParallax() {
 
 /* ---- controls ------------------------------------------- */
 function initControls() {
-  var si = document.getElementById('search-input');
+  const si = document.getElementById('search-input');
   if (si) si.addEventListener('input', function(e) { state.query = e.target.value; refresh(); });
 
-  var cs = document.getElementById('country-select');
+  const cs = document.getElementById('country-select');
   if (cs) cs.addEventListener('change', function(e) { state.country = e.target.value; refresh(); });
 
-  var ss = document.getElementById('sort-select');
+  const ss = document.getElementById('sort-select');
   if (ss) ss.addEventListener('change', function(e) { state.sortBy = e.target.value; refresh(); });
 
   // Programme pills (multi-select toggle)
   document.querySelectorAll('.pill[data-prog]').forEach(function(btn) {
     btn.addEventListener('click', function() {
-      var p = btn.dataset.prog;
-      var idx = state.programmes.indexOf(p);
+      const p = btn.dataset.prog;
+      const idx = state.programmes.indexOf(p);
       if (idx === -1) state.programmes.push(p);
       else state.programmes.splice(idx, 1);
       btn.classList.toggle('active', state.programmes.indexOf(p) !== -1);
@@ -136,7 +136,7 @@ function initControls() {
   });
 
   // Favorites pill
-  var favPill = document.getElementById('fav-pill');
+  const favPill = document.getElementById('fav-pill');
   if (favPill) {
     favPill.addEventListener('click', function() {
       state.favoritesOnly = !state.favoritesOnly;
@@ -146,24 +146,24 @@ function initControls() {
     });
   }
 
-  var resetBtn = document.querySelector('.controlsReset');
+  const resetBtn = document.querySelector('.controlsReset');
   if (resetBtn) resetBtn.addEventListener('click', resetFilters);
 
-  var emptyReset = document.getElementById('empty-reset');
+  const emptyReset = document.getElementById('empty-reset');
   if (emptyReset) emptyReset.addEventListener('click', resetFilters);
 }
 
 /* ---- grid interactions ---------------------------------- */
 function initGrid() {
-  var grid = document.getElementById('schools-grid');
+  const grid = document.getElementById('schools-grid');
   if (!grid) return;
 
   grid.addEventListener('click', function(e) {
-    var fav = e.target.closest('[data-action="fav"]');
+    const fav = e.target.closest('[data-action="fav"]');
     if (fav) {
       e.preventDefault();
-      var id   = fav.dataset.id;
-      var isFav = toggleFavorite(id);
+      const id   = fav.dataset.id;
+      const isFav = toggleFavorite(id);
       fav.classList.toggle('isFav', isFav);
       fav.setAttribute('aria-pressed', String(isFav));
       fav.setAttribute('aria-label', isFav ? 'Remove favorite' : 'Mark favorite');
@@ -172,14 +172,14 @@ function initGrid() {
       return;
     }
 
-    var editBtn = e.target.closest('[data-action="edit"]');
+    const editBtn = e.target.closest('[data-action="edit"]');
     if (editBtn) {
       e.preventDefault();
       openFormModal(editBtn.dataset.id);
       return;
     }
 
-    var delBtn = e.target.closest('[data-action="delete"]');
+    const delBtn = e.target.closest('[data-action="delete"]');
     if (delBtn) {
       e.preventDefault();
       openConfirmModal(delBtn.dataset.id);
@@ -187,7 +187,7 @@ function initGrid() {
     }
 
     /* Navigate to details page when clicking anywhere else on the card */
-    var card = e.target.closest('.card');
+    const card = e.target.closest('.card');
     if (card && card.dataset.id) {
       location.href = 'pages/details.html?id=' + encodeURIComponent(card.dataset.id);
     }
@@ -197,16 +197,16 @@ function initGrid() {
 /* ---- form modal ----------------------------------------- */
 function openFormModal(id) {
   editingId = id || null;
-  var overlay   = document.getElementById('form-modal');
-  var eyebrow   = document.getElementById('modal-eyebrow');
-  var title     = document.getElementById('modal-title');
-  var submitBtn = document.getElementById('modal-submit');
+  const overlay   = document.getElementById('form-modal');
+  const eyebrow   = document.getElementById('modal-eyebrow');
+  const title     = document.getElementById('modal-title');
+  const submitBtn = document.getElementById('modal-submit');
   if (!overlay) return;
 
   clearFormErrors();
 
   if (editingId) {
-    var school = getSchoolById(editingId);
+    const school = getSchoolById(editingId);
     if (!school) return;
     if (eyebrow)   eyebrow.textContent   = 'Edit entry';
     if (title)     title.textContent     = 'Revise this institution';
@@ -221,12 +221,12 @@ function openFormModal(id) {
 
   overlay.hidden = false;
   document.body.style.overflow = 'hidden';
-  var first = overlay.querySelector('input, button');
+  const first = overlay.querySelector('input, button');
   if (first) first.focus();
 }
 
 function closeFormModal() {
-  var overlay = document.getElementById('form-modal');
+  const overlay = document.getElementById('form-modal');
   if (overlay) overlay.hidden = true;
   document.body.style.overflow = '';
   editingId = null;
@@ -260,7 +260,7 @@ function clearForm() {
 }
 
 function setValue(id, val) {
-  var el = document.getElementById(id);
+  const el = document.getElementById(id);
   if (el) el.value = val;
 }
 
@@ -271,30 +271,30 @@ function clearFormErrors() {
 
 function validateForm() {
   clearFormErrors();
-  var ok = true;
-  var TODAY = new Date().getFullYear();
+  let ok = true;
+  const TODAY = new Date().getFullYear();
 
-  var name = getVal('f-name').trim();
-  var city = getVal('f-city').trim();
-  var country = getVal('f-country').trim();
-  var yearRaw = getVal('f-year').trim();
-  var language = getVal('f-language').trim();
-  var imageUrl = getVal('f-imageurl').trim();
-  var description = getVal('f-description').trim();
+  const name = getVal('f-name').trim();
+  const city = getVal('f-city').trim();
+  const country = getVal('f-country').trim();
+  const yearRaw = getVal('f-year').trim();
+  const language = getVal('f-language').trim();
+  const imageUrl = getVal('f-imageurl').trim();
+  const description = getVal('f-description').trim();
 
-  var programmes = [];
+  const programmes = [];
   document.querySelectorAll('.toggleBtn[data-prog].active').forEach(function(b) {
     programmes.push(b.dataset.prog);
   });
-  var typeBtn = document.querySelector('.toggleBtn[data-type].active');
-  var type = typeBtn ? typeBtn.dataset.type : '';
+  const typeBtn = document.querySelector('.toggleBtn[data-type].active');
+  const type = typeBtn ? typeBtn.dataset.type : '';
 
   if (!name || name.length < 2) { setErr('err-name', 'Name is required (min 2 chars).'); markInvalid('f-name'); ok = false; }
   if (!city) { setErr('err-city', 'City is required.'); markInvalid('f-city'); ok = false; }
   if (!country) { setErr('err-country', 'Country is required.'); markInvalid('f-country'); ok = false; }
   if (!language) { setErr('err-language', 'Language is required.'); markInvalid('f-language'); ok = false; }
 
-  var yearNum = parseInt(yearRaw, 10);
+  const yearNum = parseInt(yearRaw, 10);
   if (!yearRaw || isNaN(yearNum) || yearNum < 1968 || yearNum > TODAY) {
     setErr('err-year', 'Enter a year between 1968 and ' + TODAY + '.');
     markInvalid('f-year'); ok = false;
@@ -309,20 +309,22 @@ function validateForm() {
   }
 
   if (!ok) return null;
+  // An empty image field means "keep whatever image the school already had" —
+  // undefined tells updateSchool not to touch it (uploaded photos live on add.html, not here)
   return { name: name, city: city, country: country, language: language,
            yearAuthorized: yearNum, programmes: programmes, type: type,
-           imageUrl: imageUrl, description: description };
+           imageUrl: imageUrl || undefined, description: description };
 }
 
 function getVal(id) {
-  var el = document.getElementById(id);
+  const el = document.getElementById(id);
   return el ? el.value : '';
 }
-function setErr(id, msg) { var el = document.getElementById(id); if (el) el.textContent = msg; }
-function markInvalid(id) { var el = document.getElementById(id); if (el) el.classList.add('invalid'); }
+function setErr(id, msg) { const el = document.getElementById(id); if (el) el.textContent = msg; }
+function markInvalid(id) { const el = document.getElementById(id); if (el) el.classList.add('invalid'); }
 
 function initFormModal() {
-  var overlay = document.getElementById('form-modal');
+  const overlay = document.getElementById('form-modal');
   if (!overlay) return;
 
   // Close on backdrop click
@@ -357,7 +359,7 @@ function initFormModal() {
   // Submit
   overlay.querySelector('#modal-form').addEventListener('submit', function(e) {
     e.preventDefault();
-    var data = validateForm();
+    const data = validateForm();
     if (!data) return;
 
     if (editingId) {
@@ -370,20 +372,26 @@ function initFormModal() {
 
     closeFormModal();
     refresh();
+    refreshMapPins();
   });
 
 }
 
+/* The map draws its pins once on load, so after any data change we redraw them */
+function refreshMapPins() {
+  if (typeof refreshSchoolsMap === 'function') refreshSchoolsMap();
+}
+
 /* ---- confirm delete modal ------------------------------- */
-var deletingId = null;
+let deletingId = null;
 
 function openConfirmModal(id) {
-  var school = getSchoolById(id);
+  const school = getSchoolById(id);
   if (!school) return;
   deletingId = id;
 
-  var overlay = document.getElementById('confirm-modal');
-  var titleEl = document.getElementById('confirm-school-name');
+  const overlay = document.getElementById('confirm-modal');
+  const titleEl = document.getElementById('confirm-school-name');
   if (!overlay) return;
   if (titleEl) titleEl.textContent = 'Remove ' + school.name + '?';
   overlay.hidden = false;
@@ -391,25 +399,26 @@ function openConfirmModal(id) {
 }
 
 function closeConfirmModal() {
-  var overlay = document.getElementById('confirm-modal');
+  const overlay = document.getElementById('confirm-modal');
   if (overlay) overlay.hidden = true;
   document.body.style.overflow = '';
   deletingId = null;
 }
 
 function initConfirmModal() {
-  var overlay = document.getElementById('confirm-modal');
+  const overlay = document.getElementById('confirm-modal');
   if (!overlay) return;
 
   overlay.querySelector('.modalBackdrop').addEventListener('click', closeConfirmModal);
   document.getElementById('confirm-cancel').addEventListener('click', closeConfirmModal);
   document.getElementById('confirm-delete-btn').addEventListener('click', function() {
     if (!deletingId) return;
-    var school = getSchoolById(deletingId);
-    var name = school ? school.name : 'School';
+    const school = getSchoolById(deletingId);
+    const name = school ? school.name : 'School';
     deleteSchool(deletingId);
     closeConfirmModal();
     refresh();
+    refreshMapPins();
     showToast('"' + name + '" deleted.');
   });
 }
@@ -420,7 +429,7 @@ function initReveal() {
     document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('in'); });
     return;
   }
-  var io = new IntersectionObserver(function(entries) {
+  const io = new IntersectionObserver(function(entries) {
     entries.forEach(function(e) {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
@@ -430,8 +439,9 @@ function initReveal() {
 
 /* ---- url params ----------------------------------------- */
 function checkUrlParams() {
-  var p = new URLSearchParams(location.search);
+  const p = new URLSearchParams(location.search);
   if (p.has('added'))   { showToast('School added to the directory.'); history.replaceState(null, '', location.pathname); }
+  if (p.has('updated')) { showToast('School updated.'); history.replaceState(null, '', location.pathname); }
   if (p.has('deleted')) { showToast('School deleted.'); history.replaceState(null, '', location.pathname); }
 }
 
@@ -448,7 +458,7 @@ function init() {
   checkUrlParams();
 
   // hide reset button initially
-  var resetBtn = document.querySelector('.controlsReset');
+  const resetBtn = document.querySelector('.controlsReset');
   if (resetBtn) resetBtn.style.display = 'none';
 
   // Interactive map — requires Leaflet + map.js loaded before main.js
@@ -465,15 +475,15 @@ if (document.readyState === 'loading') {
 
 /* ---- nav scroll state (scroll-linked fade) ------------------- */
 (function() {
-  var nav = document.getElementById('nav');
+  const nav = document.getElementById('nav');
   if (!nav) return;
-  var hasHero = document.querySelector('.hero, .pageHeroImg');
-  var FULL_AT   = 300;   /* scrollY (px) at which bg reaches full opacity */
-  var MAX_ALPHA = 0.82;
+  const hasHero = document.querySelector('.hero, .pageHeroImg');
+  const FULL_AT   = 300;   /* scrollY (px) at which bg reaches full opacity */
+  const MAX_ALPHA = 0.82;
 
   function update() {
-    var y     = window.scrollY;
-    var alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
+    const y     = window.scrollY;
+    const alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
     nav.style.background = 'rgba(22,22,22,' + alpha.toFixed(3) + ')';
     /* compact padding kicks in at 80 px — driven by CSS transition */
     nav.classList.toggle('nav--scrolled', y > 80 || !hasHero);

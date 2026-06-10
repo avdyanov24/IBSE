@@ -1,13 +1,13 @@
 /* ---- nav scroll state (scroll-linked fade) ---- */
 (function() {
-  var nav = document.getElementById('nav');
+  const nav = document.getElementById('nav');
   if (!nav) return;
-  var hasHero   = document.querySelector('.hero, .pageHeroImg');
-  var FULL_AT   = 300;
-  var MAX_ALPHA = 0.82;
+  const hasHero   = document.querySelector('.hero, .pageHeroImg');
+  const FULL_AT   = 300;
+  const MAX_ALPHA = 0.82;
   function update() {
-    var y     = window.scrollY;
-    var alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
+    const y     = window.scrollY;
+    const alpha = hasHero ? Math.min(y / FULL_AT, 1) * MAX_ALPHA : MAX_ALPHA;
     nav.style.background = 'rgba(22,22,22,' + alpha.toFixed(3) + ')';
     nav.classList.toggle('nav--scrolled', y > 80 || !hasHero);
   }
@@ -17,11 +17,11 @@
 
 (function() {
   /* ---- mobile nav ------------------------------------ */
-  var burger = document.getElementById('nav-burger');
-  var drawer = document.getElementById('nav-drawer');
+  const burger = document.getElementById('nav-burger');
+  const drawer = document.getElementById('nav-drawer');
   if (burger && drawer) {
     burger.addEventListener('click', function() {
-      var open = drawer.classList.toggle('open');
+      const open = drawer.classList.toggle('open');
       burger.classList.toggle('open', open);
       burger.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
@@ -37,13 +37,15 @@
   }
 
   /* ---- helpers --------------------------------------- */
+  /* Makes text safe to put inside HTML. Also defined in render.js, map.js and
+     auth.js on purpose — each page only loads some of our JS files. */
   function esc(str) {
-    var d = document.createElement('div');
+    const d = document.createElement('div');
     d.textContent = String(str == null ? '' : str);
     return d.innerHTML;
   }
   function showToast(text) {
-    var el = document.getElementById('toast');
+    const el = document.getElementById('toast');
     if (!el) return;
     el.textContent = text;
     el.className = 'toast show';
@@ -58,7 +60,7 @@
   }
 
   /* ---- programme metadata ----------------------------- */
-  var PROG_INFO = {
+  const PROG_INFO = {
     PYP: {
       full: 'Primary Years Programme',
       ages: 'Ages 3–12',
@@ -82,10 +84,10 @@
   };
 
   /* ---- load school ----------------------------------- */
-  var params = new URLSearchParams(location.search);
-  var id     = params.get('id') || '';
-  var root   = document.getElementById('page-root');
-  var school = id ? getSchoolById(id) : null;
+  const params = new URLSearchParams(location.search);
+  const id     = params.get('id') || '';
+  const root   = document.getElementById('page-root');
+  const school = id ? getSchoolById(id) : null;
 
   /* ---- not found ------------------------------------- */
   if (!school) {
@@ -104,25 +106,25 @@
   document.title = school.name + ' — IB Schools of Europe';
 
   /* ---- programme list (header strip) ----------------- */
-  var progStr = school.programmes.join(' &middot; ');
-  var imgSrc  = resolveImg(school.imageUrl);
+  const progStr = school.programmes.join(' &middot; ');
+  const imgSrc  = resolveImg(school.imageUrl);
 
   /* ---- index among all schools ----------------------- */
-  var allSchools = getAllSchools();
-  var plateNum   = String(allSchools.findIndex(function(s) { return s.id === school.id; }) + 1).padStart(3, '0');
+  const allSchools = getAllSchools();
+  const plateNum   = String(allSchools.findIndex(function(s) { return s.id === school.id; }) + 1).padStart(3, '0');
 
   /* ---- description ----------------------------------- */
-  var descText = school.description ||
+  const descText = school.description ||
     (school.name + ' is an International Baccalaureate world school based in ' + school.city + ', ' + school.country +
      ', offering the ' + school.programmes.join(', ') + ' programme' + (school.programmes.length > 1 ? 's' : '') +
      '. Authorised in ' + school.yearAuthorized + '.');
 
   /* ---- user badge ------------------------------------ */
-  var userBadge = school.userAdded ? '<span class="detailUserBadge">Added by you</span>' : '';
+  const userBadge = school.userAdded ? '<span class="detailUserBadge">Added by you &middot; Unverified</span>' : '';
 
   /* ---- programme accordion HTML ---------------------- */
-  var progCards = school.programmes.map(function(code) {
-    var info = PROG_INFO[code] || { full: code, ages: '', desc: '' };
+  const progCards = school.programmes.map(function(code) {
+    const info = PROG_INFO[code] || { full: code, ages: '', desc: '' };
     return '<div class="detailProgItem" tabindex="0" role="button" aria-expanded="false">' +
       '<div class="detailProgItemHead">' +
         '<span class="detailProgItemCode">' + esc(code) + '</span>' +
@@ -137,8 +139,8 @@
   }).join('');
 
   /* ---- stat grid HTML -------------------------------- */
-  var yearsSince = new Date().getFullYear() - school.yearAuthorized;
-  var statGrid =
+  const yearsSince = new Date().getFullYear() - school.yearAuthorized;
+  const statGrid =
     '<div class="detailStatGrid">' +
       '<div class="detailStatCell">' +
         '<span class="detailStatValue">' + esc(school.yearAuthorized) + '</span>' +
@@ -225,7 +227,7 @@
   /* ---- programme accordion toggle ------------------- */
   root.querySelectorAll('.detailProgItem').forEach(function(item) {
     function toggle() {
-      var isOpen = item.classList.toggle('open');
+      const isOpen = item.classList.toggle('open');
       item.setAttribute('aria-expanded', String(isOpen));
     }
     item.addEventListener('click', toggle);
@@ -235,10 +237,10 @@
   });
 
   /* ---- favorite toggle ------------------------------ */
-  var favBtn = document.getElementById('detail-fav');
+  const favBtn = document.getElementById('detail-fav');
   if (favBtn) {
     favBtn.addEventListener('click', function() {
-      var isFav = toggleFavorite(this.dataset.id);
+      const isFav = toggleFavorite(this.dataset.id);
       this.classList.toggle('active', isFav);
       this.setAttribute('aria-pressed', String(isFav));
       this.innerHTML = isFav ? '&#9733; Favorited' : '&#9734; Favorite';
@@ -247,7 +249,7 @@
   }
 
   /* ---- delete --------------------------------------- */
-  var delBtn = document.getElementById('detail-delete');
+  const delBtn = document.getElementById('detail-delete');
   if (delBtn) {
     delBtn.addEventListener('click', function() {
       if (window.confirm('Delete "' + school.name + '"? This cannot be undone.')) {

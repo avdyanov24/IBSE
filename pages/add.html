@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Add a School — IB Schools of Europe</title>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Add a new International Baccalaureate school to the European directory." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -387,7 +388,7 @@
 
     <div class="footerStrip">
       <span class="footerStripLeft">Subscribe to our newsletter</span>
-      <form class="footerNewsletterForm" onsubmit="return false;" aria-label="Newsletter subscription">
+      <form class="footerNewsletterForm" aria-label="Newsletter subscription">
         <input class="footerNewsletterInput" type="email" placeholder="Enter your email" aria-label="Email address" />
         <button class="footerNewsletterBtn" type="submit" aria-label="Subscribe">&rarr;</button>
       </form>
@@ -414,37 +415,6 @@
   <script src="../js/add.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/auth.js"></script>
-  <script>
-    (function() {
-      var seam = document.querySelector('.footerSeam');
-      var wm   = document.querySelector('.footerWordmark');
-      if (!seam) return;
-
-      var lb = document.createElement('div');
-      var rb = document.createElement('div');
-      lb.className = 'footerSideBar footerSideBar--left';
-      rb.className = 'footerSideBar footerSideBar--right';
-      document.body.appendChild(lb);
-      document.body.appendChild(rb);
-
-      var wmTriggered = false;
-
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function(entries) {
-          var isIn = entries[0].isIntersecting;
-          lb.classList.toggle('active', isIn);
-          rb.classList.toggle('active', isIn);
-          if (isIn && !wmTriggered) {
-            wmTriggered = true;
-            if (wm) wm.classList.add('wm-in');
-          }
-        }, { threshold: 0 }).observe(seam);
-      } else {
-        lb.classList.add('active');
-        rb.classList.add('active');
-        if (wm) wm.classList.add('wm-in');
-      }
-    }());
-  </script>
+  <script src="../js/footer.js"></script>
 </body>
 </html>

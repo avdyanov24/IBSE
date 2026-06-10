@@ -1,12 +1,12 @@
-/* map.js — interactive Leaflet map of IB schools across Europe.
-   Depends on: Leaflet (window.L), data.js + store.js → getAllSchools().
-   Exposes initSchoolsMap(elementId). Called by main.js after init. */
+/* map.js — draws the Leaflet maps of IB schools.
+   Needs Leaflet and store.js loaded first; main.js calls initSchoolsMap()
+   and details.js calls initSingleSchoolMap(). */
 
 (function () {
   'use strict';
 
   /* Country centroids — fallback for user-added schools with no lat/lng. */
-  var CENTROIDS = {
+  const CENTROIDS = {
     Austria:          [47.59, 14.14],
     Belgium:          [50.64,  4.66],
     Bulgaria:         [42.73, 25.49],
@@ -31,8 +31,10 @@
     "United Kingdom": [54.00, -2.50]
   };
 
+  /* Makes text safe to put inside HTML. Also defined in render.js, details.js
+     and auth.js on purpose — each page only loads some of our JS files. */
   function esc(v) {
-    var d = document.createElement('div');
+    const d = document.createElement('div');
     d.textContent = String(v == null ? '' : v);
     return d.innerHTML;
   }
@@ -41,30 +43,28 @@
     if (typeof school.lat === 'number' && typeof school.lng === 'number') {
       return [school.lat, school.lng];
     }
-    var c = CENTROIDS[school.country];
+    const c = CENTROIDS[school.country];
     return c ? [c[0], c[1]] : null;
   }
 
-  /* opts:
-       detailBase  'pages/' (index.html) | '' (pages/details.html)
-       imgBase     ''       (index.html) | '../' (pages/details.html)
-       showLink    true (default) — set false when already on the portfolio page */
+  /* The popup links and images need different relative paths depending on
+     whether we're on index.html or already inside pages/ — opts carries that. */
   function popupHtml(school, opts) {
     opts = opts || {};
-    var detailBase = opts.detailBase !== undefined ? opts.detailBase : 'pages/';
-    var imgBase    = opts.imgBase    !== undefined ? opts.imgBase    : '';
-    var showLink   = opts.showLink   !== false; /* default true */
+    const detailBase = opts.detailBase !== undefined ? opts.detailBase : 'pages/';
+    const imgBase    = opts.imgBase    !== undefined ? opts.imgBase    : '';
+    const showLink   = opts.showLink   !== false; /* default true */
 
-    var rawImg = school.imageUrl || 'images/school-00.jpg';
-    var imgSrc = (/^(https?:\/\/|data:)/i.test(rawImg)) ? rawImg : imgBase + rawImg;
+    const rawImg = school.imageUrl || 'images/school-00.jpg';
+    const imgSrc = (/^(https?:\/\/|data:)/i.test(rawImg)) ? rawImg : imgBase + rawImg;
 
-    var detailUrl = detailBase + 'details.html?id=' + encodeURIComponent(school.id);
+    const detailUrl = detailBase + 'details.html?id=' + encodeURIComponent(school.id);
 
-    var progs = (school.programmes || [])
+    const progs = (school.programmes || [])
       .map(function (p) { return '<span class="mapPop__badge">' + esc(p) + '</span>'; })
       .join('');
 
-    var imgTag = showLink
+    const imgTag = showLink
       ? '<a href="' + detailUrl + '" class="mapPop__imgLink" tabindex="-1" aria-hidden="true">' +
           '<img class="mapPop__img" src="' + esc(imgSrc) + '" alt="' + esc(school.name) + '" ' +
                'onerror="this.src=\'' + imgBase + 'images/school-00.jpg\'">' +
@@ -81,7 +81,8 @@
         '<div class="mapPop__where">' + esc(school.city) + ', ' + esc(school.country) + '</div>' +
         (progs ? '<div class="mapPop__progs">' + progs + '</div>' : '') +
         '<div class="mapPop__meta">' + esc(school.type === 'public' ? 'Public' : 'Private') +
-          ' &middot; IB since ' + esc(school.yearAuthorized) + '</div>' +
+          ' &middot; IB since ' + esc(school.yearAuthorized) +
+          (school.userAdded ? ' &middot; Unverified' : '') + '</div>' +
         (showLink ? '<a href="' + detailUrl + '" class="mapPop__link">View portfolio &rarr;</a>' : '') +
       '</div>' +
     '</div>';
@@ -89,7 +90,7 @@
 
   function markerIcon(featured) {
     /* Featured pin is only a touch larger — same accent colour, no halo ring */
-    var size = featured ? 15 : 13;
+    const size = featured ? 15 : 13;
     return L.divIcon({
       className: 'schoolPin',
       html: '<span class="schoolPin__dot' + (featured ? ' schoolPin__dot--featured' : '') + '"></span>',
@@ -99,8 +100,38 @@
     });
   }
 
+  /* All pins live in this layer group so we can clear and redraw them
+     whenever a school is added, edited, or deleted. */
+  let pinsLayer = null;
+
+  /* Remove every pin and place one for each school currently in storage.
+     Returns the coordinates so the first draw can zoom the map to fit. */
+  function drawPins() {
+    if (!pinsLayer) return [];
+    pinsLayer.clearLayers();
+
+    const popOpts = { detailBase: 'pages/', imgBase: '' };
+    const points = [];
+    getAllSchools().forEach(function (school) {
+      const ll = coordsFor(school);
+      if (!ll) return;
+      L.marker(ll, {
+        icon: markerIcon(school.featured),
+        title: school.name,
+        riseOnHover: true
+      }).bindPopup(popupHtml(school, popOpts), { maxWidth: 300 }).addTo(pinsLayer);
+      points.push(ll);
+    });
+
+    const countEl = document.getElementById('map-count');
+    if (countEl) {
+      countEl.textContent = points.length + ' school' + (points.length !== 1 ? 's' : '') + ' mapped';
+    }
+    return points;
+  }
+
   function initSchoolsMap(elementId) {
-    var host = document.getElementById(elementId);
+    const host = document.getElementById(elementId);
     if (!host) return;
 
     if (typeof L === 'undefined' || typeof getAllSchools !== 'function') {
@@ -108,9 +139,9 @@
       return;
     }
 
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var map = L.map(host, {
+    const map = L.map(host, {
       zoomControl:         true,
       scrollWheelZoom:     false,
       fadeAnimation:       !reduce,
@@ -126,18 +157,8 @@
         'contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
     }).addTo(map);
 
-    var popOpts = { detailBase: 'pages/', imgBase: '' };
-    var points = [];
-    getAllSchools().forEach(function (school) {
-      var ll = coordsFor(school);
-      if (!ll) return;
-      L.marker(ll, {
-        icon: markerIcon(school.featured),
-        title: school.name,
-        riseOnHover: true
-      }).addTo(map).bindPopup(popupHtml(school, popOpts), { maxWidth: 300 });
-      points.push(ll);
-    });
+    pinsLayer = L.layerGroup().addTo(map);
+    const points = drawPins();
 
     if (points.length) {
       map.fitBounds(points, { padding: [40, 40], maxZoom: 6 });
@@ -149,16 +170,11 @@
     map.on('click',    function () { map.scrollWheelZoom.enable(); });
     map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
 
-    var countEl = document.getElementById('map-count');
-    if (countEl) {
-      countEl.textContent = points.length + ' school' + (points.length !== 1 ? 's' : '') + ' mapped';
-    }
-
     setTimeout(function () { map.invalidateSize(); }, 200);
   }
 
   function initSingleSchoolMap(elementId, school) {
-    var host = document.getElementById(elementId);
+    const host = document.getElementById(elementId);
     if (!host) return;
 
     if (typeof L === 'undefined') {
@@ -166,15 +182,15 @@
       return;
     }
 
-    var ll = coordsFor(school);
+    const ll = coordsFor(school);
     if (!ll) {
       host.innerHTML = '<p style="padding:28px;text-align:center;opacity:.5">Location not available.</p>';
       return;
     }
 
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    var map = L.map(host, {
+    const map = L.map(host, {
       center: ll,
       zoom: 14,
       zoomControl: true,
@@ -193,7 +209,7 @@
     }).addTo(map);
 
     /* detailBase '' = same /pages/ dir; showLink false = already on portfolio */
-    var popOpts = { detailBase: '', imgBase: '../', showLink: false };
+    const popOpts = { detailBase: '', imgBase: '../', showLink: false };
     L.marker(ll, {
       icon: markerIcon(school.featured),
       title: school.name,
@@ -208,4 +224,5 @@
 
   window.initSchoolsMap = initSchoolsMap;
   window.initSingleSchoolMap = initSingleSchoolMap;
+  window.refreshSchoolsMap = drawPins;
 }());

@@ -1,22 +1,24 @@
 /* auth.js — Supabase-backed auth for IB Schools of Europe */
 
-/* ── 0. Apply saved theme/lang immediately (avoids flash) ─── */
+/* Apply the saved theme and language right away, before the page paints,
+   so dark-mode users don't see a white flash */
 (function () {
-  var t = localStorage.getItem('ib_theme') || 'light';
+  const t = localStorage.getItem('ib_theme') || 'light';
   document.documentElement.setAttribute('data-theme', t);
-  var l = localStorage.getItem('ib_lang') || 'en';
+  const l = localStorage.getItem('ib_lang') || 'en';
   document.documentElement.lang = l;
 }());
 
-/* ── 1. Supabase client ────────────────────────────────────── */
-var _sb = window.supabase.createClient(
+/* The Supabase connection — this key is the public one, safe to ship */
+const _sb = window.supabase.createClient(
   'https://wedalbjxrdahiaiefslj.supabase.co',
   'sb_publishable_xlc5UcYRsfAozs55qUcwVA_LN8juGS_'
 );
 
-/* ── 2. IB_AUTH public API ─────────────────────────────────── */
-var IB_AUTH = (function () {
-  var _session = null;
+/* IB_AUTH wraps every auth action (login, register, sign out…) in one place
+   so login.html and the nav widget never talk to Supabase directly */
+const IB_AUTH = (function () {
+  let _session = null;
 
   function init(cb) {
     _sb.auth.getSession().then(function (res) {
@@ -86,22 +88,24 @@ var IB_AUTH = (function () {
   };
 }());
 
-/* ── 3. Nav widget ─────────────────────────────────────────── */
+/* The account icon / dropdown that appears in the nav on every page */
 (function () {
 
+  /* Makes text safe to put inside HTML. Also defined in render.js, map.js and
+     details.js on purpose — each page only loads some of our JS files. */
   function esc(v) {
-    var d = document.createElement('div');
+    const d = document.createElement('div');
     d.textContent = String(v == null ? '' : v);
     return d.innerHTML;
   }
 
   function loginUrl() {
-    var inPages = /\/pages\//i.test(window.location.pathname);
+    const inPages = /\/pages\//i.test(window.location.pathname);
     return inPages ? 'login.html' : 'pages/login.html';
   }
 
   function buildWidget(session) {
-    var el = document.createElement('div');
+    const el = document.createElement('div');
     el.className = 'authWidget';
     el.id = 'auth-widget';
 
@@ -117,10 +121,10 @@ var IB_AUTH = (function () {
       return el;
     }
 
-    var username = (session.user.user_metadata && session.user.user_metadata.username)
+    const username = (session.user.user_metadata && session.user.user_metadata.username)
                     || session.user.email.split('@')[0];
-    var email    = session.user.email;
-    var initial  = esc(username.charAt(0).toUpperCase());
+    const email    = session.user.email;
+    const initial  = esc(username.charAt(0).toUpperCase());
 
     el.innerHTML =
       '<button class="authNavBtn authNavBtn--user" id="auth-nav-btn" ' +
@@ -180,9 +184,9 @@ var IB_AUTH = (function () {
   }
 
   function injectDrawer(session) {
-    var drawer = document.getElementById('nav-drawer');
+    const drawer = document.getElementById('nav-drawer');
     if (!drawer) return;
-    var a = document.createElement('a');
+    const a = document.createElement('a');
     if (!session) {
       a.href        = loginUrl();
       a.textContent = 'Sign in';
@@ -198,8 +202,8 @@ var IB_AUTH = (function () {
   }
 
   function wireDropdown(widgetEl) {
-    var toggleBtn = widgetEl.querySelector('#auth-nav-btn');
-    var dropdown  = widgetEl.querySelector('#auth-dropdown');
+    const toggleBtn = widgetEl.querySelector('#auth-nav-btn');
+    const dropdown  = widgetEl.querySelector('#auth-dropdown');
     if (!toggleBtn || !dropdown) return;
 
     function open() {
@@ -225,7 +229,7 @@ var IB_AUTH = (function () {
     });
 
     function syncTheme() {
-      var cur = localStorage.getItem('ib_theme') || 'light';
+      const cur = localStorage.getItem('ib_theme') || 'light';
       dropdown.querySelectorAll('.authThemePillBtn').forEach(function (b) {
         b.classList.toggle('active', b.dataset.tv === cur);
       });
@@ -240,10 +244,10 @@ var IB_AUTH = (function () {
     });
 
     function syncLang() {
-      var sel = dropdown.querySelector('#auth-lang-sel');
+      const sel = dropdown.querySelector('#auth-lang-sel');
       if (sel) sel.value = localStorage.getItem('ib_lang') || 'en';
     }
-    var langSel = dropdown.querySelector('#auth-lang-sel');
+    const langSel = dropdown.querySelector('#auth-lang-sel');
     if (langSel) {
       langSel.addEventListener('change', function (e) {
         e.stopPropagation();
@@ -252,9 +256,9 @@ var IB_AUTH = (function () {
       });
     }
 
-    var passToggle = dropdown.querySelector('#auth-pass-toggle');
-    var passForm   = dropdown.querySelector('#auth-pass-form');
-    var passMsg    = dropdown.querySelector('#auth-pass-msg');
+    const passToggle = dropdown.querySelector('#auth-pass-toggle');
+    const passForm   = dropdown.querySelector('#auth-pass-form');
+    const passMsg    = dropdown.querySelector('#auth-pass-msg');
 
     function resetPassForm() {
       if (!passForm) return;
@@ -262,7 +266,7 @@ var IB_AUTH = (function () {
       if (passToggle) passToggle.textContent = 'Change password';
       if (passMsg) { passMsg.textContent = ''; passMsg.className = 'authDropPassMsg'; }
       ['#auth-pass-new', '#auth-pass-cfm'].forEach(function (id) {
-        var el = dropdown.querySelector(id);
+        const el = dropdown.querySelector(id);
         if (el) el.value = '';
       });
     }
@@ -275,7 +279,7 @@ var IB_AUTH = (function () {
       });
     }
 
-    var passCancel = dropdown.querySelector('#auth-pass-cancel');
+    const passCancel = dropdown.querySelector('#auth-pass-cancel');
     if (passCancel) {
       passCancel.addEventListener('click', function (e) {
         e.stopPropagation();
@@ -283,12 +287,12 @@ var IB_AUTH = (function () {
       });
     }
 
-    var passSave = dropdown.querySelector('#auth-pass-save');
+    const passSave = dropdown.querySelector('#auth-pass-save');
     if (passSave) {
       passSave.addEventListener('click', function (e) {
         e.stopPropagation();
-        var nw  = (dropdown.querySelector('#auth-pass-new') || {}).value || '';
-        var cfm = (dropdown.querySelector('#auth-pass-cfm') || {}).value || '';
+        const nw  = (dropdown.querySelector('#auth-pass-new') || {}).value || '';
+        const cfm = (dropdown.querySelector('#auth-pass-cfm') || {}).value || '';
         if (!nw || nw.length < 6) {
           passMsg.textContent = 'Password must be at least 6 characters.';
           passMsg.className   = 'authDropPassMsg';
@@ -315,7 +319,7 @@ var IB_AUTH = (function () {
       });
     }
 
-    var signout = dropdown.querySelector('#auth-signout');
+    const signout = dropdown.querySelector('#auth-signout');
     if (signout) {
       signout.addEventListener('click', function () {
         IB_AUTH.logout().then(function () { location.reload(); });
@@ -324,17 +328,17 @@ var IB_AUTH = (function () {
   }
 
   function initWidget() {
-    var nav = document.getElementById('nav');
+    const nav = document.getElementById('nav');
     if (!nav) return;
 
-    var onLoginPage = /login\.html/i.test(window.location.pathname) ||
+    const onLoginPage = /login\.html/i.test(window.location.pathname) ||
                       /login\.html/i.test(window.location.href);
 
     IB_AUTH.init(function (session) {
       if (onLoginPage && !session) return;
 
-      var widget = buildWidget(session);
-      var burger = document.getElementById('nav-burger');
+      const widget = buildWidget(session);
+      const burger = document.getElementById('nav-burger');
       if (burger) nav.insertBefore(widget, burger);
       else        nav.appendChild(widget);
 
