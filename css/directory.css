@@ -92,6 +92,27 @@
   line-height: 0.95;
   letter-spacing: -0.02em;
 }
+.dirAddBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--ink);
+  padding: 14px 26px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.dirAddBtn:hover {
+  background: var(--ink);
+  color: var(--canvas);
+}
 
 /* ---- Controls ------------------------------------------- */
 .controls {
