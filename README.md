@@ -37,12 +37,12 @@ The project was inspired by a real milestone — PGKPI in Burgas, Bulgaria becam
 
 ## Екип / Team
 
-| Потребител | Роля |
+| Име | Роля |
 |---|---|
-| avdyanov24 | Team Leader — project structure, homepage, detail page, Supabase auth |
-| NGGeorgieva24 | JavaScript Developer — directory CRUD, localStorage, filters, design |
-| PGTenev24 | CSS Developer — Leaflet map, card grid, login page, mobile layout |
-| LOZadikyan24 | HTML Developer — footer, add school button, favicon, JS refactor |
+| Alexander Dyanov | Scrum Master — Git & Coordination |
+| Nikoleta Georgieva | Frontend — HTML Structure |
+| Presiyan Tenev | Frontend — CSS & Design |
+| Loris Zadikyan | Backend — JavaScript & Data |
 
 ## Стартиране на проекта / How to run
 
@@ -90,13 +90,11 @@ IBSE/
 
 > _(Попълнете тази секция преди защитата)_
 >
-> Линк към презентацията: _[добавете линк]_
+> Линк към презентацията: https://ibse-presentation.netlify.app/
 
 ## Документация / Documentation
 
-> _(Попълнете тази секция преди предаването)_
->
-> Линк към документацията: _[добавете линк]_
+Линк към документацията: [IBSE-documentation.docx](./IBSE-documentation.docx)
 
 ## Използване на изкуствен интелект / AI Usage
 
@@ -105,6 +103,5 @@ The team used Claude (Anthropic) during development for the following:
 - Helping structure the project file architecture at the start
 - Debugging JavaScript logic in `filters.js` and `store.js`
 - Suggesting CSS for the responsive card grid and mobile layout
-- Writing the `CLAUDE.md` development guide for the team
 
 All AI-generated suggestions were reviewed by the team, tested in the browser, and adapted to fit the project. No code was copied and used without being understood by the team member responsible for that file.
