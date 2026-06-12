@@ -107,7 +107,7 @@ IBSE/
 
 ## Документация / Documentation
 
-Линк към документацията: [IBSE-documentation.docx](./docs/IBSE-documentation.docx)
+Линк към документацията: [IBSE-documentation.docx](https://codingburgas-my.sharepoint.com/:w:/g/personal/lozadikyan24_codingburgas_bg/IQC47labZRetRLfogJe_qipxASOh3XpLgychqQDUFJh2eeA?e=wPzkrZ)
 
 ## Използване на изкуствен интелект / AI Usage
 
