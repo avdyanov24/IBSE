@@ -166,9 +166,9 @@ function initGrid() {
       const isFav = toggleFavorite(id);
       fav.classList.toggle('isFav', isFav);
       fav.setAttribute('aria-pressed', String(isFav));
-      fav.setAttribute('aria-label', isFav ? 'Remove favorite' : 'Mark favorite');
+      fav.setAttribute('aria-label', isFav ? t('card.favRemove') : t('card.favAdd'));
       fav.innerHTML = isFav ? '&#9733;' : '&#9734;';
-      showToast(isFav ? 'Added to favorites.' : 'Removed from favorites.');
+      showToast(isFav ? t('toast.favAdded') : t('toast.favRemoved'));
       return;
     }
 
@@ -208,14 +208,14 @@ function openFormModal(id) {
   if (editingId) {
     const school = getSchoolById(editingId);
     if (!school) return;
-    if (eyebrow)   eyebrow.textContent   = 'Edit entry';
-    if (title)     title.textContent     = 'Revise this institution';
-    if (submitBtn) submitBtn.textContent = 'Save changes';
+    if (eyebrow)   eyebrow.textContent   = t('modal.editEntry');
+    if (title)     title.textContent     = t('modal.editTitle');
+    if (submitBtn) submitBtn.textContent = t('modal.saveBtn');
     populateForm(school);
   } else {
-    if (eyebrow)   eyebrow.textContent   = 'New entry';
-    if (title)     title.textContent     = 'Add an institution';
-    if (submitBtn) submitBtn.textContent = 'Add school';
+    if (eyebrow)   eyebrow.textContent   = t('modal.newEntry');
+    if (title)     title.textContent     = t('modal.addTitle');
+    if (submitBtn) submitBtn.textContent = t('modal.addBtn');
     clearForm();
   }
 
@@ -289,22 +289,22 @@ function validateForm() {
   const typeBtn = document.querySelector('.toggleBtn[data-type].active');
   const type = typeBtn ? typeBtn.dataset.type : '';
 
-  if (!name || name.length < 2) { setErr('err-name', 'Name is required (min 2 chars).'); markInvalid('f-name'); ok = false; }
-  if (!city) { setErr('err-city', 'City is required.'); markInvalid('f-city'); ok = false; }
-  if (!country) { setErr('err-country', 'Country is required.'); markInvalid('f-country'); ok = false; }
-  if (!language) { setErr('err-language', 'Language is required.'); markInvalid('f-language'); ok = false; }
+  if (!name || name.length < 2) { setErr('err-name', t('err.name')); markInvalid('f-name'); ok = false; }
+  if (!city) { setErr('err-city', t('err.city')); markInvalid('f-city'); ok = false; }
+  if (!country) { setErr('err-country', t('err.country')); markInvalid('f-country'); ok = false; }
+  if (!language) { setErr('err-language', t('err.language')); markInvalid('f-language'); ok = false; }
 
   const yearNum = parseInt(yearRaw, 10);
   if (!yearRaw || isNaN(yearNum) || yearNum < 1968 || yearNum > TODAY) {
-    setErr('err-year', 'Enter a year between 1968 and ' + TODAY + '.');
+    setErr('err-year', tFill('err.year', { year: TODAY }));
     markInvalid('f-year'); ok = false;
   }
 
-  if (programmes.length === 0) { setErr('err-programmes', 'Select at least one programme.'); ok = false; }
-  if (!type) { setErr('err-type', 'Select a school type.'); ok = false; }
+  if (programmes.length === 0) { setErr('err-programmes', t('err.programmes')); ok = false; }
+  if (!type) { setErr('err-type', t('err.type')); ok = false; }
 
   if (imageUrl && !/^https?:\/\//i.test(imageUrl)) {
-    setErr('err-imageurl', 'Must be a URL (https://…) or empty.');
+    setErr('err-imageurl', t('err.imageurl'));
     markInvalid('f-imageurl'); ok = false;
   }
 
@@ -364,10 +364,10 @@ function initFormModal() {
 
     if (editingId) {
       updateSchool(editingId, data);
-      showToast('School updated.');
+      showToast(t('toast.updated'));
     } else {
       addSchool(data);
-      showToast('School added to the directory.');
+      showToast(t('toast.added'));
     }
 
     closeFormModal();
@@ -393,7 +393,7 @@ function openConfirmModal(id) {
   const overlay = document.getElementById('confirm-modal');
   const titleEl = document.getElementById('confirm-school-name');
   if (!overlay) return;
-  if (titleEl) titleEl.textContent = 'Remove ' + school.name + '?';
+  if (titleEl) titleEl.textContent = tFill('confirm.remove', { name: school.name });
   overlay.hidden = false;
   document.body.style.overflow = 'hidden';
 }
@@ -419,7 +419,7 @@ function initConfirmModal() {
     closeConfirmModal();
     refresh();
     refreshMapPins();
-    showToast('"' + name + '" deleted.');
+    showToast(tFill('toast.deletedName', { name: name }));
   });
 }
 
@@ -464,9 +464,9 @@ function initViewToggle() {
 /* ---- url params ----------------------------------------- */
 function checkUrlParams() {
   const p = new URLSearchParams(location.search);
-  if (p.has('added'))   { showToast('School added to the directory.'); history.replaceState(null, '', location.pathname); }
-  if (p.has('updated')) { showToast('School updated.'); history.replaceState(null, '', location.pathname); }
-  if (p.has('deleted')) { showToast('School deleted.'); history.replaceState(null, '', location.pathname); }
+  if (p.has('added'))   { showToast(t('toast.added')); history.replaceState(null, '', location.pathname); }
+  if (p.has('updated')) { showToast(t('toast.updated')); history.replaceState(null, '', location.pathname); }
+  if (p.has('deleted')) { showToast(t('toast.deleted')); history.replaceState(null, '', location.pathname); }
 }
 
 /* ---- init ----------------------------------------------- */

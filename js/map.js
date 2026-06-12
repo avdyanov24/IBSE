@@ -78,12 +78,12 @@
       imgTag +
       '<div class="mapPop__body">' +
         '<div class="mapPop__name">' + esc(school.name) + '</div>' +
-        '<div class="mapPop__where">' + esc(school.city) + ', ' + esc(school.country) + '</div>' +
+        '<div class="mapPop__where">' + esc(tCity(school.city)) + ', ' + esc(tCountry(school.country)) + '</div>' +
         (progs ? '<div class="mapPop__progs">' + progs + '</div>' : '') +
-        '<div class="mapPop__meta">' + esc(school.type === 'public' ? 'Public' : 'Private') +
-          ' &middot; IB since ' + esc(school.yearAuthorized) +
-          (school.userAdded ? ' &middot; Unverified' : '') + '</div>' +
-        (showLink ? '<a href="' + detailUrl + '" class="mapPop__link">View portfolio &rarr;</a>' : '') +
+        '<div class="mapPop__meta">' + (school.type === 'public' ? t('card.public') : t('card.private')) +
+          ' &middot; ' + t('map.ibSince') + ' ' + esc(school.yearAuthorized) +
+          (school.userAdded ? ' &middot; ' + t('map.unverified') : '') + '</div>' +
+        (showLink ? '<a href="' + detailUrl + '" class="mapPop__link">' + t('map.viewPortfolio') + '</a>' : '') +
       '</div>' +
     '</div>';
   }
@@ -125,7 +125,9 @@
 
     const countEl = document.getElementById('map-count');
     if (countEl) {
-      countEl.textContent = points.length + ' school' + (points.length !== 1 ? 's' : '') + ' mapped';
+      countEl.textContent = points.length === 1
+        ? t('map.schoolMapped')
+        : tFill('map.schoolsMapped', { n: points.length });
     }
     return points;
   }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sign in — IB Schools of Europe</title>
+  <title data-i18n-title="title.login">Sign in — IB Schools of Europe</title>
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Sign in or create an account for IB Schools of Europe." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,9 +20,9 @@
       <span class="navBrandMono">Directory &amp; Archive</span>
     </a>
     <ul class="navLinks" role="list">
-      <li><a href="../index.html#home">Home</a></li>
-      <li><a href="../index.html#schools">Schools</a></li>
-      <li><a href="about.html">Story</a></li>
+      <li><a href="../index.html#home" data-i18n="nav.home">Home</a></li>
+      <li><a href="../index.html#schools" data-i18n="nav.schools">Schools</a></li>
+      <li><a href="about.html" data-i18n="nav.story">Story</a></li>
     </ul>
     <button class="navBurger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -31,10 +31,10 @@
 
   <!-- MOBILE DRAWER -->
   <nav class="navDrawer" id="nav-drawer" aria-label="Mobile navigation">
-    <a href="../index.html#home">Home</a>
-    <a href="../index.html#schools">Schools</a>
-    <a href="about.html">Story</a>
-    <a href="add.html">Add a School</a>
+    <a href="../index.html#home" data-i18n="nav.home">Home</a>
+    <a href="../index.html#schools" data-i18n="nav.schools">Schools</a>
+    <a href="about.html" data-i18n="nav.story">Story</a>
+    <a href="add.html" data-i18n="nav.addSchool">Add a School</a>
   </nav>
 
   <main>
@@ -47,23 +47,23 @@
                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 12H5M12 5l-7 7 7 7"/>
           </svg>
-          Back to directory
+          <span data-i18n="login.back">Back to directory</span>
         </a>
 
         <!-- Sign-in form -->
         <section id="section-login" aria-label="Sign in">
           <p class="loginEyebrow">IB Schools of Europe</p>
-          <h1 class="loginTitle">Welcome back.</h1>
+          <h1 class="loginTitle" data-i18n="login.welcome">Welcome back.</h1>
 
           <div class="loginFields" id="login-fields">
             <div class="loginField">
-              <label class="loginFieldLabel" for="li-email">Email</label>
+              <label class="loginFieldLabel" for="li-email" data-i18n="login.email">Email</label>
               <input class="loginFieldInput" type="email" id="li-email"
                      autocomplete="email" placeholder="you@example.com" />
               <p class="loginFieldErr" id="li-err-email" role="alert"></p>
             </div>
             <div class="loginField">
-              <label class="loginFieldLabel" for="li-password">Password</label>
+              <label class="loginFieldLabel" for="li-password" data-i18n="login.password">Password</label>
               <input class="loginFieldInput" type="password" id="li-password"
                      autocomplete="current-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
               <p class="loginFieldErr" id="li-err-password" role="alert"></p>
@@ -71,7 +71,7 @@
           </div>
 
           <button class="loginSubmit" id="btn-login" type="button">
-            Sign in
+            <span data-i18n="login.signIn">Sign in</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -81,48 +81,48 @@
           <p class="loginStatusMsg" id="login-msg" role="alert"></p>
 
           <p class="loginToggle">
-            Don&rsquo;t have an account?
-            <button type="button" id="btn-show-register">Create one &rarr;</button>
+            <span data-i18n="login.noAccount">Don&rsquo;t have an account?</span>
+            <button type="button" id="btn-show-register" data-i18n="login.createOne">Create one &rarr;</button>
           </p>
           <p class="loginToggle">
-            <button type="button" id="btn-show-forgot">Forgot password?</button>
+            <button type="button" id="btn-show-forgot" data-i18n="login.forgot">Forgot password?</button>
           </p>
         </section>
 
         <!-- Register form (hidden initially) -->
         <section id="section-register" aria-label="Create account" hidden>
           <p class="loginEyebrow">IB Schools of Europe</p>
-          <h1 class="loginTitle">Create an account.</h1>
+          <h1 class="loginTitle" data-i18n="login.createTitle">Create an account.</h1>
 
           <div class="loginFields" id="register-fields">
             <div class="loginField">
-              <label class="loginFieldLabel" for="re-username">Username</label>
+              <label class="loginFieldLabel" for="re-username" data-i18n="login.username">Username</label>
               <input class="loginFieldInput" type="text" id="re-username"
-                     autocomplete="username" placeholder="Your name" maxlength="60" />
+                     autocomplete="username" placeholder="Your name" data-i18n-placeholder="login.phUsername" maxlength="60" />
               <p class="loginFieldErr" id="re-err-username" role="alert"></p>
             </div>
             <div class="loginField">
-              <label class="loginFieldLabel" for="re-email">Email</label>
+              <label class="loginFieldLabel" for="re-email" data-i18n="login.email">Email</label>
               <input class="loginFieldInput" type="email" id="re-email"
                      autocomplete="email" placeholder="you@example.com" />
               <p class="loginFieldErr" id="re-err-email" role="alert"></p>
             </div>
             <div class="loginField">
-              <label class="loginFieldLabel" for="re-password">Password</label>
+              <label class="loginFieldLabel" for="re-password" data-i18n="login.password">Password</label>
               <input class="loginFieldInput" type="password" id="re-password"
-                     autocomplete="new-password" placeholder="Min 6 characters" />
+                     autocomplete="new-password" placeholder="Min 6 characters" data-i18n-placeholder="login.phPassMin" />
               <p class="loginFieldErr" id="re-err-password" role="alert"></p>
             </div>
             <div class="loginField">
-              <label class="loginFieldLabel" for="re-confirm">Confirm password</label>
+              <label class="loginFieldLabel" for="re-confirm" data-i18n="login.confirm">Confirm password</label>
               <input class="loginFieldInput" type="password" id="re-confirm"
-                     autocomplete="new-password" placeholder="Repeat password" />
+                     autocomplete="new-password" placeholder="Repeat password" data-i18n-placeholder="login.phRepeat" />
               <p class="loginFieldErr" id="re-err-confirm" role="alert"></p>
             </div>
           </div>
 
           <button class="loginSubmit" id="btn-register" type="button">
-            Create account
+            <span data-i18n="login.createBtn">Create account</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -132,8 +132,8 @@
           <p class="loginStatusMsg" id="register-msg" role="alert"></p>
 
           <p class="loginToggle">
-            Already have an account?
-            <button type="button" id="btn-show-login">Sign in &rarr;</button>
+            <span data-i18n="login.haveAccount">Already have an account?</span>
+            <button type="button" id="btn-show-login" data-i18n="login.signInArrow">Sign in &rarr;</button>
           </p>
         </section>
       </div>
@@ -141,12 +141,12 @@
         <!-- Forgot password form -->
         <section id="section-forgot" aria-label="Reset password" hidden>
           <p class="loginEyebrow">IB Schools of Europe</p>
-          <h1 class="loginTitle">Forgot password.</h1>
-          <p class="loginSubtitle">Enter your email and we&rsquo;ll send you a reset link.</p>
+          <h1 class="loginTitle" data-i18n="login.forgotTitle">Forgot password.</h1>
+          <p class="loginSubtitle" data-i18n="login.forgotSub">Enter your email and we&rsquo;ll send you a reset link.</p>
 
           <div class="loginFields">
             <div class="loginField">
-              <label class="loginFieldLabel" for="fp-email">Email</label>
+              <label class="loginFieldLabel" for="fp-email" data-i18n="login.email">Email</label>
               <input class="loginFieldInput" type="email" id="fp-email"
                      autocomplete="email" placeholder="you@example.com" />
               <p class="loginFieldErr" id="fp-err-email" role="alert"></p>
@@ -154,7 +154,7 @@
           </div>
 
           <button class="loginSubmit" id="btn-forgot" type="button">
-            Send reset email
+            <span data-i18n="login.sendReset">Send reset email</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -164,32 +164,32 @@
           <p class="loginStatusMsg" id="forgot-msg" role="alert"></p>
 
           <p class="loginToggle">
-            <button type="button" id="btn-back-to-login">&larr; Back to sign in</button>
+            <button type="button" id="btn-back-to-login" data-i18n="login.backToSignIn">&larr; Back to sign in</button>
           </p>
         </section>
 
         <!-- Set new password (shown after clicking reset link in email) -->
         <section id="section-reset" aria-label="Set new password" hidden>
           <p class="loginEyebrow">IB Schools of Europe</p>
-          <h1 class="loginTitle">Set new password.</h1>
+          <h1 class="loginTitle" data-i18n="login.resetTitle">Set new password.</h1>
 
           <div class="loginFields">
             <div class="loginField">
-              <label class="loginFieldLabel" for="rp-password">New password</label>
+              <label class="loginFieldLabel" for="rp-password" data-i18n="login.newPassword">New password</label>
               <input class="loginFieldInput" type="password" id="rp-password"
-                     autocomplete="new-password" placeholder="Min 6 characters" />
+                     autocomplete="new-password" placeholder="Min 6 characters" data-i18n-placeholder="login.phPassMin" />
               <p class="loginFieldErr" id="rp-err-password" role="alert"></p>
             </div>
             <div class="loginField">
-              <label class="loginFieldLabel" for="rp-confirm">Confirm password</label>
+              <label class="loginFieldLabel" for="rp-confirm" data-i18n="login.confirm">Confirm password</label>
               <input class="loginFieldInput" type="password" id="rp-confirm"
-                     autocomplete="new-password" placeholder="Repeat password" />
+                     autocomplete="new-password" placeholder="Repeat password" data-i18n-placeholder="login.phRepeat" />
               <p class="loginFieldErr" id="rp-err-confirm" role="alert"></p>
             </div>
           </div>
 
           <button class="loginSubmit" id="btn-reset" type="button">
-            Set new password
+            <span data-i18n="login.setNewPassword">Set new password</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -204,15 +204,16 @@
         <img class="loginRightImg" src="../images/homepagepgkpi.png"
              alt="" loading="lazy"
              onerror="this.style.display='none'" />
-        <p class="loginRightQuote">
+        <p class="loginRightQuote" data-i18n="login.quote">
           &ldquo;Education is the most powerful weapon which you can use to change the world.&rdquo;
         </p>
-        <p class="loginRightSub">IB Schools of Europe &mdash; the archive</p>
+        <p class="loginRightSub" data-i18n="login.quoteSub">IB Schools of Europe &mdash; the archive</p>
       </div>
 
     </div><!-- /.loginWrap -->
   </main>
 
+  <script src="../js/i18n.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/auth.js"></script>
   <script src="../js/login.js"></script>

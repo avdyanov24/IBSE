@@ -61,11 +61,11 @@
     const email = (input.value || '').trim();
 
     if (!/^\S+@\S+\.\S+$/.test(email)) {
-      show('Please enter a valid email address.', false);
+      show(t('news.invalidEmail'), false);
       return;
     }
 
-    show('Sending your welcome issue…', true);
+    show(t('news.sending'), true);
     fetch('https://api.emailjs.com/api/v1.0/email/send', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -78,12 +78,12 @@
     }).then(function(res) {
       if (res.ok) {
         input.value = '';
-        show('Sent — check your inbox!', true);
+        show(t('news.sent'), true);
       } else {
-        show('Could not send — please try again later.', false);
+        show(t('news.failed'), false);
       }
     }).catch(function() {
-      show('Could not send — are you online?', false);
+      show(t('news.offline'), false);
     });
   });
 }());

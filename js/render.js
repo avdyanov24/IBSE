@@ -22,8 +22,8 @@ function renderCard(school, index) {
   const imgSrc   = school.imageUrl || 'images/school-00.jpg';
 
   const userBtns = school.userAdded
-    ? '<button class="cardHoverBtn cardHoverBtnEdit" data-action="edit" data-id="' + esc(school.id) + '">Edit</button>' +
-      '<button class="cardHoverBtn cardHoverBtnDelete" data-action="delete" data-id="' + esc(school.id) + '">Delete</button>'
+    ? '<button class="cardHoverBtn cardHoverBtnEdit" data-action="edit" data-id="' + esc(school.id) + '">' + t('card.edit') + '</button>' +
+      '<button class="cardHoverBtn cardHoverBtnDelete" data-action="delete" data-id="' + esc(school.id) + '">' + t('card.delete') + '</button>'
     : '';
 
   return [
@@ -32,7 +32,7 @@ function renderCard(school, index) {
         '<div class="cardMedia">',
           '<img class="cardImg" src="' + esc(imgSrc) + '" alt="' + esc(school.name) + '" loading="lazy" onerror="this.src=\'images/school-00.jpg\'">',
           '<div class="cardMediaHover"></div>',
-          '<button class="cardFav' + favClass + '" data-action="fav" data-id="' + esc(school.id) + '" aria-label="' + (school.favorite ? 'Remove favorite' : 'Mark favorite') + '" aria-pressed="' + school.favorite + '">' + favIcon + '</button>',
+          '<button class="cardFav' + favClass + '" data-action="fav" data-id="' + esc(school.id) + '" aria-label="' + (school.favorite ? t('card.favRemove') : t('card.favAdd')) + '" aria-pressed="' + school.favorite + '">' + favIcon + '</button>',
           '<div class="cardHoverBar">',
             '<span class="cardHoverIndex">&#8470;&nbsp;' + num + '</span>',
             '<div class="cardHoverBtns">' + userBtns + '</div>',
@@ -42,9 +42,9 @@ function renderCard(school, index) {
       '<div class="cardBody">',
         '<div class="cardText">',
           '<h3 class="cardName">' + esc(school.name) + '</h3>',
-          '<p class="cardMeta">' + esc(school.country) + ' / ' + esc(school.city) + ' &middot; ' + esc(school.type === 'public' ? 'Public' : 'Private') + ' &middot; Auth. ' + esc(school.yearAuthorized) + '</p>',
+          '<p class="cardMeta">' + esc(tCountry(school.country)) + ' / ' + esc(tCity(school.city)) + ' &middot; ' + (school.type === 'public' ? t('card.public') : t('card.private')) + ' &middot; ' + t('card.auth') + ' ' + esc(school.yearAuthorized) + '</p>',
           // User-added entries haven't been checked against the official IB registry, so we say so
-          (school.userAdded ? '<span class="cardUnverified">Unverified entry</span>' : ''),
+          (school.userAdded ? '<span class="cardUnverified">' + t('card.unverified') + '</span>' : ''),
         '</div>',
         '<div class="cardProgs">' + _progBadges(school.programmes || []) + '</div>',
       '</div>',
@@ -117,7 +117,9 @@ function populateCountrySelect(schools) {
   const sel = document.getElementById('country-select');
   if (!sel) return;
   const countries = getCountries(schools);
+  // The option value keeps the original country so filtering still works;
+  // only the visible name is translated
   sel.innerHTML = countries.map(function(c) {
-    return '<option value="' + esc(c) + '">' + (c === 'all' ? 'All countries' : esc(c)) + '</option>';
+    return '<option value="' + esc(c) + '">' + (c === 'all' ? t('dir.allCountries') : esc(tCountry(c))) + '</option>';
   }).join('');
 }

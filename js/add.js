@@ -23,7 +23,7 @@
   function readFile(file, cb) {
     if (!file || !file.type.startsWith('image/')) return;
     if (file.size > MAX_BYTES) {
-      alert('That image is larger than 2 MB and may exceed storage limits.\nPlease paste a URL instead, or choose a smaller file.');
+      alert(t('add.imgTooBig'));
       return;
     }
     const reader = new FileReader();
@@ -176,12 +176,12 @@
   if (isEdit) {
     const school = getSchoolById(editId);
     if (!school || !school.userAdded) {
-      form.innerHTML = '<p class="fieldError" style="font-size:15px;padding-top:20px">Only schools you have added can be edited.</p><div style="margin-top:20px"><a href="../index.html" class="btnOutline">Back to directory</a></div>';
+      form.innerHTML = '<p class="fieldError" style="font-size:15px;padding-top:20px">' + t('add.onlyOwn') + '</p><div style="margin-top:20px"><a href="../index.html" class="btnOutline">' + t('add.backToDirectory') + '</a></div>';
     } else {
       document.title = 'Edit School -- IB Schools of Europe';
-      document.getElementById('form-eyebrow').textContent = 'Edit Entry - IB Schools of Europe';
-      document.getElementById('form-heading').innerHTML = 'Revise this <em>institution.</em>';
-      submitBtn.innerHTML = 'Save changes <span class="addSubmitArrow" aria-hidden="true">&#8594;</span>';
+      document.getElementById('form-eyebrow').innerHTML = t('add.editEyebrow');
+      document.getElementById('form-heading').innerHTML = t('add.editTitle');
+      submitBtn.innerHTML = t('add.saveChanges') + ' <span class="addSubmitArrow" aria-hidden="true">&#8594;</span>';
 
       document.getElementById('f-name').value        = school.name;
       document.getElementById('f-city').value        = school.city;
@@ -271,19 +271,19 @@
     const typeBtn = form.querySelector('.addTypeBtn[data-type].active');
     const type    = typeBtn ? typeBtn.dataset.type : '';
 
-    if (!name || name.length < 2) { setErr('err-name', 'Name is required (min 2 characters).'); markInvalid('f-name', true); ok = false; }
-    if (!city)    { setErr('err-city',    'City is required.');    markInvalid('f-city',    true); ok = false; }
-    if (!country) { setErr('err-country', 'Country is required.'); markInvalid('f-country', true); ok = false; }
-    if (!language){ setErr('err-language','Language is required.'); markInvalid('f-language',true); ok = false; }
+    if (!name || name.length < 2) { setErr('err-name', t('err.name')); markInvalid('f-name', true); ok = false; }
+    if (!city)    { setErr('err-city',    t('err.city'));    markInvalid('f-city',    true); ok = false; }
+    if (!country) { setErr('err-country', t('err.country')); markInvalid('f-country', true); ok = false; }
+    if (!language){ setErr('err-language', t('err.language')); markInvalid('f-language',true); ok = false; }
     const yearNum = parseInt(yearRaw, 10);
     if (!yearRaw || isNaN(yearNum) || yearNum < 1968 || yearNum > TODAY) {
-      setErr('err-year', 'Enter a valid year between 1968 and ' + TODAY + '.'); markInvalid('f-year', true); ok = false;
+      setErr('err-year', tFill('err.year', { year: TODAY })); markInvalid('f-year', true); ok = false;
     }
-    if (progs.length === 0) { setErr('err-programmes', 'Select at least one programme.'); ok = false; }
-    if (!type) { setErr('err-type', 'Select a school type.'); ok = false; }
+    if (progs.length === 0) { setErr('err-programmes', t('err.programmes')); ok = false; }
+    if (!type) { setErr('err-type', t('err.type')); ok = false; }
     /* Only validate typed URL format; data URLs from FileReader are always valid */
     if (imgUrl && !imgData && !/^https?:\/\//i.test(imgUrl)) {
-      setErr('err-imageurl', 'Must be a URL starting with https://');
+      setErr('err-imageurl', t('err.imageurl'));
       markInvalid('f-imageurl', true);
       ok = false;
     }
@@ -301,16 +301,16 @@
   form.addEventListener('submit', function(e) {
     e.preventDefault();
     const data = validate();
-    if (!data) { showStatus('Please fix the errors above.', true); return; }
+    if (!data) { showStatus(t('add.fixErrors'), true); return; }
 
     if (isEdit) {
       const ok = updateSchool(editId, data);
-      if (!ok) { showStatus('Could not update -- school not found.', true); return; }
-      showStatus('School updated successfully!', false);
+      if (!ok) { showStatus(t('add.updateFailed'), true); return; }
+      showStatus(t('add.updated'), false);
       setTimeout(function() { location.href = '../index.html?updated=1'; }, 1100);
     } else {
       addSchool(data);
-      showStatus('School added to the directory!', false);
+      showStatus(t('add.added'), false);
       setTimeout(function() { location.href = '../index.html?added=1'; }, 1100);
     }
   });

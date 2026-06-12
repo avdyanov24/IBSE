@@ -60,28 +60,14 @@
   }
 
   /* ---- programme metadata ----------------------------- */
-  const PROG_INFO = {
-    PYP: {
-      full: 'Primary Years Programme',
-      ages: 'Ages 3–12',
-      desc: 'An inquiry-based framework that nurtures curiosity and develops foundational academic skills alongside social and emotional growth — designed for young learners across all cultures.'
-    },
-    MYP: {
-      full: 'Middle Years Programme',
-      ages: 'Ages 11–16',
-      desc: 'Encourages students to make practical connections between their studies and the real world. Spans eight subject groups and builds critical, reflective thinking over five years.'
-    },
-    DP: {
-      full: 'Diploma Programme',
-      ages: 'Ages 16–19',
-      desc: 'A rigorous pre-university course recognized by leading universities worldwide. Students study six subjects across groups, plus Theory of Knowledge, an Extended Essay, and CAS activities.'
-    },
-    CP: {
-      full: 'Career-related Programme',
-      ages: 'Ages 16–19',
-      desc: 'Combines IB Diploma courses with career-related studies, developing practical skills alongside academic rigour — preparing students for further education, employment, and lifelong learning.'
-    }
-  };
+  /* The texts live in i18n.js so they follow the chosen language */
+  function progInfo(code) {
+    return {
+      full: t('prog.' + code + '.full'),
+      ages: t('prog.' + code + '.ages'),
+      desc: t('prog.' + code + '.desc')
+    };
+  }
 
   /* ---- load school ----------------------------------- */
   const params = new URLSearchParams(location.search);
@@ -91,13 +77,13 @@
 
   /* ---- not found ------------------------------------- */
   if (!school) {
-    document.title = 'Not Found — IB Schools of Europe';
+    document.title = t('detail.notFoundTitle') + ' — IB Schools of Europe';
     root.innerHTML =
       '<section style="padding:clamp(120px,18vh,180px) clamp(24px,5vw,96px) 80px">' +
-        '<p style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:#8b7e66;margin-bottom:14px">Not found</p>' +
-        '<h1 style="font-family:\'Cormorant Garamond\',serif;font-size:clamp(32px,5vw,64px);line-height:1;margin-bottom:16px">School not found.</h1>' +
-        '<p style="font-family:Inter,sans-serif;font-size:15px;color:rgba(20,20,20,.6);margin-bottom:28px">The school you\'re looking for doesn\'t exist or may have been deleted.</p>' +
-        '<a href="../index.html" class="btnPrimary">Back to directory</a>' +
+        '<p style="font-family:\'IBM Plex Mono\',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.3em;color:#8b7e66;margin-bottom:14px">' + t('detail.notFound') + '</p>' +
+        '<h1 style="font-family:\'Cormorant Garamond\',serif;font-size:clamp(32px,5vw,64px);line-height:1;margin-bottom:16px">' + t('detail.notFoundTitle') + '</h1>' +
+        '<p style="font-family:Inter,sans-serif;font-size:15px;color:rgba(var(--ink-rgb),.6);margin-bottom:28px">' + t('detail.notFoundBody') + '</p>' +
+        '<a href="../index.html" class="btnPrimary">' + t('detail.backToDirectory') + '</a>' +
       '</section>';
     return;
   }
@@ -114,17 +100,25 @@
   const plateNum   = String(allSchools.findIndex(function(s) { return s.id === school.id; }) + 1).padStart(3, '0');
 
   /* ---- description ----------------------------------- */
-  const descText = school.description ||
-    (school.name + ' is an International Baccalaureate world school based in ' + school.city + ', ' + school.country +
-     ', offering the ' + school.programmes.join(', ') + ' programme' + (school.programmes.length > 1 ? 's' : '') +
-     '. Authorised in ' + school.yearAuthorized + '.');
+  /* tSchoolDesc gives the Bulgarian version for seeded schools when
+     the language is bg; otherwise it falls back to a generated sentence */
+  let descText = tSchoolDesc(school);
+  if (!descText) {
+    descText = t('detail.defaultDesc')
+      .replace('{name}', school.name)
+      .replace('{city}', tCity(school.city))
+      .replace('{country}', tCountry(school.country))
+      .replace('{progs}', school.programmes.join(', '))
+      .replace('{s}', school.programmes.length > 1 ? 's' : '')
+      .replace('{year}', school.yearAuthorized);
+  }
 
   /* ---- user badge ------------------------------------ */
-  const userBadge = school.userAdded ? '<span class="detailUserBadge">Added by you &middot; Unverified</span>' : '';
+  const userBadge = school.userAdded ? '<span class="detailUserBadge">' + t('detail.addedByYou') + '</span>' : '';
 
   /* ---- programme accordion HTML ---------------------- */
   const progCards = school.programmes.map(function(code) {
-    const info = PROG_INFO[code] || { full: code, ages: '', desc: '' };
+    const info = progInfo(code);
     return '<div class="detailProgItem" tabindex="0" role="button" aria-expanded="false">' +
       '<div class="detailProgItemHead">' +
         '<span class="detailProgItemCode">' + esc(code) + '</span>' +
@@ -144,19 +138,19 @@
     '<div class="detailStatGrid">' +
       '<div class="detailStatCell">' +
         '<span class="detailStatValue">' + esc(school.yearAuthorized) + '</span>' +
-        '<span class="detailStatLabel">IB since</span>' +
+        '<span class="detailStatLabel">' + t('detail.ibSince') + '</span>' +
       '</div>' +
       '<div class="detailStatCell">' +
-        '<span class="detailStatValue">' + (yearsSince === 0 ? 'New' : esc(yearsSince)) + '</span>' +
-        '<span class="detailStatLabel">' + (yearsSince === 0 ? 'Just authorized' : 'Years authorized') + '</span>' +
+        '<span class="detailStatValue">' + (yearsSince === 0 ? t('detail.new') : esc(yearsSince)) + '</span>' +
+        '<span class="detailStatLabel">' + (yearsSince === 0 ? t('detail.justAuthorized') : t('detail.yearsAuthorized')) + '</span>' +
       '</div>' +
       '<div class="detailStatCell">' +
-        '<span class="detailStatValue">' + esc(school.type === 'public' ? 'Public' : 'Private') + '</span>' +
-        '<span class="detailStatLabel">Type</span>' +
+        '<span class="detailStatValue">' + (school.type === 'public' ? t('card.public') : t('card.private')) + '</span>' +
+        '<span class="detailStatLabel">' + t('detail.type') + '</span>' +
       '</div>' +
       '<div class="detailStatCell">' +
-        '<span class="detailStatValue">' + esc(school.language || '—') + '</span>' +
-        '<span class="detailStatLabel">Language</span>' +
+        '<span class="detailStatValue">' + esc(tLanguageName(school.language) || '—') + '</span>' +
+        '<span class="detailStatLabel">' + t('detail.language') + '</span>' +
       '</div>' +
     '</div>';
 
@@ -166,38 +160,38 @@
       '<img class="detailHeroImg" src="' + esc(imgSrc) + '" alt="' + esc(school.name) + '" onerror="this.src=\'../images/school-00.jpg\'">' +
       '<div class="detailHeroOverlay"></div>' +
       '<div class="detailHeroContent">' +
-        '<p class="detailHeroMeta">' + esc(school.country) + ' &middot; ' + esc(school.city) + ' &middot; Auth. ' + esc(school.yearAuthorized) + '</p>' +
+        '<p class="detailHeroMeta">' + esc(tCountry(school.country)) + ' &middot; ' + esc(tCity(school.city)) + ' &middot; ' + t('card.auth') + ' ' + esc(school.yearAuthorized) + '</p>' +
         '<h1 class="detailHeroName" id="detail-name">' + esc(school.name) + '</h1>' +
       '</div>' +
     '</section>' +
 
     '<div class="detailBackBar">' +
       '<a href="../index.html#schools" class="detailBackBtn">' +
-        '<span class="detailBackBtn__arrow" aria-hidden="true">&larr;</span> Back to directory' +
+        '<span class="detailBackBtn__arrow" aria-hidden="true">&larr;</span> ' + t('detail.backToDirectory') +
       '</a>' +
     '</div>' +
 
     '<section class="detailMetaStrip" aria-label="School details">' +
-      '<div><p class="detailMetaLabel">Type</p><p class="detailMetaValue">' + esc(school.type === 'public' ? 'Public / State' : 'Private') + '</p></div>' +
-      '<div><p class="detailMetaLabel">Programmes</p><p class="detailMetaValue">' + progStr + '</p></div>' +
-      '<div><p class="detailMetaLabel">Authorised</p><p class="detailMetaValue">' + esc(school.yearAuthorized) + '</p></div>' +
-      '<div><p class="detailMetaLabel">Language</p><p class="detailMetaValue">' + esc(school.language || '—') + '</p></div>' +
+      '<div><p class="detailMetaLabel">' + t('detail.type') + '</p><p class="detailMetaValue">' + (school.type === 'public' ? t('detail.publicState') : t('card.private')) + '</p></div>' +
+      '<div><p class="detailMetaLabel">' + t('detail.programmes') + '</p><p class="detailMetaValue">' + progStr + '</p></div>' +
+      '<div><p class="detailMetaLabel">' + t('detail.authorised') + '</p><p class="detailMetaValue">' + esc(school.yearAuthorized) + '</p></div>' +
+      '<div><p class="detailMetaLabel">' + t('detail.language') + '</p><p class="detailMetaValue">' + esc(tLanguageName(school.language) || '—') + '</p></div>' +
     '</section>' +
 
     '<section class="detailBody">' +
       '<div class="detailSidebar">' +
-        '<p class="detailPlate">Plate &#8470; ' + plateNum + '</p>' +
+        '<p class="detailPlate">' + t('detail.plate') + ' &#8470; ' + plateNum + '</p>' +
         userBadge +
         '<button class="detailFavBtn' + (school.favorite ? ' active' : '') + '" id="detail-fav" data-id="' + esc(school.id) + '" aria-pressed="' + school.favorite + '">' +
-          (school.favorite ? '&#9733; Favorited' : '&#9734; Favorite') +
+          (school.favorite ? t('detail.favorited') : t('detail.favorite')) +
         '</button>' +
       '</div>' +
       '<div class="detailMain">' +
-        '<h2>An institution in profile.</h2>' +
+        '<h2>' + t('detail.profileHeading') + '</h2>' +
         '<p class="detailDesc">' + esc(descText) + '</p>' +
 
         '<div class="detailProgSection">' +
-          '<p class="detailProgSectionTitle">Programmes offered</p>' +
+          '<p class="detailProgSectionTitle">' + t('detail.progOffered') + '</p>' +
           '<div class="detailProgList" role="list">' + progCards + '</div>' +
         '</div>' +
 
@@ -205,17 +199,17 @@
 
         (school.userAdded
           ? '<div class="detailActions">' +
-              '<a href="add.html?id=' + encodeURIComponent(school.id) + '" class="btnOutline">Edit school</a>' +
-              '<button class="btnPrimary" id="detail-delete" data-id="' + esc(school.id) + '">Delete school</button>' +
+              '<a href="add.html?id=' + encodeURIComponent(school.id) + '" class="btnOutline">' + t('detail.editSchool') + '</a>' +
+              '<button class="btnPrimary" id="detail-delete" data-id="' + esc(school.id) + '">' + t('detail.deleteSchool') + '</button>' +
             '</div>'
           : '') +
-        '<a href="../index.html#schools" class="detailBackLink">&larr; Back to the index</a>' +
+        '<a href="../index.html#schools" class="detailBackLink">' + t('detail.backToIndex') + '</a>' +
       '</div>' +
     '</section>' +
 
     '<section class="detailMapSection" aria-label="School location map">' +
-      '<span class="detailMapLabel">Location</span>' +
-      '<h2 class="detailMapTitle">' + esc(school.city) + ', ' + esc(school.country) + '</h2>' +
+      '<span class="detailMapLabel">' + t('detail.location') + '</span>' +
+      '<h2 class="detailMapTitle">' + esc(tCity(school.city)) + ', ' + esc(tCountry(school.country)) + '</h2>' +
       '<div id="detail-map" class="mapFrame" role="application" aria-label="Map showing location of ' + esc(school.name) + '"></div>' +
     '</section>';
 
@@ -243,8 +237,8 @@
       const isFav = toggleFavorite(this.dataset.id);
       this.classList.toggle('active', isFav);
       this.setAttribute('aria-pressed', String(isFav));
-      this.innerHTML = isFav ? '&#9733; Favorited' : '&#9734; Favorite';
-      showToast(isFav ? 'Added to favorites.' : 'Removed from favorites.');
+      this.innerHTML = isFav ? t('detail.favorited') : t('detail.favorite');
+      showToast(isFav ? t('toast.favAdded') : t('toast.favRemoved'));
     });
   }
 
@@ -252,7 +246,7 @@
   const delBtn = document.getElementById('detail-delete');
   if (delBtn) {
     delBtn.addEventListener('click', function() {
-      if (window.confirm('Delete "' + school.name + '"? This cannot be undone.')) {
+      if (window.confirm(tFill('detail.confirmDelete', { name: school.name }))) {
         deleteSchool(this.dataset.id);
         location.href = '../index.html?deleted=1';
       }

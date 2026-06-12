@@ -109,8 +109,8 @@
     const email = document.getElementById('li-email').value.trim();
     const pw    = document.getElementById('li-password').value;
     let valid = true;
-    if (!email) { setErr('li-err-email', 'Email is required.'); markInvalid('li-email', true); valid = false; }
-    if (!pw)    { setErr('li-err-password', 'Password is required.'); markInvalid('li-password', true); valid = false; }
+    if (!email) { setErr('li-err-email', t('login.emailRequired')); markInvalid('li-email', true); valid = false; }
+    if (!pw)    { setErr('li-err-password', t('login.passwordRequired')); markInvalid('li-password', true); valid = false; }
     if (!valid) return;
 
     setLoading('btn-login', true);
@@ -119,7 +119,7 @@
       if (!res.ok) {
         setStatus('login-msg', res.msg, false);
       } else {
-        setStatus('login-msg', 'Signed in! Redirecting…', true);
+        setStatus('login-msg', t('login.signedIn'), true);
         setTimeout(onSuccess, 800);
       }
     });
@@ -141,19 +141,19 @@
     let valid = true;
 
     if (!username || username.length < 2) {
-      setErr('re-err-username', 'Username must be at least 2 characters.');
+      setErr('re-err-username', t('login.usernameMin'));
       markInvalid('re-username', true); valid = false;
     }
     if (!email) {
-      setErr('re-err-email', 'Email is required.');
+      setErr('re-err-email', t('login.emailRequired'));
       markInvalid('re-email', true); valid = false;
     }
     if (!pw || pw.length < 6) {
-      setErr('re-err-password', 'Password must be at least 6 characters.');
+      setErr('re-err-password', t('auth.passMin'));
       markInvalid('re-password', true); valid = false;
     }
     if (pw && cfm !== pw) {
-      setErr('re-err-confirm', 'Passwords do not match.');
+      setErr('re-err-confirm', t('auth.passMismatch'));
       markInvalid('re-confirm', true); valid = false;
     }
     if (!valid) return;
@@ -164,7 +164,7 @@
       if (!res.ok) {
         setStatus('register-msg', res.msg, false);
       } else {
-        setStatus('register-msg', 'Account created! Check your email to verify your address.', true);
+        setStatus('register-msg', t('login.accountCreated'), true);
       }
     });
   });
@@ -180,7 +180,7 @@
     clearAll();
     const email = document.getElementById('fp-email').value.trim();
     if (!email) {
-      setErr('fp-err-email', 'Email is required.');
+      setErr('fp-err-email', t('login.emailRequired'));
       markInvalid('fp-email', true);
       return;
     }
@@ -190,7 +190,7 @@
       if (!res.ok) {
         setStatus('forgot-msg', res.msg, false);
       } else {
-        setStatus('forgot-msg', 'Reset link sent — check your inbox.', true);
+        setStatus('forgot-msg', t('login.resetSent'), true);
       }
     });
   });
@@ -206,11 +206,11 @@
     const cfm   = document.getElementById('rp-confirm').value;
     let valid = true;
     if (!nw || nw.length < 6) {
-      setErr('rp-err-password', 'Password must be at least 6 characters.');
+      setErr('rp-err-password', t('auth.passMin'));
       markInvalid('rp-password', true); valid = false;
     }
     if (nw && cfm !== nw) {
-      setErr('rp-err-confirm', 'Passwords do not match.');
+      setErr('rp-err-confirm', t('auth.passMismatch'));
       markInvalid('rp-confirm', true); valid = false;
     }
     if (!valid) return;
@@ -221,7 +221,7 @@
       if (!res.ok) {
         setStatus('reset-msg', res.msg, false);
       } else {
-        setStatus('reset-msg', 'Password updated! Redirecting…', true);
+        setStatus('reset-msg', t('login.passUpdated'), true);
         setTimeout(onSuccess, 1500);
       }
     });

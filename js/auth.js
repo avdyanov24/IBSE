@@ -144,14 +144,14 @@ const IB_AUTH = (function () {
 
         '<div class="authDropSection">' +
           '<div class="authDropRow">' +
-            '<span class="authDropRowLabel">Theme</span>' +
+            '<span class="authDropRowLabel">' + t('auth.theme') + '</span>' +
             '<div class="authThemePill">' +
-              '<button class="authThemePillBtn" data-tv="light">Light</button>' +
-              '<button class="authThemePillBtn" data-tv="dark">Dark</button>' +
+              '<button class="authThemePillBtn" data-tv="light">' + t('auth.light') + '</button>' +
+              '<button class="authThemePillBtn" data-tv="dark">' + t('auth.dark') + '</button>' +
             '</div>' +
           '</div>' +
           '<div class="authDropRow">' +
-            '<span class="authDropRowLabel">Language</span>' +
+            '<span class="authDropRowLabel">' + t('auth.language') + '</span>' +
             '<select class="authLangSelect" id="auth-lang-sel">' +
               '<option value="en">English</option>' +
               '<option value="bg">&#1041;&#1098;&#1083;&#1075;&#1072;&#1088;&#1089;&#1082;&#1080;</option>' +
@@ -160,22 +160,22 @@ const IB_AUTH = (function () {
         '</div>' +
 
         '<div class="authDropSection">' +
-          '<button class="authDropBtn" id="auth-pass-toggle">Change password</button>' +
+          '<button class="authDropBtn" id="auth-pass-toggle">' + t('auth.changePassword') + '</button>' +
           '<div class="authDropPassForm" id="auth-pass-form" hidden>' +
             '<input type="password" class="authDropPassInput" id="auth-pass-new"' +
-                   ' placeholder="New password (min 6 chars)" autocomplete="new-password">' +
+                   ' placeholder="' + t('auth.newPassword') + '" autocomplete="new-password">' +
             '<input type="password" class="authDropPassInput" id="auth-pass-cfm"' +
-                   ' placeholder="Confirm new password" autocomplete="new-password">' +
+                   ' placeholder="' + t('auth.confirmPassword') + '" autocomplete="new-password">' +
             '<div class="authDropPassMsg" id="auth-pass-msg" role="alert"></div>' +
             '<div class="authDropPassActions">' +
-              '<button class="authDropPassSave"   id="auth-pass-save">Save</button>' +
-              '<button class="authDropPassCancel" id="auth-pass-cancel">Cancel</button>' +
+              '<button class="authDropPassSave"   id="auth-pass-save">' + t('auth.save') + '</button>' +
+              '<button class="authDropPassCancel" id="auth-pass-cancel">' + t('auth.cancel') + '</button>' +
             '</div>' +
           '</div>' +
         '</div>' +
 
         '<div class="authDropSection">' +
-          '<button class="authDropBtn authDropBtn--danger" id="auth-signout">Sign out</button>' +
+          '<button class="authDropBtn authDropBtn--danger" id="auth-signout">' + t('auth.signOut') + '</button>' +
         '</div>' +
 
       '</div>';
@@ -189,10 +189,10 @@ const IB_AUTH = (function () {
     const a = document.createElement('a');
     if (!session) {
       a.href        = loginUrl();
-      a.textContent = 'Sign in';
+      a.textContent = t('auth.signIn');
     } else {
       a.href        = '#';
-      a.textContent = 'Sign out';
+      a.textContent = t('auth.signOut');
       a.addEventListener('click', function (e) {
         e.preventDefault();
         IB_AUTH.logout().then(function () { location.reload(); });
@@ -251,8 +251,9 @@ const IB_AUTH = (function () {
     if (langSel) {
       langSel.addEventListener('change', function (e) {
         e.stopPropagation();
-        document.documentElement.lang = langSel.value;
         localStorage.setItem('ib_lang', langSel.value);
+        // Reload so every page text is rebuilt in the new language
+        location.reload();
       });
     }
 
@@ -263,7 +264,7 @@ const IB_AUTH = (function () {
     function resetPassForm() {
       if (!passForm) return;
       passForm.hidden = true;
-      if (passToggle) passToggle.textContent = 'Change password';
+      if (passToggle) passToggle.textContent = t('auth.changePassword');
       if (passMsg) { passMsg.textContent = ''; passMsg.className = 'authDropPassMsg'; }
       ['#auth-pass-new', '#auth-pass-cfm'].forEach(function (id) {
         const el = dropdown.querySelector(id);
@@ -275,7 +276,7 @@ const IB_AUTH = (function () {
       passToggle.addEventListener('click', function (e) {
         e.stopPropagation();
         passForm.hidden = !passForm.hidden;
-        passToggle.textContent = passForm.hidden ? 'Change password' : 'Cancel';
+        passToggle.textContent = passForm.hidden ? t('auth.changePassword') : t('auth.cancel');
       });
     }
 
@@ -294,24 +295,24 @@ const IB_AUTH = (function () {
         const nw  = (dropdown.querySelector('#auth-pass-new') || {}).value || '';
         const cfm = (dropdown.querySelector('#auth-pass-cfm') || {}).value || '';
         if (!nw || nw.length < 6) {
-          passMsg.textContent = 'Password must be at least 6 characters.';
+          passMsg.textContent = t('auth.passMin');
           passMsg.className   = 'authDropPassMsg';
           return;
         }
         if (nw !== cfm) {
-          passMsg.textContent = 'Passwords do not match.';
+          passMsg.textContent = t('auth.passMismatch');
           passMsg.className   = 'authDropPassMsg';
           return;
         }
         passSave.disabled   = true;
-        passMsg.textContent = 'Saving…';
+        passMsg.textContent = t('auth.saving');
         IB_AUTH.changePassword(nw).then(function (res) {
           passSave.disabled = false;
           if (!res.ok) {
             passMsg.textContent = res.msg;
             passMsg.className   = 'authDropPassMsg';
           } else {
-            passMsg.textContent = 'Password updated!';
+            passMsg.textContent = t('auth.passUpdated');
             passMsg.className   = 'authDropPassMsg authDropPassMsg--ok';
             setTimeout(function () { resetPassForm(); }, 1800);
           }

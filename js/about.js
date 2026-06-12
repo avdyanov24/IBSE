@@ -107,7 +107,7 @@
   document.querySelectorAll('.newsSlideBody').forEach(function(body) {
     const btn = document.createElement('button');
     btn.className = 'newsSlideMoreBtn';
-    btn.textContent = 'View more';
+    btn.textContent = t('about.viewMore');
     body.insertAdjacentElement('afterend', btn);
     btn.addEventListener('click', function() {
       body.classList.add('expanded');

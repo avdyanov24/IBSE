@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Add a School — IB Schools of Europe</title>
+  <title data-i18n-title="title.add">Add a School — IB Schools of Europe</title>
   <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
   <meta name="description" content="Add a new International Baccalaureate school to the European directory." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,10 +20,10 @@
       <span class="navBrandMono">Directory &amp; Archive</span>
     </a>
     <ul class="navLinks" role="list">
-      <li><a href="../index.html#home">Home</a></li>
-      <li><a href="../index.html#schools">Schools</a></li>
-      <li><a href="about.html">Story</a></li>
-      <li><a href="add.html" aria-current="page">Add School</a></li>
+      <li><a href="../index.html#home" data-i18n="nav.home">Home</a></li>
+      <li><a href="../index.html#schools" data-i18n="nav.schools">Schools</a></li>
+      <li><a href="about.html" data-i18n="nav.story">Story</a></li>
+      <li><a href="add.html" aria-current="page" data-i18n="nav.addSchool">Add School</a></li>
     </ul>
     <button class="navBurger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -32,10 +32,10 @@
 
   <!-- MOBILE DRAWER -->
   <nav class="navDrawer" id="nav-drawer" aria-label="Mobile navigation">
-    <a href="../index.html#home">Home</a>
-    <a href="../index.html#schools">Schools</a>
-    <a href="about.html">Story</a>
-    <a href="add.html">Add a School</a>
+    <a href="../index.html#home" data-i18n="nav.home">Home</a>
+    <a href="../index.html#schools" data-i18n="nav.schools">Schools</a>
+    <a href="about.html" data-i18n="nav.story">Story</a>
+    <a href="add.html" data-i18n="nav.addSchool">Add a School</a>
   </nav>
 
   <main>
@@ -43,9 +43,9 @@
     <!-- DARK ENTRY HEADER -->
     <header class="addHero" aria-labelledby="form-heading">
       <div class="addHeroInner">
-        <p class="addHeroEyebrow" id="form-eyebrow">New Entry &middot; IB Schools of Europe</p>
-        <h1 class="addHeroTitle" id="form-heading">Register an <em>institution.</em></h1>
-        <p class="addHeroSub">Add a new IB World School to the European directory. Only schools you add can be edited or deleted.</p>
+        <p class="addHeroEyebrow" id="form-eyebrow" data-i18n="add.eyebrow">New Entry &middot; IB Schools of Europe</p>
+        <h1 class="addHeroTitle" id="form-heading" data-i18n="add.title">Register an <em>institution.</em></h1>
+        <p class="addHeroSub" data-i18n="add.sub">Add a new IB World School to the European directory. Only schools you add can be edited or deleted.</p>
       </div>
     </header>
 
@@ -62,25 +62,26 @@
         <div class="addSection">
           <div class="addSectionMeta">
             <span class="addSectionNum">01</span>
-            <span class="addSectionName">Institution</span>
+            <span class="addSectionName" data-i18n="add.secInstitution">Institution</span>
           </div>
           <div class="addSectionFields">
 
             <div class="formField">
               <label class="fieldLabel" for="f-name">
-                School name <span class="fieldReq">*</span>
+                <span data-i18n="add.lblName">School name</span> <span class="fieldReq">*</span>
               </label>
               <input class="fieldInput" type="text" id="f-name" maxlength="120"
-                placeholder="e.g. Copenhagen Nord School" autocomplete="organization" />
+                placeholder="e.g. Copenhagen Nord School" data-i18n-placeholder="add.phName" autocomplete="organization" />
               <p class="fieldError" id="err-name" role="alert"></p>
             </div>
 
             <div class="formField">
               <label class="fieldLabel" for="f-description">
-                Description <span class="fieldOpt">— optional</span>
+                <span data-i18n="add.lblDescription">Description</span> <span class="fieldOpt" data-i18n="add.optional">— optional</span>
               </label>
               <textarea class="fieldInput" id="f-description" rows="3" maxlength="400"
                 placeholder="A brief description of the school — its history, campus, or what makes it distinctive."
+                data-i18n-placeholder="add.phDescription"
                 style="resize:vertical"></textarea>
               <p class="fieldError" id="err-description" role="alert"></p>
             </div>
@@ -92,25 +93,25 @@
         <div class="addSection">
           <div class="addSectionMeta">
             <span class="addSectionNum">02</span>
-            <span class="addSectionName">Location</span>
+            <span class="addSectionName" data-i18n="add.secLocation">Location</span>
           </div>
           <div class="addSectionFields">
 
             <div class="formFieldRow">
               <div class="formField">
                 <label class="fieldLabel" for="f-city">
-                  City <span class="fieldReq">*</span>
+                  <span data-i18n="add.lblCity">City</span> <span class="fieldReq">*</span>
                 </label>
                 <input class="fieldInput" type="text" id="f-city" maxlength="80"
-                  placeholder="e.g. Copenhagen" />
+                  placeholder="e.g. Copenhagen" data-i18n-placeholder="add.phCity" />
                 <p class="fieldError" id="err-city" role="alert"></p>
               </div>
               <div class="formField">
                 <label class="fieldLabel" for="f-country">
-                  Country <span class="fieldReq">*</span>
+                  <span data-i18n="add.lblCountry">Country</span> <span class="fieldReq">*</span>
                 </label>
                 <input class="fieldInput" type="text" id="f-country" maxlength="80"
-                  placeholder="e.g. Denmark" />
+                  placeholder="e.g. Denmark" data-i18n-placeholder="add.phCountry" />
                 <p class="fieldError" id="err-country" role="alert"></p>
               </div>
             </div>
@@ -122,34 +123,34 @@
         <div class="addSection">
           <div class="addSectionMeta">
             <span class="addSectionNum">03</span>
-            <span class="addSectionName">Programmes &amp; Type</span>
+            <span class="addSectionName" data-i18n="add.secProgTypes">Programmes &amp; Type</span>
           </div>
           <div class="addSectionFields">
 
             <div class="formField">
               <span class="fieldLabel" id="prog-lbl">
-                IB programmes offered <span class="fieldReq">*</span>
+                <span data-i18n="add.lblProgrammes">IB programmes offered</span> <span class="fieldReq">*</span>
               </span>
               <div class="addProgGrid" role="group" aria-labelledby="prog-lbl">
                 <button type="button" class="addProgCard" data-prog="PYP">
                   <span class="addProgCode">PYP</span>
-                  <span class="addProgName">Primary Years</span>
-                  <span class="addProgAges">Ages 3&ndash;12</span>
+                  <span class="addProgName" data-i18n="add.progPYPName">Primary Years</span>
+                  <span class="addProgAges" data-i18n="add.agesPYP">Ages 3&ndash;12</span>
                 </button>
                 <button type="button" class="addProgCard" data-prog="MYP">
                   <span class="addProgCode">MYP</span>
-                  <span class="addProgName">Middle Years</span>
-                  <span class="addProgAges">Ages 11&ndash;16</span>
+                  <span class="addProgName" data-i18n="add.progMYPName">Middle Years</span>
+                  <span class="addProgAges" data-i18n="add.agesMYP">Ages 11&ndash;16</span>
                 </button>
                 <button type="button" class="addProgCard" data-prog="DP">
                   <span class="addProgCode">DP</span>
-                  <span class="addProgName">Diploma</span>
-                  <span class="addProgAges">Ages 16&ndash;19</span>
+                  <span class="addProgName" data-i18n="add.progDPName">Diploma</span>
+                  <span class="addProgAges" data-i18n="add.agesDPCP">Ages 16&ndash;19</span>
                 </button>
                 <button type="button" class="addProgCard" data-prog="CP">
                   <span class="addProgCode">CP</span>
-                  <span class="addProgName">Career-related</span>
-                  <span class="addProgAges">Ages 16&ndash;19</span>
+                  <span class="addProgName" data-i18n="add.progCPName">Career-related</span>
+                  <span class="addProgAges" data-i18n="add.agesDPCP">Ages 16&ndash;19</span>
                 </button>
               </div>
               <p class="fieldError" id="err-programmes" role="alert"></p>
@@ -157,16 +158,16 @@
 
             <div class="formField">
               <span class="fieldLabel" id="type-lbl">
-                School type <span class="fieldReq">*</span>
+                <span data-i18n="add.lblType">School type</span> <span class="fieldReq">*</span>
               </span>
               <div class="addTypeGroup" role="group" aria-labelledby="type-lbl">
                 <button type="button" class="addTypeBtn active" data-type="private">
-                  <span class="addTypeLabel">Private</span>
-                  <span class="addTypeDesc">Fee-paying institution</span>
+                  <span class="addTypeLabel" data-i18n="add.typePrivate">Private</span>
+                  <span class="addTypeDesc" data-i18n="add.typePrivateDesc">Fee-paying institution</span>
                 </button>
                 <button type="button" class="addTypeBtn" data-type="public">
-                  <span class="addTypeLabel">Public</span>
-                  <span class="addTypeDesc">State-funded school</span>
+                  <span class="addTypeLabel" data-i18n="add.typePublic">Public</span>
+                  <span class="addTypeDesc" data-i18n="add.typePublicDesc">State-funded school</span>
                 </button>
               </div>
               <p class="fieldError" id="err-type" role="alert"></p>
@@ -179,25 +180,25 @@
         <div class="addSection">
           <div class="addSectionMeta">
             <span class="addSectionNum">04</span>
-            <span class="addSectionName">Details</span>
+            <span class="addSectionName" data-i18n="add.secDetails">Details</span>
           </div>
           <div class="addSectionFields">
 
             <div class="formFieldRow">
               <div class="formField">
                 <label class="fieldLabel" for="f-year">
-                  Year authorised <span class="fieldReq">*</span>
+                  <span data-i18n="add.lblYear">Year authorised</span> <span class="fieldReq">*</span>
                 </label>
                 <input class="fieldInput" type="number" id="f-year" min="1968" max="2099"
-                  placeholder="e.g. 2010" />
+                  placeholder="e.g. 2010" data-i18n-placeholder="add.phYear" />
                 <p class="fieldError" id="err-year" role="alert"></p>
               </div>
               <div class="formField">
                 <label class="fieldLabel" for="f-language">
-                  Language of instruction <span class="fieldReq">*</span>
+                  <span data-i18n="add.lblLanguage">Language of instruction</span> <span class="fieldReq">*</span>
                 </label>
                 <input class="fieldInput" type="text" id="f-language" maxlength="80"
-                  placeholder="e.g. English" />
+                  placeholder="e.g. English" data-i18n-placeholder="add.phLanguage" />
                 <p class="fieldError" id="err-language" role="alert"></p>
               </div>
             </div>
@@ -211,9 +212,9 @@
       <aside class="addImagePanel" aria-label="Cover image for this school">
 
         <div class="addImgHead">
-          <span class="addImgLabel">Cover Image</span>
+          <span class="addImgLabel" data-i18n="add.coverImage">Cover Image</span>
           <button type="button" class="addImgRemoveBtn" id="img-remove"
-                  hidden aria-label="Remove selected image">
+                  hidden aria-label="Remove selected image" data-i18n="add.remove">
             Remove &times;
           </button>
         </div>
@@ -236,8 +237,8 @@
                 <circle cx="12" cy="13" r="4"/>
               </svg>
             </span>
-            <span class="addDropPrimary">Attach a photo</span>
-            <span class="addDropSecondary">or drag one here</span>
+            <span class="addDropPrimary" data-i18n="add.attachPhoto">Attach a photo</span>
+            <span class="addDropSecondary" data-i18n="add.orDrag">or drag one here</span>
             <span class="addDropFormats">JPG &middot; PNG &middot; WEBP</span>
           </div>
           <!-- Preview image (hidden until a file or URL is applied) -->
@@ -246,20 +247,20 @@
 
         <!-- URL fallback — also acts as display for chosen image source -->
         <div class="addImgUrl">
-          <label class="fieldLabel" for="f-imageurl">Or paste a URL</label>
+          <label class="fieldLabel" for="f-imageurl" data-i18n="add.orPasteUrl">Or paste a URL</label>
           <input class="fieldInput" type="url" id="f-imageurl" maxlength="2048"
                  placeholder="https://&hellip;" />
           <p class="fieldError" id="err-imageurl" role="alert"></p>
         </div>
 
-        <p class="addImgNote">
+        <p class="addImgNote" data-i18n="add.imgNote">
           Shown as the school's cover in directory listings.
           Max file size: 2&thinsp;MB.
         </p>
 
         <!-- Additional photos — 2 × 2 grid of small gallery slots -->
         <div class="addGallerySection">
-          <span class="addGalleryLabel">Additional Photos</span>
+          <span class="addGalleryLabel" data-i18n="add.additionalPhotos">Additional Photos</span>
           <div class="addGalleryGrid" aria-label="Additional school photos">
 
             <div class="addGallerySlot" data-slot="1" role="button" tabindex="0"
@@ -345,10 +346,10 @@
     <div class="addSubmit">
       <div class="addSubmitInner">
         <button type="submit" form="school-form" id="submit-btn" class="addSubmitBtn">
-          Add to directory
+          <span data-i18n="add.submitBtn">Add to directory</span>
           <span class="addSubmitArrow" aria-hidden="true">&#8594;</span>
         </button>
-        <a href="../index.html" class="addCancelLink">Cancel</a>
+        <a href="../index.html" class="addCancelLink" data-i18n="add.cancel">Cancel</a>
       </div>
       <div class="formStatus" id="form-status" role="alert"></div>
     </div>
@@ -360,39 +361,39 @@
 
     <div class="footerBody">
       <div class="footerCta">
-        <span class="footerCtaSub">A living archive of IB education across Europe</span>
-        <a href="../index.html#schools" class="footerCtaLink">Browse the directory</a>
+        <span class="footerCtaSub" data-i18n="footer.ctaSub">A living archive of IB education across Europe</span>
+        <a href="../index.html#schools" class="footerCtaLink" data-i18n="footer.browseDirectory">Browse the directory</a>
       </div>
       <nav class="footerNav" aria-label="Footer navigation">
-        <a href="../index.html#home">Home</a>
-        <a href="../index.html#schools">Schools</a>
-        <a href="about.html">Story</a>
-        <a href="add.html" aria-current="page">Add School</a>
-        <a href="#contact">Contact</a>
+        <a href="../index.html#home" data-i18n="footer.home">Home</a>
+        <a href="../index.html#schools" data-i18n="footer.schools">Schools</a>
+        <a href="about.html" data-i18n="footer.story">Story</a>
+        <a href="add.html" aria-current="page" data-i18n="footer.addSchool">Add School</a>
+        <a href="#contact" data-i18n="footer.contact">Contact</a>
       </nav>
       <div class="footerInfo">
         <div class="footerInfoRow">
           <span class="footerInfoLabel" aria-label="Location">L</span>
-          <span>Burgas, Bulgaria</span>
+          <span data-i18n="footer.location">Burgas, Bulgaria</span>
         </div>
         <div class="footerInfoRow">
           <span class="footerInfoLabel" aria-label="School">S</span>
-          <span>PGKPI &mdash; first public IB school in Bulgaria</span>
+          <span data-i18n="footer.school">PGKPI &mdash; first public IB school in Bulgaria</span>
         </div>
         <div class="footerInfoRow">
           <span class="footerInfoLabel" aria-label="Contact">C</span>
-          <a href="about.html">Read the story &rarr;</a>
+          <a href="about.html" data-i18n="footer.readStory">Read the story &rarr;</a>
         </div>
       </div>
     </div>
 
     <div class="footerStrip">
-      <span class="footerStripLeft">Subscribe to our newsletter</span>
+      <span class="footerStripLeft" data-i18n="footer.newsletter">Subscribe to our newsletter</span>
       <form class="footerNewsletterForm" aria-label="Newsletter subscription">
-        <input class="footerNewsletterInput" type="email" placeholder="Enter your email" aria-label="Email address" />
+        <input class="footerNewsletterInput" type="email" placeholder="Enter your email" data-i18n-placeholder="footer.emailPlaceholder" aria-label="Email address" />
         <button class="footerNewsletterBtn" type="submit" aria-label="Subscribe">&rarr;</button>
       </form>
-      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footerBackTop">Back to top &uarr;</a>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="footerBackTop" data-i18n="footer.backTop">Back to top &uarr;</a>
     </div>
 
     <div class="footerSeam" aria-hidden="true"></div>
@@ -405,11 +406,12 @@
 
     <div class="footerLegal">
       <span>&copy; 2026 IB Schools of Europe</span>
-      <span>Not affiliated with the IB Organization</span>
+      <span data-i18n="footer.legalNotAffiliated">Not affiliated with the IB Organization</span>
     </div>
 
   </footer>
 
+  <script src="../js/i18n.js"></script>
   <script src="../js/data.js"></script>
   <script src="../js/store.js"></script>
   <script src="../js/add.js"></script>

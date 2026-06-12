@@ -6,12 +6,31 @@
 [data-theme="dark"] {
   --canvas: #111110;
   --ink:    #f5f3ee;
+  /* Flipping these RGB numbers turns every rgba(var(--ink-rgb), …) grey
+     from dark-on-light into light-on-dark across the whole site */
+  --ink-rgb: 245, 243, 238;
   --border: rgba(245,243,238,0.10);
 }
 [data-theme="dark"] body { background: var(--canvas); color: var(--ink); }
 
 /* Components whose bg must stay dark regardless of theme */
 [data-theme="dark"] .navDrawer       { background: #1a1918 !important; }
+
+/* These sections use the ink colour as a background, which would flip to
+   cream in dark mode and make their white text unreadable — pin them dark */
+[data-theme="dark"] .addHero         { background: #1a1918; }
+[data-theme="dark"] .pageHeroImg     { background: #1a1918; }
+
+/* The select arrow is drawn as a tiny dark SVG — swap in a light one */
+[data-theme="dark"] .ctrlSelect {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23f5f3ee' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* On a selected programme/type card the bg turns light, so the small
+   light-grey description lines need to flip to dark */
+[data-theme="dark"] .addProgCard.active .addProgName { color: rgba(17,17,16,.75); }
+[data-theme="dark"] .addProgCard.active .addProgAges { color: rgba(17,17,16,.45); }
+[data-theme="dark"] .addTypeBtn.active  .addTypeDesc { color: rgba(17,17,16,.5); }
 
 /* Cards, sections, controls */
 [data-theme="dark"] .card            { background: var(--canvas); }
@@ -20,7 +39,10 @@
 [data-theme="dark"] .story           { background: var(--canvas); }
 [data-theme="dark"] .controls        { background: var(--canvas); }
 [data-theme="dark"] .ctrlSelect      { background: rgba(245,243,238,.06); color: #f5f3ee; border-color: var(--border); }
-[data-theme="dark"] .searchInput     { background: rgba(245,243,238,.04); color: #f5f3ee; border-color: var(--border); }
+/* Keep the search as a minimal underline in dark mode too — a filled
+   box looked like a solid black bar with invisible text */
+[data-theme="dark"] .searchInput     { background: transparent; color: #f5f3ee; border-color: rgba(245,243,238,.25); }
+[data-theme="dark"] .searchInput::placeholder { color: rgba(245,243,238,.3); }
 [data-theme="dark"] .pill            { border-color: var(--border); color: rgba(245,243,238,.6); }
 [data-theme="dark"] .pill.active     { background: #f5f3ee; color: #111110; border-color: #f5f3ee; }
 [data-theme="dark"] .progBadge       { border-color: var(--border); color: rgba(245,243,238,.5); }

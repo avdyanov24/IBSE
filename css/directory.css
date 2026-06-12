@@ -22,7 +22,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.3em;
-  color: rgba(20,20,20,0.65);
+  color: rgba(var(--ink-rgb),0.65);
   margin-bottom: 24px;
 }
 .monoLabelAccent { color: var(--accent); font-weight: 500; }
@@ -38,14 +38,14 @@
   font-family: var(--sans);
   font-size: clamp(17px, 1.7vw, 21px);
   line-height: 1.55;
-  color: rgba(20,20,20,0.85);
+  color: rgba(var(--ink-rgb),0.85);
   margin-bottom: 24px;
 }
 .storyBody {
   font-family: var(--sans);
   font-size: clamp(14px, 1.2vw, 17px);
   line-height: 1.7;
-  color: rgba(20,20,20,0.70);
+  color: rgba(var(--ink-rgb),0.70);
 }
 .storyReadMore {
   display: inline-flex;
@@ -56,8 +56,8 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: rgba(20,20,20,0.5);
-  border-bottom: 1px solid rgba(20,20,20,0.2);
+  color: rgba(var(--ink-rgb),0.5);
+  border-bottom: 1px solid rgba(var(--ink-rgb),0.2);
   padding-bottom: 2px;
   text-decoration: none;
   transition: color 0.2s, border-color 0.2s;
@@ -135,7 +135,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  color: rgba(20,20,20,0.65);
+  color: rgba(var(--ink-rgb),0.65);
   display: block;
   margin-bottom: 6px;
 }
@@ -143,7 +143,7 @@
   width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(20,20,20,0.2);
+  border-bottom: 1px solid rgba(var(--ink-rgb),0.2);
   padding-bottom: 10px;
   font-family: var(--serif);
   font-size: clamp(20px, 2.4vw, 28px);
@@ -151,7 +151,7 @@
   outline: none;
   transition: border-color 0.2s;
 }
-.searchInput::placeholder { color: rgba(20,20,20,0.15); }
+.searchInput::placeholder { color: rgba(var(--ink-rgb),0.15); }
 .searchInput:focus { border-bottom-color: var(--accent); }
 
 .controlsSelects {
@@ -166,7 +166,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.25em;
-  color: rgba(20,20,20,0.65);
+  color: rgba(var(--ink-rgb),0.65);
 }
 .ctrlSelect {
   font-family: var(--mono);
@@ -174,7 +174,7 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   background: transparent;
-  border: 1px solid rgba(20,20,20,0.15);
+  border: 1px solid rgba(var(--ink-rgb),0.15);
   padding: 8px 28px 8px 10px;
   color: var(--ink);
   cursor: pointer;
@@ -185,7 +185,7 @@
   background-position: right 9px center;
   transition: border-color 0.2s;
 }
-.ctrlSelect:hover, .ctrlSelect:focus { border-color: rgba(20,20,20,0.45); }
+.ctrlSelect:hover, .ctrlSelect:focus { border-color: rgba(var(--ink-rgb),0.45); }
 
 .controlsPills {
   display: flex;
@@ -199,13 +199,13 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: rgba(20,20,20,0.65);
+  color: rgba(var(--ink-rgb),0.65);
   margin-right: 2px;
 }
 .pillSep {
   width: 1px;
   height: 18px;
-  background: rgba(20,20,20,0.15);
+  background: rgba(var(--ink-rgb),0.15);
   margin: 0 6px;
   flex-shrink: 0;
 }
@@ -215,13 +215,13 @@
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 5px 12px;
-  border: 1px solid rgba(20,20,20,0.15);
+  border: 1px solid rgba(var(--ink-rgb),0.15);
   background: transparent;
   color: var(--ink);
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.pill:hover { border-color: rgba(20,20,20,0.4); }
+.pill:hover { border-color: rgba(var(--ink-rgb),0.4); }
 .pill.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
 .pillFav.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
@@ -231,11 +231,11 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.2em;
-  color: rgba(20,20,20,0.5);
+  color: rgba(var(--ink-rgb),0.5);
   background: none;
   border: 0;
   cursor: pointer;
-  border-bottom: 1px solid rgba(20,20,20,0.3);
+  border-bottom: 1px solid rgba(var(--ink-rgb),0.3);
   padding-bottom: 2px;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -244,7 +244,7 @@
 /* ---- View toggle (mobile only) -------------------------- */
 .viewToggle {
   display:     none; /* hidden on tablet/desktop */
-  border:      1px solid rgba(20,20,20,.15);
+  border:      1px solid rgba(var(--ink-rgb),.15);
   overflow:    hidden;
   flex:        none;
   align-self:  flex-end;
@@ -256,13 +256,13 @@
   border:     0;
   padding:    8px 11px;
   cursor:     pointer;
-  color:      rgba(20,20,20,.38);
+  color:      rgba(var(--ink-rgb),.38);
   display:    flex;
   align-items:     center;
   justify-content: center;
   transition: background .15s, color .15s;
 }
-.viewToggleBtn + .viewToggleBtn { border-left: 1px solid rgba(20,20,20,.15); }
+.viewToggleBtn + .viewToggleBtn { border-left: 1px solid rgba(var(--ink-rgb),.15); }
 .viewToggleBtn:hover  { color: var(--ink); }
 .viewToggleBtn.active { background: var(--ink); color: #fff; }
 .viewToggleBtn svg    { width: 16px; height: 16px; }
@@ -307,7 +307,7 @@
     z-index: 1;
     border-radius: 16px;
     background: var(--canvas);
-    border: 1px solid rgba(20,20,20,0.08);
+    border: 1px solid rgba(var(--ink-rgb),0.08);
     box-shadow:
       0 1px 3px  rgba(0,0,0,0.05),
       0 4px 12px rgba(0,0,0,0.08);
@@ -326,14 +326,21 @@
     border-radius: 16px 16px 0 0;
   }
 
-  /* Text on the card surface */
+  /* Text on the card surface.
+     Stacked vertically so the school name gets the full card width —
+     side-by-side with the badges it was truncating after a few letters */
   .cardBody {
-    padding: 8px 10px 10px;
-    gap: 3px;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 9px 11px 11px;
+    gap: 0;
   }
 
+  /* the no-wrap meta line would otherwise push this block wider than the card */
+  .cardText { max-width: 100%; }
+
   .cardName {
-    font-size: 13px;
+    font-size: 14px;
     margin-bottom: 3px;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -352,7 +359,7 @@
   .cardProgs {
     justify-content: flex-start;
     max-width: none;
-    margin-top: 5px;
+    margin-top: 6px;
   }
 
   .progBadge { font-size: 8px; padding: 2px 5px; }
@@ -367,7 +374,7 @@
     transform: translateY(-14px);
     margin-bottom: 14px;
     z-index: 5;
-    border-color: rgba(20,20,20,0.14);
+    border-color: rgba(var(--ink-rgb),0.14);
     box-shadow:
       0 2px 4px  rgba(0,0,0,0.04),
       0 14px 32px rgba(0,0,0,0.17),
@@ -414,7 +421,8 @@
     border-radius: 0;
   }
 
-  .gridWrap--list .cardBody { padding: 0; gap: 14px; }
+  /* list mode goes back to the desktop row layout */
+  .gridWrap--list .cardBody { flex-direction: row; align-items: flex-start; padding: 0; gap: 14px; }
 
   .gridWrap--list .cardName {
     font-size: clamp(19px, 4.5vw, 27px);

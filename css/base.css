@@ -5,6 +5,9 @@
 :root {
   --canvas: #f9f9f7;
   --ink:    #141414;
+  /* The bare RGB numbers behind --ink. Grey text is written as
+     rgba(var(--ink-rgb), .5) so dark mode can flip every shade at once */
+  --ink-rgb: 20, 20, 20;
   --accent: #8b7e66;
   --border: rgba(20,20,20,0.08);
 
