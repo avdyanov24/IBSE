@@ -6,7 +6,8 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(20,20,20,0.4);
+  /* The backdrop stays a dark veil in both themes */
+  background: rgba(0,0,0,0.45);
   backdrop-filter: blur(2px);
   -webkit-backdrop-filter: blur(2px);
 }
@@ -48,7 +49,7 @@
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
   background: none; border: 0; cursor: pointer;
-  color: rgba(20,20,20,0.6); flex-shrink: 0;
+  color: rgba(var(--ink-rgb),0.6); flex-shrink: 0;
   margin-left: 14px; transition: color 0.2s;
 }
 .modalClose:hover { color: var(--ink); }
@@ -64,13 +65,13 @@
 .fieldLabel {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.25em;
-  color: rgba(20,20,20,0.65); display: block; margin-bottom: 4px;
+  color: rgba(var(--ink-rgb),0.65); display: block; margin-bottom: 4px;
 }
 .fieldInput {
   width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid rgba(20,20,20,0.2);
+  border-bottom: 1px solid rgba(var(--ink-rgb),0.2);
   padding: 7px 0 10px;
   font-family: var(--serif);
   font-size: clamp(17px, 2vw, 21px);
@@ -91,12 +92,12 @@
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.08em;
   padding: 6px 14px;
-  border: 1px solid rgba(20,20,20,0.15);
-  background: transparent; color: rgba(20,20,20,0.7);
+  border: 1px solid rgba(var(--ink-rgb),0.15);
+  background: transparent; color: rgba(var(--ink-rgb),0.7);
   cursor: pointer;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.toggleBtn:hover { border-color: rgba(20,20,20,0.4); }
+.toggleBtn:hover { border-color: rgba(var(--ink-rgb),0.4); }
 .toggleBtn.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
 
 .modalFooter {
@@ -108,11 +109,11 @@
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
   padding: 10px 20px;
-  border: 1px solid rgba(20,20,20,0.15);
+  border: 1px solid rgba(var(--ink-rgb),0.15);
   background: transparent; color: var(--ink);
   cursor: pointer; transition: border-color 0.2s;
 }
-.btnCancel:hover { border-color: rgba(20,20,20,0.4); }
+.btnCancel:hover { border-color: rgba(var(--ink-rgb),0.4); }
 .btnSubmit {
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
@@ -139,7 +140,7 @@
 .confirmTitle { font-family: var(--serif); font-size: clamp(20px, 2.5vw, 26px); margin-bottom: 10px; }
 .confirmBody {
   font-family: var(--sans); font-size: 14px;
-  color: rgba(20,20,20,0.6); line-height: 1.55; margin-bottom: 28px;
+  color: rgba(var(--ink-rgb),0.6); line-height: 1.55; margin-bottom: 28px;
 }
 .confirmActions { display: flex; justify-content: flex-end; gap: 10px; }
 

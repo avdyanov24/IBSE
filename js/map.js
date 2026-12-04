@@ -125,7 +125,13 @@
 
     const countEl = document.getElementById('map-count');
     if (countEl) {
-      countEl.textContent = points.length + ' school' + (points.length !== 1 ? 's' : '') + ' mapped';
+      // lang.js only loads on the main page, so check it exists first
+      if (typeof t === 'function') {
+        const key = points.length === 1 ? 'map.countOne' : 'map.countMany';
+        countEl.textContent = t(key).replace('{n}', points.length);
+      } else {
+        countEl.textContent = points.length + ' school' + (points.length !== 1 ? 's' : '') + ' mapped';
+      }
     }
     return points;
   }

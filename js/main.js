@@ -153,8 +153,59 @@ function initControls() {
   if (emptyReset) emptyReset.addEventListener('click', resetFilters);
 }
 
-/* ---- grid interactions ---------------------------------- */
+/* ---- carousel interactions ------------------------------ */
 function initGrid() {
+  const carousels = document.getElementById('school-carousels');
+  if (!carousels) return;
+
+  carousels.addEventListener('click', function(e) {
+    // Arrow navigation
+    const arrow = e.target.closest('[data-action="prev"],[data-action="next"]');
+    if (arrow && !arrow.disabled) {
+      const regionId  = arrow.dataset.region;
+      const direction = arrow.dataset.action === 'prev' ? -1 : 1;
+      scrollCarousel(regionId, direction);
+      return;
+    }
+
+    // Favourite toggle
+    const fav = e.target.closest('[data-action="fav"]');
+    if (fav) {
+      e.preventDefault();
+      const id    = fav.dataset.id;
+      const isFav = toggleFavorite(id);
+      fav.classList.toggle('isFav', isFav);
+      fav.setAttribute('aria-pressed', String(isFav));
+      fav.setAttribute('aria-label', isFav ? 'Remove favourite' : 'Mark as favourite');
+      fav.textContent = isFav ? '★' : '☆';
+      showToast(isFav ? t('toast.favAdded') : t('toast.favRemoved'));
+      return;
+    }
+
+    // Edit
+    const editBtn = e.target.closest('[data-action="edit"]');
+    if (editBtn) {
+      e.preventDefault();
+      openFormModal(editBtn.dataset.id);
+      return;
+    }
+
+    // Delete
+    const delBtn = e.target.closest('[data-action="delete"]');
+    if (delBtn) {
+      e.preventDefault();
+      openConfirmModal(delBtn.dataset.id);
+      return;
+    }
+
+    // Click anywhere else on the card → details page
+    const card = e.target.closest('.cCard');
+    if (card && card.dataset.id) {
+      location.href = 'pages/details.html?id=' + encodeURIComponent(card.dataset.id);
+    }
+  });
+
+  // The desktop grid has the same actions, just on the classic .card markup
   const grid = document.getElementById('schools-grid');
   if (!grid) return;
 
@@ -168,7 +219,7 @@ function initGrid() {
       fav.setAttribute('aria-pressed', String(isFav));
       fav.setAttribute('aria-label', isFav ? 'Remove favorite' : 'Mark favorite');
       fav.innerHTML = isFav ? '&#9733;' : '&#9734;';
-      showToast(isFav ? 'Added to favorites.' : 'Removed from favorites.');
+      showToast(isFav ? t('toast.favAdded') : t('toast.favRemoved'));
       return;
     }
 
@@ -208,14 +259,14 @@ function openFormModal(id) {
   if (editingId) {
     const school = getSchoolById(editingId);
     if (!school) return;
-    if (eyebrow)   eyebrow.textContent   = 'Edit entry';
-    if (title)     title.textContent     = 'Revise this institution';
-    if (submitBtn) submitBtn.textContent = 'Save changes';
+    if (eyebrow)   eyebrow.textContent   = t('modal.editEntry');
+    if (title)     title.textContent     = t('modal.editTitle');
+    if (submitBtn) submitBtn.textContent = t('modal.saveBtn');
     populateForm(school);
   } else {
-    if (eyebrow)   eyebrow.textContent   = 'New entry';
-    if (title)     title.textContent     = 'Add an institution';
-    if (submitBtn) submitBtn.textContent = 'Add school';
+    if (eyebrow)   eyebrow.textContent   = t('modal.newEntry');
+    if (title)     title.textContent     = t('modal.addTitle');
+    if (submitBtn) submitBtn.textContent = t('modal.addBtn');
     clearForm();
   }
 
@@ -364,10 +415,10 @@ function initFormModal() {
 
     if (editingId) {
       updateSchool(editingId, data);
-      showToast('School updated.');
+      showToast(t('toast.updated'));
     } else {
       addSchool(data);
-      showToast('School added to the directory.');
+      showToast(t('toast.added'));
     }
 
     closeFormModal();
@@ -393,7 +444,7 @@ function openConfirmModal(id) {
   const overlay = document.getElementById('confirm-modal');
   const titleEl = document.getElementById('confirm-school-name');
   if (!overlay) return;
-  if (titleEl) titleEl.textContent = 'Remove ' + school.name + '?';
+  if (titleEl) titleEl.textContent = t('confirm.remove').replace('{name}', school.name);
   overlay.hidden = false;
   document.body.style.overflow = 'hidden';
 }
@@ -419,7 +470,7 @@ function initConfirmModal() {
     closeConfirmModal();
     refresh();
     refreshMapPins();
-    showToast('"' + name + '" deleted.');
+    showToast(t('toast.deleted').replace('{name}', name));
   });
 }
 
@@ -437,36 +488,12 @@ function initReveal() {
   document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
 }
 
-/* ---- view toggle (mobile list / compact grid) ----------- */
-function initViewToggle() {
-  var toggleGroup = document.getElementById('view-toggle');
-  var gridWrap    = document.querySelector('.gridWrap');
-  if (!toggleGroup || !gridWrap) return;
-
-  // Default to grid (2-col cards); list switches to the single-column view
-  applyView(localStorage.getItem('ib_view') || 'grid');
-
-  toggleGroup.querySelectorAll('.viewToggleBtn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      applyView(btn.dataset.view);
-      localStorage.setItem('ib_view', btn.dataset.view);
-    });
-  });
-
-  function applyView(view) {
-    toggleGroup.querySelectorAll('.viewToggleBtn').forEach(function(b) {
-      b.classList.toggle('active', b.dataset.view === view);
-    });
-    gridWrap.classList.toggle('gridWrap--list', view === 'list');
-  }
-}
-
 /* ---- url params ----------------------------------------- */
 function checkUrlParams() {
   const p = new URLSearchParams(location.search);
-  if (p.has('added'))   { showToast('School added to the directory.'); history.replaceState(null, '', location.pathname); }
-  if (p.has('updated')) { showToast('School updated.'); history.replaceState(null, '', location.pathname); }
-  if (p.has('deleted')) { showToast('School deleted.'); history.replaceState(null, '', location.pathname); }
+  if (p.has('added'))   { showToast(t('toast.added')); history.replaceState(null, '', location.pathname); }
+  if (p.has('updated')) { showToast(t('toast.updated')); history.replaceState(null, '', location.pathname); }
+  if (p.has('deleted')) { showToast(t('toast.deletedGeneric')); history.replaceState(null, '', location.pathname); }
 }
 
 /* ---- init ----------------------------------------------- */
@@ -479,7 +506,7 @@ function init() {
   initFormModal();
   initConfirmModal();
   initReveal();
-  initViewToggle();
+  initCarouselSwipes();
   checkUrlParams();
 
   // hide reset button initially

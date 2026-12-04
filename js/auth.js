@@ -3,7 +3,12 @@
 /* Apply the saved theme and language right away, before the page paints,
    so dark-mode users don't see a white flash */
 (function () {
-  const t = localStorage.getItem('ib_theme') || 'light';
+  // If the user hasn't picked a theme yet, follow their system setting
+  let t = localStorage.getItem('ib_theme');
+  if (!t) {
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    t = prefersDark ? 'dark' : 'light';
+  }
   document.documentElement.setAttribute('data-theme', t);
   const l = localStorage.getItem('ib_lang') || 'en';
   document.documentElement.lang = l;
@@ -253,6 +258,10 @@ const IB_AUTH = (function () {
         e.stopPropagation();
         document.documentElement.lang = langSel.value;
         localStorage.setItem('ib_lang', langSel.value);
+        // Swap every translated label on the page right away.
+        // lang.js only loads on the main page, so check it exists first.
+        if (typeof applyLanguage === 'function') applyLanguage(langSel.value);
+        if (typeof refresh === 'function') refresh();
       });
     }
 

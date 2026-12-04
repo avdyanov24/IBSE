@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
         crossorigin="" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
 
@@ -21,13 +21,13 @@
   <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
     <a href="index.html" class="navBrand" aria-label="IB Schools of Europe — home">
       <span class="navBrandSerif">IB Europe</span>
-      <span class="navBrandMono">Directory &amp; Archive</span>
+      <span class="navBrandMono" data-i18n="nav.brandSub">Directory &amp; Archive</span>
     </a>
     <ul class="navLinks" role="list">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#schools">Schools</a></li>
-      <li><a href="#story">Story</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a href="#home" data-i18n="nav.home">Home</a></li>
+      <li><a href="#schools" data-i18n="nav.schools">Schools</a></li>
+      <li><a href="#story" data-i18n="nav.story">Story</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
     <button class="navBurger" id="nav-burger" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -36,11 +36,11 @@
 
   <!-- MOBILE DRAWER -->
   <nav class="navDrawer" id="nav-drawer" aria-label="Mobile navigation">
-    <a href="#home">Home</a>
-    <a href="#schools">Schools</a>
-    <a href="#story">Story</a>
-    <a href="pages/about.html">About</a>
-    <a href="#contact">Contact</a>
+    <a href="#home" data-i18n="nav.home">Home</a>
+    <a href="#schools" data-i18n="nav.schools">Schools</a>
+    <a href="#story" data-i18n="nav.story">Story</a>
+    <a href="pages/about.html" data-i18n="nav.about">About</a>
+    <a href="#contact" data-i18n="nav.contact">Contact</a>
   </nav>
 
   <!-- HERO -->
@@ -53,15 +53,15 @@
     <div class="heroScrimBottom" aria-hidden="true"></div>
 
     <div class="heroContent">
-      <p class="heroEyebrow">Bulgaria's first public IB school &nbsp;&middot;&nbsp; Burgas &nbsp;&middot;&nbsp; PGKPI</p>
-      <h1 class="heroTitle">A programmer's gymnasium<br><em>by the sea.</em></h1>
-      <p class="heroBody">On the Black Sea coast, PGKPI trains Bulgaria's next generation of engineers — pairing public secondary education with the IB Career-related Programme. This directory is their archive.</p>
+      <p class="heroEyebrow" data-i18n="hero.eyebrow">Bulgaria's first public IB school &nbsp;&middot;&nbsp; Burgas &nbsp;&middot;&nbsp; PGKPI</p>
+      <h1 class="heroTitle" data-i18n="hero.title">A programmer's gymnasium<br><em>by the sea.</em></h1>
+      <p class="heroBody" data-i18n="hero.body">On the Black Sea coast, PGKPI trains Bulgaria's next generation of engineers — pairing public secondary education with the IB Career-related Programme. This directory is their archive.</p>
       <div class="heroActions">
-        <a href="#schools" class="heroCta">Explore the archive <span aria-hidden="true">&darr;</span></a>
+        <a href="#schools" class="heroCta" data-i18n="hero.cta">Explore the archive <span aria-hidden="true">&darr;</span></a>
       </div>
     </div>
 
-    <div class="heroScroll" aria-hidden="true">Scroll — Explore the archive</div>
+    <div class="heroScroll" aria-hidden="true" data-i18n="hero.scroll">Scroll — Explore the archive</div>
   </section>
 
   <main>
@@ -69,13 +69,13 @@
     <!-- STORY -->
     <section id="story" class="story reveal" aria-labelledby="story-heading">
       <div class="storyLeft">
-        <span class="monoLabel monoLabelAccent">The Narrative</span>
-        <h2 class="storyHeading" id="story-heading">Designing the future of European classrooms.</h2>
+        <span class="monoLabel monoLabelAccent" data-i18n="story.label">The Narrative</span>
+        <h2 class="storyHeading" id="story-heading" data-i18n="story.heading">Designing the future of European classrooms.</h2>
       </div>
       <div class="storyRight">
-        <p class="storyLead">The International Baccalaureate in Europe is more than a curriculum &mdash; it is an architectural approach to the mind. From the cloisters of Oxford to the brutalist wings of Berlin, these institutions are the physical manifestations of critical thinking and cross-cultural dialogue.</p>
-        <p class="storyBody">This directory curates the institutions reshaping that continent: from century-old private colleges in Switzerland to brand-new public schools quietly authorising their first Diploma cohorts. Browse, search, and add what you discover.</p>
-        <a href="pages/about.html" class="storyReadMore">Read the full story <span aria-hidden="true">&rarr;</span></a>
+        <p class="storyLead" data-i18n="story.lead">The International Baccalaureate in Europe is more than a curriculum &mdash; it is an architectural approach to the mind. From the cloisters of Oxford to the brutalist wings of Berlin, these institutions are the physical manifestations of critical thinking and cross-cultural dialogue.</p>
+        <p class="storyBody" data-i18n="story.body">This directory curates the institutions reshaping that continent: from century-old private colleges in Switzerland to brand-new public schools quietly authorising their first Diploma cohorts. Browse, search, and add what you discover.</p>
+        <a href="pages/about.html" class="storyReadMore" data-i18n="story.readMore">Read the full story <span aria-hidden="true">&rarr;</span></a>
       </div>
     </section>
 
@@ -83,8 +83,8 @@
     <section class="mapSection reveal" aria-labelledby="map-heading">
       <div class="mapHead">
         <div>
-          <span class="mapHead__label">Mapped</span>
-          <h2 class="mapHead__title" id="map-heading">Schools across Europe.</h2>
+          <span class="mapHead__label" data-i18n="map.label">Mapped</span>
+          <h2 class="mapHead__title" id="map-heading" data-i18n="map.title">Schools across Europe.</h2>
         </div>
         <span class="mapCount" id="map-count" aria-live="polite"></span>
       </div>
@@ -100,66 +100,48 @@
 
       <header class="dirHead">
         <div>
-          <p class="dirEyebrow">The Index &mdash; <span id="dir-count">0</span> institutions</p>
-          <h2 class="dirTitle" id="dir-heading">Schools.</h2>
+          <p class="dirEyebrow"><span data-i18n="dir.index">The Index</span> &mdash; <span id="dir-count">0</span> <span data-i18n="dir.institutions">institutions</span></p>
+          <h2 class="dirTitle" id="dir-heading" data-i18n="dir.title">Schools.</h2>
         </div>
-        <a class="dirAddBtn" href="pages/add.html">Add a school <span aria-hidden="true">+</span></a>
+        <a class="dirAddBtn" href="pages/add.html" data-i18n="dir.addBtn">Add a school <span aria-hidden="true">+</span></a>
       </header>
 
       <!-- Controls -->
       <div class="controls" aria-label="Filter and sort schools">
         <div class="controlsTop">
           <div class="searchWrap">
-            <label class="searchLabel" for="search-input">Search</label>
+            <label class="searchLabel" for="search-input" data-i18n="search.label">Search</label>
             <input
               type="search"
               class="searchInput"
               id="search-input"
               placeholder="Search schools, cities or countries&hellip;"
+              data-i18n-ph="search.placeholder"
               autocomplete="off"
               aria-label="Search schools"
             />
           </div>
           <div class="controlsSelects">
             <div class="ctrlGroup">
-              <label class="ctrlLabel" for="country-select">Country</label>
+              <label class="ctrlLabel" for="country-select" data-i18n="ctrl.country">Country</label>
               <select class="ctrlSelect" id="country-select" aria-label="Filter by country"></select>
             </div>
             <div class="ctrlGroup">
-              <label class="ctrlLabel" for="sort-select">Sort</label>
+              <label class="ctrlLabel" for="sort-select" data-i18n="ctrl.sort">Sort</label>
               <select class="ctrlSelect" id="sort-select" aria-label="Sort schools">
-                <option value="name-asc">Name A&ndash;Z</option>
-                <option value="name-desc">Name Z&ndash;A</option>
-                <option value="year-asc">Year &uarr;</option>
-                <option value="year-desc">Year &darr;</option>
-                <option value="favorites">Favorites first</option>
-                <option value="country">Country</option>
+                <option value="name-asc" data-i18n="sort.nameAsc">Name A&ndash;Z</option>
+                <option value="name-desc" data-i18n="sort.nameDesc">Name Z&ndash;A</option>
+                <option value="year-asc" data-i18n="sort.yearAsc">Year &uarr;</option>
+                <option value="year-desc" data-i18n="sort.yearDesc">Year &darr;</option>
+                <option value="favorites" data-i18n="sort.favorites">Favorites first</option>
+                <option value="country" data-i18n="sort.country">Country</option>
               </select>
-            </div>
-            <!-- View toggle — only visible on mobile via CSS -->
-            <div class="viewToggle" id="view-toggle" role="group" aria-label="View mode">
-              <button class="viewToggleBtn active" data-view="list" aria-label="List view" title="List view">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="5" rx="1"/>
-                  <rect x="3" y="13" width="18" height="5" rx="1"/>
-                </svg>
-              </button>
-              <button class="viewToggleBtn" data-view="grid" aria-label="Grid view" title="Grid view">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="8" height="8" rx="1"/>
-                  <rect x="13" y="3" width="8" height="8" rx="1"/>
-                  <rect x="3" y="13" width="8" height="8" rx="1"/>
-                  <rect x="13" y="13" width="8" height="8" rx="1"/>
-                </svg>
-              </button>
             </div>
           </div>
         </div>
 
         <div class="controlsPills" role="group" aria-label="Filter pills">
-          <span class="pillLabel">Programme</span>
+          <span class="pillLabel" data-i18n="pills.programme">Programme</span>
           <button class="pill" data-prog="PYP" aria-pressed="false">PYP</button>
           <button class="pill" data-prog="MYP" aria-pressed="false">MYP</button>
           <button class="pill" data-prog="DP"  aria-pressed="false">DP</button>
@@ -167,27 +149,104 @@
 
           <span class="pillSep" aria-hidden="true"></span>
 
-          <span class="pillLabel">Type</span>
-          <button class="pill active" data-type="all"     aria-pressed="true">All</button>
-          <button class="pill"        data-type="public"  aria-pressed="false">Public</button>
-          <button class="pill"        data-type="private" aria-pressed="false">Private</button>
+          <span class="pillLabel" data-i18n="pills.type">Type</span>
+          <button class="pill active" data-type="all"     aria-pressed="true" data-i18n="pills.all">All</button>
+          <button class="pill"        data-type="public"  aria-pressed="false" data-i18n="pills.public">Public</button>
+          <button class="pill"        data-type="private" aria-pressed="false" data-i18n="pills.private">Private</button>
 
           <span class="pillSep" aria-hidden="true"></span>
 
-          <button class="pill pillFav" id="fav-pill" aria-pressed="false">&#9733; Favorites</button>
+          <button class="pill pillFav" id="fav-pill" aria-pressed="false" data-i18n="pills.favorites">&#9733; Favorites</button>
 
-          <button class="controlsReset" type="button" aria-label="Reset all filters" style="display:none">Reset</button>
+          <button class="controlsReset" type="button" aria-label="Reset all filters" style="display:none" data-i18n="pills.reset">Reset</button>
         </div>
       </div>
 
-      <!-- Grid -->
+      <!-- Grid — what you see on a computer -->
       <div class="gridWrap">
         <div class="schoolGrid" id="schools-grid" role="list" aria-label="Schools directory"></div>
+      </div>
 
-        <div id="empty-state" class="emptyState" hidden role="status">
-          <p class="emptyStateText">No institutions match your current search.</p>
-          <button class="emptyStateReset" id="empty-reset" type="button">Reset filters</button>
+      <!-- Carousels — what you see on a phone -->
+      <div class="schoolCarousels" id="school-carousels">
+
+        <!-- Row 1: Eastern & Central Europe -->
+        <div class="carouselRow" id="carousel-east">
+          <div class="carouselRowHead">
+            <div class="carouselRowInfo">
+              <span class="carouselTag" data-i18n="carousel.east.tag">Eastern &amp; Central Europe</span>
+              <h3 class="carouselRowTitle" data-i18n="carousel.east.title">Bulgaria &middot; Austria &middot; Germany &middot; Czechia &middot; Greece</h3>
+            </div>
+            <div class="carouselRowCtrl">
+              <span class="carouselCounter" id="counter-east"></span>
+            </div>
+          </div>
+          <div class="carouselWithArrows">
+            <button class="carouselArrow" id="prev-east" data-action="prev" data-region="east" aria-label="Previous schools" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 4 7 10 13 16"/></svg>
+            </button>
+            <div class="carouselViewport" id="viewport-east">
+              <div class="carouselTrack" id="track-east" role="list"></div>
+            </div>
+            <button class="carouselArrow" id="next-east" data-action="next" data-region="east" aria-label="Next schools">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 4 13 10 7 16"/></svg>
+            </button>
+          </div>
         </div>
+
+        <!-- Row 2: Northern Europe -->
+        <div class="carouselRow" id="carousel-north">
+          <div class="carouselRowHead">
+            <div class="carouselRowInfo">
+              <span class="carouselTag" data-i18n="carousel.north.tag">Northern Europe</span>
+              <h3 class="carouselRowTitle" data-i18n="carousel.north.title">Denmark &middot; Sweden &middot; Finland</h3>
+            </div>
+            <div class="carouselRowCtrl">
+              <span class="carouselCounter" id="counter-north"></span>
+            </div>
+          </div>
+          <div class="carouselWithArrows">
+            <button class="carouselArrow" id="prev-north" data-action="prev" data-region="north" aria-label="Previous schools" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 4 7 10 13 16"/></svg>
+            </button>
+            <div class="carouselViewport" id="viewport-north">
+              <div class="carouselTrack" id="track-north" role="list"></div>
+            </div>
+            <button class="carouselArrow" id="next-north" data-action="next" data-region="north" aria-label="Next schools">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 4 13 10 7 16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 3: Western & Southern Europe -->
+        <div class="carouselRow" id="carousel-west">
+          <div class="carouselRowHead">
+            <div class="carouselRowInfo">
+              <span class="carouselTag" data-i18n="carousel.west.tag">Western &amp; Southern Europe</span>
+              <h3 class="carouselRowTitle" data-i18n="carousel.west.title">Switzerland &middot; Netherlands &middot; Portugal &middot; Italy &middot; United Kingdom</h3>
+            </div>
+            <div class="carouselRowCtrl">
+              <span class="carouselCounter" id="counter-west"></span>
+            </div>
+          </div>
+          <div class="carouselWithArrows">
+            <button class="carouselArrow" id="prev-west" data-action="prev" data-region="west" aria-label="Previous schools" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 4 7 10 13 16"/></svg>
+            </button>
+            <div class="carouselViewport" id="viewport-west">
+              <div class="carouselTrack" id="track-west" role="list"></div>
+            </div>
+            <button class="carouselArrow" id="next-west" data-action="next" data-region="west" aria-label="Next schools">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 4 13 10 7 16"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /.schoolCarousels -->
+
+      <div id="empty-state" class="emptyState" hidden role="status">
+        <p class="emptyStateText" data-i18n="empty.text">No institutions match your current search.</p>
+        <button class="emptyStateReset" id="empty-reset" type="button" data-i18n="empty.reset">Reset filters</button>
       </div>
 
     </section>
@@ -199,39 +258,39 @@
 
     <div class="footerBody">
       <div class="footerCta">
-        <span class="footerCtaSub">A living archive of IB education across Europe</span>
-        <a href="pages/about.html" class="footerCtaLink">Discover our story</a>
+        <span class="footerCtaSub" data-i18n="footer.ctaSub">A living archive of IB education across Europe</span>
+        <a href="pages/about.html" class="footerCtaLink" data-i18n="footer.ctaLink">Discover our story</a>
       </div>
       <nav class="footerNav" aria-label="Footer navigation">
-        <a href="#home">Home</a>
-        <a href="#schools">Schools</a>
-        <a href="pages/about.html">Story</a>
-        <a href="pages/add.html">Add School</a>
-        <a href="#contact">Contact</a>
+        <a href="#home" data-i18n="nav.home">Home</a>
+        <a href="#schools" data-i18n="nav.schools">Schools</a>
+        <a href="pages/about.html" data-i18n="nav.story">Story</a>
+        <a href="pages/add.html" data-i18n="nav.addSchool">Add School</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
       <div class="footerInfo">
         <div class="footerInfoRow">
           <span class="footerInfoLabel" aria-label="Location">L</span>
-          <span>Burgas, Bulgaria</span>
+          <span data-i18n="footer.loc">Burgas, Bulgaria</span>
         </div>
         <div class="footerInfoRow">
           <span class="footerInfoLabel" aria-label="School">S</span>
-          <span>PGKPI &mdash; first public IB school in Bulgaria</span>
+          <span data-i18n="footer.school">PGKPI &mdash; first public IB school in Bulgaria</span>
         </div>
         <div class="footerInfoRow">
           <span class="footerInfoLabel" aria-label="Contact">C</span>
-          <a href="pages/about.html">Read the story &rarr;</a>
+          <a href="pages/about.html" data-i18n="footer.read">Read the story &rarr;</a>
         </div>
       </div>
     </div>
 
     <div class="footerStrip">
-      <span class="footerStripLeft">Subscribe to our newsletter</span>
+      <span class="footerStripLeft" data-i18n="footer.newsletter">Subscribe to our newsletter</span>
       <form class="footerNewsletterForm" aria-label="Newsletter subscription">
-        <input class="footerNewsletterInput" type="email" placeholder="Enter your email" aria-label="Email address" />
+        <input class="footerNewsletterInput" type="email" placeholder="Enter your email" data-i18n-ph="footer.emailPh" aria-label="Email address" />
         <button class="footerNewsletterBtn" type="submit" aria-label="Subscribe">&rarr;</button>
       </form>
-      <a href="#home" class="footerBackTop">Back to top &uarr;</a>
+      <a href="#home" class="footerBackTop" data-i18n="footer.backTop">Back to top &uarr;</a>
     </div>
 
     <div class="footerSeam" aria-hidden="true"></div>
@@ -244,7 +303,7 @@
 
     <div class="footerLegal">
       <span>&copy; 2026 IB Schools of Europe</span>
-      <span>Not affiliated with the IB Organization</span>
+      <span data-i18n="footer.notAffiliated">Not affiliated with the IB Organization</span>
     </div>
 
   </footer>
@@ -259,34 +318,34 @@
       <div class="modalInner">
         <div class="modalHeader">
           <div>
-            <p class="modalEyebrow" id="modal-eyebrow">New entry</p>
-            <h2 class="modalTitle" id="modal-title">Add an institution</h2>
+            <p class="modalEyebrow" id="modal-eyebrow" data-i18n="modal.newEntry">New entry</p>
+            <h2 class="modalTitle" id="modal-title" data-i18n="modal.addTitle">Add an institution</h2>
           </div>
-          <button class="modalClose" type="button" aria-label="Close">Close</button>
+          <button class="modalClose" type="button" aria-label="Close" data-i18n="modal.close">Close</button>
         </div>
 
         <form id="modal-form" novalidate>
           <div class="formField">
-            <label class="fieldLabel" for="f-name">School name</label>
+            <label class="fieldLabel" for="f-name" data-i18n="modal.name">School name</label>
             <input class="fieldInput" type="text" id="f-name" maxlength="120" autocomplete="off" />
             <p class="fieldError" id="err-name" role="alert"></p>
           </div>
 
           <div class="formFieldRow">
             <div class="formField">
-              <label class="fieldLabel" for="f-city">City</label>
+              <label class="fieldLabel" for="f-city" data-i18n="modal.city">City</label>
               <input class="fieldInput" type="text" id="f-city" maxlength="80" />
               <p class="fieldError" id="err-city" role="alert"></p>
             </div>
             <div class="formField">
-              <label class="fieldLabel" for="f-country">Country</label>
+              <label class="fieldLabel" for="f-country" data-i18n="modal.country">Country</label>
               <input class="fieldInput" type="text" id="f-country" maxlength="80" />
               <p class="fieldError" id="err-country" role="alert"></p>
             </div>
           </div>
 
           <div class="formField">
-            <span class="fieldLabel" id="prog-lbl">Programmes</span>
+            <span class="fieldLabel" id="prog-lbl" data-i18n="modal.programmes">Programmes</span>
             <div class="toggleGroup" role="group" aria-labelledby="prog-lbl">
               <button type="button" class="toggleBtn" data-prog="PYP">PYP</button>
               <button type="button" class="toggleBtn" data-prog="MYP">MYP</button>
@@ -298,41 +357,41 @@
 
           <div class="formFieldRow">
             <div class="formField">
-              <span class="fieldLabel" id="type-lbl">Type</span>
+              <span class="fieldLabel" id="type-lbl" data-i18n="modal.type">Type</span>
               <div class="toggleGroup" role="group" aria-labelledby="type-lbl">
-                <button type="button" class="toggleBtn active" data-type="private">Private</button>
-                <button type="button" class="toggleBtn" data-type="public">Public</button>
+                <button type="button" class="toggleBtn active" data-type="private" data-i18n="modal.private">Private</button>
+                <button type="button" class="toggleBtn" data-type="public" data-i18n="modal.public">Public</button>
               </div>
               <p class="fieldError" id="err-type" role="alert"></p>
             </div>
             <div class="formField">
-              <label class="fieldLabel" for="f-year">Year authorised</label>
+              <label class="fieldLabel" for="f-year" data-i18n="modal.year">Year authorised</label>
               <input class="fieldInput" type="number" id="f-year" min="1968" max="2099" />
               <p class="fieldError" id="err-year" role="alert"></p>
             </div>
           </div>
 
           <div class="formField">
-            <label class="fieldLabel" for="f-language">Language</label>
+            <label class="fieldLabel" for="f-language" data-i18n="modal.language">Language</label>
             <input class="fieldInput" type="text" id="f-language" maxlength="80" placeholder="e.g. English" />
             <p class="fieldError" id="err-language" role="alert"></p>
           </div>
 
           <div class="formField">
-            <label class="fieldLabel" for="f-imageurl">Image URL <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <label class="fieldLabel" for="f-imageurl" data-i18n="modal.imageUrl">Image URL <span style="opacity:.5;font-style:italic">(optional)</span></label>
             <input class="fieldInput" type="url" id="f-imageurl" placeholder="https://&hellip;" maxlength="2048" />
             <p class="fieldError" id="err-imageurl" role="alert"></p>
           </div>
 
           <div class="formField">
-            <label class="fieldLabel" for="f-description">Description <span style="opacity:.5;font-style:italic">(optional)</span></label>
+            <label class="fieldLabel" for="f-description" data-i18n="modal.description">Description <span style="opacity:.5;font-style:italic">(optional)</span></label>
             <input class="fieldInput" type="text" id="f-description" maxlength="400" />
             <p class="fieldError" id="err-description" role="alert"></p>
           </div>
 
           <div class="modalFooter">
-            <button type="button" class="btnCancel modalClose">Cancel</button>
-            <button type="submit" class="btnSubmit" id="modal-submit">Add school</button>
+            <button type="button" class="btnCancel modalClose" data-i18n="modal.cancel">Cancel</button>
+            <button type="submit" class="btnSubmit" id="modal-submit" data-i18n="modal.addBtn">Add school</button>
           </div>
         </form>
       </div>
@@ -343,12 +402,12 @@
   <div class="modalOverlay" id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-school-name">
     <button class="modalBackdrop" aria-label="Close" tabindex="-1"></button>
     <div class="confirmPanel">
-      <p class="confirmEyebrow">Confirm</p>
+      <p class="confirmEyebrow" data-i18n="confirm.eyebrow">Confirm</p>
       <h3 class="confirmTitle" id="confirm-school-name">Remove this school?</h3>
-      <p class="confirmBody">This deletes the entry from your local archive. Only schools you added can be removed.</p>
+      <p class="confirmBody" data-i18n="confirm.body">This deletes the entry from your local archive. Only schools you added can be removed.</p>
       <div class="confirmActions">
-        <button type="button" class="btnCancel" id="confirm-cancel">Cancel</button>
-        <button type="button" class="btnSubmit" id="confirm-delete-btn">Delete</button>
+        <button type="button" class="btnCancel" id="confirm-cancel" data-i18n="modal.cancel">Cancel</button>
+        <button type="button" class="btnSubmit" id="confirm-delete-btn" data-i18n="confirm.delete">Delete</button>
       </div>
     </div>
   </div>
@@ -358,6 +417,7 @@
           integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
           crossorigin=""></script>
   <script src="js/data.js"></script>
+  <script src="js/lang.js"></script>
   <script src="js/store.js"></script>
   <script src="js/filters.js"></script>
   <script src="js/render.js"></script>
