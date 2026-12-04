@@ -4,11 +4,17 @@
 .card { cursor: pointer; }
 .cardOffset { padding-top: clamp(40px, 6vh, 96px); }
 
+/* The offset only suits the wide 3-column grid — on anything narrower
+   it just leaves uneven white space above some cards */
+@media (max-width: 1023px) {
+  .cardOffset { padding-top: 0; }
+}
+
 .cardMedia {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: rgba(20,20,20,0.05);
+  background: rgba(var(--ink-rgb),0.05);
   margin-bottom: 20px;
 }
 .cardImg {
@@ -84,8 +90,9 @@
 }
 .cardHoverBtnEdit { background: rgba(255,255,255,0.9); color: var(--ink); }
 .cardHoverBtnEdit:hover { background: #fff; }
+/* Sits on the photo, so it stays dark in both themes */
 .cardHoverBtnDelete { background: rgba(20,20,20,0.8); color: #fff; }
-.cardHoverBtnDelete:hover { background: var(--ink); }
+.cardHoverBtnDelete:hover { background: #000; }
 
 .cardBody { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
 .cardText { min-width: 0; }
@@ -102,7 +109,7 @@
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
-  color: rgba(20,20,20,0.65);
+  color: rgba(var(--ink-rgb),0.65);
   line-height: 1.4;
 }
 /* Small tag on user-added schools — same style as the details-page badge */
@@ -125,7 +132,309 @@
   font-family: var(--mono);
   font-size: 10px; letter-spacing: 0.08em;
   padding: 3px 8px;
-  background: rgba(20,20,20,0.06);
+  background: rgba(var(--ink-rgb),0.06);
+}
+
+/* ============================================================
+   SCHOOL CAROUSELS — the phone view
+   Desktop keeps the classic grid; phones get the swipe rows.
+   ============================================================ */
+/* A touch screen has no mouse hover, so anything that can't hover is
+   treated as a phone — even when it pretends to be a wide screen */
+@media (min-width: 1024px) and (hover: hover) {
+  .schoolCarousels { display: none; }
+}
+@media (max-width: 1023px), (hover: none) and (pointer: coarse) {
+  .gridWrap { display: none; }
+}
+
+.schoolCarousels {
+  padding: clamp(48px, 8vh, 96px) var(--px) clamp(64px, 10vh, 128px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 9vh, 96px);
+}
+
+/* ---- Row header ----------------------------------------- */
+.carouselRowHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.carouselTag {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.carouselRowTitle {
+  font-family: var(--serif);
+  font-size: clamp(18px, 2.2vw, 28px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: rgba(var(--ink-rgb),0.55);
+}
+
+.carouselRowCtrl { flex-shrink: 0; }
+
+.carouselCounter {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(var(--ink-rgb),0.45);
+}
+
+/* ---- Arrows flanking the viewport ----------------------- */
+.carouselWithArrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.carouselArrow {
+  width: 44px;
+  height: 100px; /* tall so they sit beside the cards */
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(var(--ink-rgb),0.12);
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, opacity 0.2s, color 0.2s;
+  border-radius: 4px;
+}
+.carouselArrow:hover:not(:disabled) {
+  border-color: rgba(var(--ink-rgb),0.45);
+  background: rgba(var(--ink-rgb),0.04);
+  color: var(--ink);
+}
+.carouselArrow:disabled { opacity: 0.2; cursor: default; }
+.carouselArrow svg { width: 18px; height: 18px; pointer-events: none; }
+
+/* ---- Track & viewport ----------------------------------- */
+.carouselViewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  /* Padding gives the hovered card room to grow without getting clipped */
+  padding: 18px 14px;
+}
+
+.carouselTrack {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  transition: transform 0.55s cubic-bezier(.22,1,.36,1);
+  will-change: transform;
+}
+
+/* ---- Phone-style card ----------------------------------- */
+.cCard {
+  flex: 0 0 calc((100% - 40px) / 3);
+  min-width: 0;
+  border-radius: 18px;
+  background: var(--canvas);
+  border: 1px solid rgba(var(--ink-rgb),0.08);
+  box-shadow:
+    0 2px 6px  rgba(0,0,0,0.04),
+    0 6px 18px rgba(0,0,0,0.06);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition:
+    flex-basis  0.65s cubic-bezier(.25,.8,.25,1),
+    transform   0.65s cubic-bezier(.25,.8,.25,1),
+    opacity     0.65s cubic-bezier(.25,.8,.25,1),
+    box-shadow  0.55s ease,
+    border-color 0.55s ease;
+}
+
+/* Hovering a card makes it genuinely wider, pushing its neighbours */
+.cCard:hover {
+  flex-basis: calc((100% - 40px) / 3 + 30px);
+  z-index: 2;
+  border-color: rgba(var(--ink-rgb),0.12);
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.08),
+    0 24px 56px rgba(0,0,0,0.14);
+}
+
+/* The other cards that are on screen give up the same amount of space,
+   so the row still fits and nothing gets shoved off the edge.
+   JS puts .cCard--vis on the cards that are currently in view. */
+.carouselTrack:hover .cCard--vis:not(:hover) {
+  flex-basis: calc((100% - 40px) / 3 - 15px);
+  opacity: 0.8;
+}
+
+/* Portrait image (4:5) — phone-like proportions */
+.cCardImg {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(var(--ink-rgb),0.05);
+}
+.cCardImg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(.22,1,.36,1);
+}
+.cCard:hover .cCardImg img { transform: scale(1.05); }
+
+/* Favourite star button on the image */
+.cCardFav {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.55);
+  background: rgba(0,0,0,0.18);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  line-height: 1;
+}
+.cCardFav:hover, .cCardFav.isFav {
+  background: rgba(255,255,255,0.92);
+  color: var(--ink);
+}
+
+/* Edit / Delete buttons — appear on hover */
+.cCardActions {
+  position: absolute; bottom: 10px; left: 10px; right: 10px;
+  display: flex; gap: 6px;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+.cCard:hover .cCardActions,
+.cCard:focus-within .cCardActions {
+  opacity: 1; transform: none; pointer-events: auto;
+}
+.cCardActionBtn {
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 10px;
+  border: 0; cursor: pointer;
+  transition: background 0.15s;
+  text-align: center;
+}
+.cCardActionBtn--edit   { background: rgba(255,255,255,0.9); color: var(--ink); }
+.cCardActionBtn--edit:hover   { background: #fff; }
+/* Sits on the photo, so it stays dark in both themes */
+.cCardActionBtn--delete { background: rgba(20,20,20,0.8); color: #fff; }
+.cCardActionBtn--delete:hover { background: #000; }
+
+/* Card name color change on hover */
+.cCard:hover .cCardName { color: var(--accent); }
+
+/* Card info section */
+.cCardBody { padding: 16px 16px 20px; }
+
+.cCardBadges {
+  display: flex; flex-wrap: wrap; gap: 4px;
+  margin-bottom: 10px;
+}
+.cCardBadge {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  background: rgba(var(--ink-rgb),0.07);
+  border-radius: 3px;
+}
+
+.cCardName {
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.5vw, 20px);
+  line-height: 1.15;
+  margin-bottom: 6px;
+  /* Clamp to 2 lines so cards stay uniform height */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s;
+}
+
+.cCardMeta {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: rgba(var(--ink-rgb),0.55);
+  line-height: 1.4;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cCardSub {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(var(--ink-rgb),0.35);
+}
+
+.cCardUnverified {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  border: 1px solid rgba(139,126,102,0.3);
+  padding: 2px 7px;
+  border-radius: 2px;
+}
+
+/* ---- Responsive ----------------------------------------- */
+/* 3 cards per row on every screen size — phones included */
+@media (max-width: 599px), (hover: none) and (pointer: coarse) {
+  /* Phones keep the same carousel but without arrows — you swipe
+     through the cards instead, so they get the whole screen width.
+     The touch check catches phones that claim a desktop-sized screen. */
+  .schoolCarousels { padding-left: 6px; padding-right: 6px; }
+
+  .carouselWithArrows { gap: 0; }
+  .carouselArrow { display: none; }
+
+  .carouselViewport { padding: 10px 0; }
+  .carouselTrack { gap: 8px; }
+
+  /* Tighter 8px gap here, so two gaps = 16px */
+  .cCard { flex: 0 0 calc((100% - 16px) / 3); border-radius: 12px; }
+
+  .cCardBody { padding: 8px 8px 10px; }
+  .cCardBadges { margin-bottom: 6px; }
+  .cCardBadge { font-size: 7px; padding: 2px 4px; }
+  .cCardName { font-size: 12px; }
+  .cCardMeta { font-size: 8px; letter-spacing: 0.08em; }
+  .cCardSub { font-size: 7px; }
+  .cCardFav { width: 24px; height: 24px; font-size: 10px; top: 6px; right: 6px; }
+
+  /* Smaller grow and shrink so the row still fits on a narrow screen */
+  .cCard:hover { flex-basis: calc((100% - 16px) / 3 + 12px); }
+  .carouselTrack:hover .cCard--vis:not(:hover) {
+    flex-basis: calc((100% - 16px) / 3 - 6px);
+  }
 }
 
 /* ---- Empty State ---------------------------------------- */
@@ -139,7 +448,7 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: clamp(22px, 3vw, 34px);
-  color: rgba(20,20,20,0.5);
+  color: rgba(var(--ink-rgb),0.5);
   margin-bottom: 20px;
 }
 .emptyStateReset {
@@ -148,7 +457,7 @@
   text-transform: uppercase;
   letter-spacing: 0.2em;
   background: none; border: 0;
-  border-bottom: 1px solid rgba(20,20,20,0.4);
+  border-bottom: 1px solid rgba(var(--ink-rgb),0.4);
   padding-bottom: 3px;
   cursor: pointer; color: var(--ink);
   transition: color 0.2s, border-color 0.2s;

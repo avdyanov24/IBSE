@@ -49,7 +49,7 @@
 .pageHeroTitle em { font-style: italic; }
 .pageHeroSub {
   font-family: var(--sans); font-size: clamp(14px, 1.4vw, 17px);
-  color: rgba(20,20,20,0.6); max-width: 50ch; line-height: 1.6; margin-top: 16px;
+  color: rgba(var(--ink-rgb),0.6); max-width: 50ch; line-height: 1.6; margin-top: 16px;
 }
 
 /* ---- About page figures ---------------------------------- */
@@ -68,7 +68,7 @@
   display: block;
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.2em;
-  color: rgba(20,20,20,0.4);
+  color: rgba(var(--ink-rgb),0.4);
   padding: 10px 14px;
   border-top: 1px solid var(--border);
 }
@@ -142,8 +142,8 @@
   display: inline-flex; align-items: center; gap: 4px;
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.15em;
-  color: rgba(20,20,20,0.7);
-  border-bottom: 1px solid rgba(20,20,20,0.35);
+  color: rgba(var(--ink-rgb),0.7);
+  border-bottom: 1px solid rgba(var(--ink-rgb),0.35);
   padding-bottom: 2px; margin-top: 26px;
   transition: color 0.2s, border-color 0.2s;
 }
@@ -158,7 +158,7 @@
 .aboutBody h2:first-child { margin-top: 0; border-top: none; padding-top: 0; }
 .aboutBody p {
   font-family: var(--sans); font-size: 16px;
-  color: rgba(20,20,20,0.7); line-height: 1.7;
+  color: rgba(var(--ink-rgb),0.7); line-height: 1.7;
   margin-bottom: 14px; max-width: 54ch;
 }
 .aboutBody a { color: var(--accent); border-bottom: 1px solid rgba(139,126,102,0.35); padding-bottom: 1px; }
@@ -168,12 +168,12 @@
 .aboutProg { display: flex; gap: 14px; align-items: flex-start; }
 .aboutProgBadge {
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em;
-  padding: 3px 8px; background: rgba(20,20,20,0.06);
+  padding: 3px 8px; background: rgba(var(--ink-rgb),0.06);
   flex-shrink: 0; margin-top: 2px;
 }
 .aboutProgText {
   font-family: var(--sans); font-size: 15px;
-  color: rgba(20,20,20,0.7); line-height: 1.55;
+  color: rgba(var(--ink-rgb),0.7); line-height: 1.55;
 }
 .aboutProgText strong { font-weight: 600; color: var(--ink); }
 
@@ -231,7 +231,7 @@
 .newsSliderLabel {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.3em;
-  color: rgba(20,20,20,0.4);
+  color: rgba(var(--ink-rgb),0.4);
   padding-bottom: 14px;
 }
 
@@ -254,7 +254,7 @@
   cursor: pointer;
   font-family: var(--mono);
   font-size: 14px;
-  color: rgba(20,20,20,0.28);
+  color: rgba(var(--ink-rgb),0.28);
   padding: 0;
   transition: color 0.22s ease, background 0.22s ease;
 }
@@ -262,7 +262,7 @@
 #news-next { border-left:  1px solid var(--border); }
 .newsSliderBtn:hover {
   color: var(--ink);
-  background: rgba(20,20,20,0.04);
+  background: rgba(var(--ink-rgb),0.04);
 }
 
 .newsSliderViewport {
@@ -295,11 +295,11 @@
 }
 .newsSlideBody {
   font-family: var(--sans); font-size: clamp(14px, 1.2vw, 15px);
-  line-height: 1.65; color: rgba(20,20,20,0.65);
+  line-height: 1.65; color: rgba(var(--ink-rgb),0.65);
 }
 .newsSliderCounter {
   font-family: var(--mono); font-size: 11px;
-  letter-spacing: 0.1em; color: rgba(20,20,20,0.4);
+  letter-spacing: 0.1em; color: rgba(var(--ink-rgb),0.4);
   display: flex; align-items: center; gap: 4px;
 }
 .newsSliderSep { opacity: 0.4; }
@@ -330,11 +330,11 @@
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
   padding: 12px 22px; background: transparent; color: var(--ink);
-  border: 1px solid rgba(20,20,20,0.2); cursor: pointer;
+  border: 1px solid rgba(var(--ink-rgb),0.2); cursor: pointer;
   text-decoration: none; display: inline-flex; align-items: center;
   transition: border-color 0.2s;
 }
-.btnOutline:hover { border-color: rgba(20,20,20,0.55); }
+.btnOutline:hover { border-color: rgba(var(--ink-rgb),0.55); }
 
 /* ============================================================
    ADD / EDIT FORM PAGE  (redesigned — numbered section layout)
@@ -406,7 +406,7 @@
 .addImgLabel {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.3em;
-  color: rgba(20,20,20,0.4);
+  color: rgba(var(--ink-rgb),0.4);
 }
 .addImgRemoveBtn {
   font-family: var(--mono); font-size: 10px;
@@ -421,11 +421,11 @@
 .addDropZone {
   position: relative;
   aspect-ratio: 4 / 3;   /* taller main image — uses the wider column well */
-  border: 1px dashed rgba(20,20,20,0.22);
+  border: 1px dashed rgba(var(--ink-rgb),0.22);
   cursor: pointer;
   overflow: hidden;
   transition: border-color 0.2s, background 0.2s;
-  background: rgba(20,20,20,0.018);
+  background: rgba(var(--ink-rgb),0.018);
 }
 .addDropZone:hover,
 .addDropZone.drag-over {
@@ -469,22 +469,22 @@
 
 .addDropPlus {
   display: flex; align-items: center; justify-content: center;
-  color: rgba(20,20,20,0.18);
+  color: rgba(var(--ink-rgb),0.18);
   margin-bottom: 6px;
 }
 .addDropPlus svg { width: 42px; height: 42px; }
 .addDropPrimary {
   font-family: var(--sans); font-size: 13px; font-weight: 500;
-  color: rgba(20,20,20,0.5);
+  color: rgba(var(--ink-rgb),0.5);
 }
 .addDropSecondary {
   font-family: var(--sans); font-size: 12px;
-  color: rgba(20,20,20,0.32);
+  color: rgba(var(--ink-rgb),0.32);
 }
 .addDropFormats {
   font-family: var(--mono); font-size: 10px;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: rgba(20,20,20,0.22);
+  color: rgba(var(--ink-rgb),0.22);
   margin-top: 6px;
 }
 
@@ -510,7 +510,7 @@
 .addImgNote {
   font-family: var(--mono); font-size: 9.5px;
   letter-spacing: 0.08em; text-transform: uppercase;
-  color: rgba(20,20,20,0.3);
+  color: rgba(var(--ink-rgb),0.3);
   margin-top: 14px;
   line-height: 1.6;
 }
@@ -524,7 +524,7 @@
 .addGalleryLabel {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.3em;
-  color: rgba(20,20,20,0.4);
+  color: rgba(var(--ink-rgb),0.4);
   display: block;
   margin-bottom: 12px;
 }
@@ -538,10 +538,10 @@
 .addGallerySlot {
   position: relative;
   aspect-ratio: 1 / 1;
-  border: 1px dashed rgba(20,20,20,0.18);
+  border: 1px dashed rgba(var(--ink-rgb),0.18);
   cursor: pointer;
   overflow: hidden;
-  background: rgba(20,20,20,0.015);
+  background: rgba(var(--ink-rgb),0.015);
   transition: border-color 0.2s, background 0.2s;
 }
 .addGallerySlot:hover,
@@ -565,7 +565,7 @@
   position: absolute;
   inset: 0;
   display: flex; align-items: center; justify-content: center;
-  color: rgba(20,20,20,0.18);
+  color: rgba(var(--ink-rgb),0.18);
   pointer-events: none;
   transition: opacity 0.2s;
   user-select: none;
@@ -624,14 +624,14 @@
   font-family: var(--mono);
   font-size: clamp(32px, 5vw, 56px);
   font-weight: 400; line-height: 1;
-  color: rgba(20,20,20,0.1);
+  color: rgba(var(--ink-rgb),0.1);
   letter-spacing: -0.03em;
   user-select: none;
 }
 .addSectionName {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.3em;
-  color: rgba(20,20,20,0.38);
+  color: rgba(var(--ink-rgb),0.38);
 }
 
 /* Right fields column */
@@ -651,11 +651,11 @@
 .addProgCard {
   display: flex; flex-direction: column; align-items: flex-start;
   gap: 3px; padding: 16px 18px;
-  border: 1px solid rgba(20,20,20,0.13);
+  border: 1px solid rgba(var(--ink-rgb),0.13);
   background: transparent; cursor: pointer; text-align: left;
   transition: border-color 0.2s, background 0.2s;
 }
-.addProgCard:hover { border-color: rgba(20,20,20,0.35); background: rgba(20,20,20,0.025); }
+.addProgCard:hover { border-color: rgba(var(--ink-rgb),0.35); background: rgba(var(--ink-rgb),0.025); }
 .addProgCard.active { background: var(--ink); border-color: var(--ink); }
 .addProgCode {
   font-family: var(--mono); font-size: 13px; font-weight: 500;
@@ -665,12 +665,12 @@
 .addProgCard.active .addProgCode { color: var(--canvas); }
 .addProgName {
   font-family: var(--sans); font-size: 12px; font-weight: 500;
-  color: rgba(20,20,20,0.75); transition: color 0.2s;
+  color: rgba(var(--ink-rgb),0.75); transition: color 0.2s;
 }
 .addProgCard.active .addProgName { color: rgba(245,243,238,0.82); }
 .addProgAges {
   font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em;
-  color: rgba(20,20,20,0.38); transition: color 0.2s;
+  color: rgba(var(--ink-rgb),0.38); transition: color 0.2s;
 }
 .addProgCard.active .addProgAges { color: rgba(245,243,238,0.42); }
 
@@ -682,11 +682,11 @@
 .addTypeBtn {
   display: flex; flex-direction: column; align-items: flex-start;
   gap: 5px; padding: 18px 20px;
-  border: 1px solid rgba(20,20,20,0.13);
+  border: 1px solid rgba(var(--ink-rgb),0.13);
   background: transparent; cursor: pointer; text-align: left;
   transition: border-color 0.2s, background 0.2s;
 }
-.addTypeBtn:hover { border-color: rgba(20,20,20,0.35); background: rgba(20,20,20,0.025); }
+.addTypeBtn:hover { border-color: rgba(var(--ink-rgb),0.35); background: rgba(var(--ink-rgb),0.025); }
 .addTypeBtn.active { background: var(--ink); border-color: var(--ink); }
 .addTypeLabel {
   font-family: var(--mono); font-size: 12px;
@@ -696,7 +696,7 @@
 .addTypeBtn.active .addTypeLabel { color: var(--canvas); }
 .addTypeDesc {
   font-family: var(--sans); font-size: 12px;
-  color: rgba(20,20,20,0.42); transition: color 0.2s;
+  color: rgba(var(--ink-rgb),0.42); transition: color 0.2s;
 }
 .addTypeBtn.active .addTypeDesc { color: rgba(245,243,238,0.48); }
 
@@ -704,7 +704,7 @@
 .fieldReq { color: var(--accent); margin-left: 1px; }
 .fieldOpt {
   font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
-  color: rgba(20,20,20,0.32); font-style: normal; text-transform: uppercase;
+  color: rgba(var(--ink-rgb),0.32); font-style: normal; text-transform: uppercase;
 }
 
 /* Submit area */
@@ -731,7 +731,7 @@
 .addCancelLink {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.2em;
-  color: rgba(20,20,20,0.38); text-decoration: none;
+  color: rgba(var(--ink-rgb),0.38); text-decoration: none;
   transition: color 0.2s;
 }
 .addCancelLink:hover { color: var(--ink); }
@@ -741,8 +741,8 @@
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
   padding: 12px 16px;
-  border: 1px solid rgba(20,20,20,0.12);
-  background: rgba(20,20,20,0.03);
+  border: 1px solid rgba(var(--ink-rgb),0.12);
+  background: rgba(var(--ink-rgb),0.03);
   margin-top: 20px; display: none;
 }
 .formStatus.show { display: block; }
@@ -791,7 +791,7 @@
   display: inline-flex; align-items: center; gap: 8px;
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.15em;
-  color: rgba(20,20,20,0.55);
+  color: rgba(var(--ink-rgb),0.55);
   transition: color 0.2s;
 }
 .detailBackBtn:hover { color: var(--accent); }
@@ -808,7 +808,7 @@
 .detailMetaLabel {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.3em;
-  color: rgba(20,20,20,0.4); margin-bottom: 7px;
+  color: rgba(var(--ink-rgb),0.4); margin-bottom: 7px;
 }
 .detailMetaValue { font-family: var(--serif); font-size: clamp(17px, 2vw, 22px); line-height: 1.1; }
 
@@ -829,11 +829,11 @@
   font-family: var(--mono); font-size: 11px;
   text-transform: uppercase; letter-spacing: 0.1em;
   padding: 8px 16px;
-  border: 1px solid rgba(20,20,20,0.15);
+  border: 1px solid rgba(var(--ink-rgb),0.15);
   background: transparent; color: var(--ink);
   cursor: pointer; transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.detailFavBtn:hover { border-color: rgba(20,20,20,0.4); }
+.detailFavBtn:hover { border-color: rgba(var(--ink-rgb),0.4); }
 .detailFavBtn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 .detailMain h2 {
@@ -844,14 +844,14 @@
 .detailDesc {
   font-family: var(--sans);
   font-size: clamp(16px, 1.7vw, 20px);
-  line-height: 1.55; color: rgba(20,20,20,0.85); margin-bottom: 28px;
+  line-height: 1.55; color: rgba(var(--ink-rgb),0.85); margin-bottom: 28px;
 }
 .detailActions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 32px; }
 .detailBackLink {
   display: inline-flex; margin-top: 44px;
   font-family: var(--mono); font-size: 12px;
   text-transform: uppercase; letter-spacing: 0.15em;
-  color: rgba(20,20,20,0.7); transition: color 0.2s;
+  color: rgba(var(--ink-rgb),0.7); transition: color 0.2s;
 }
 .detailBackLink:hover { color: var(--accent); }
 .detailUserBadge {
@@ -871,7 +871,7 @@
 .detailProgSectionTitle {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.3em;
-  color: rgba(20,20,20,0.4); margin-bottom: 14px;
+  color: rgba(var(--ink-rgb),0.4); margin-bottom: 14px;
 }
 .detailProgList { display: flex; flex-direction: column; gap: 0; }
 
@@ -901,11 +901,11 @@
 .detailProgItemAges {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.15em;
-  color: rgba(20,20,20,0.4); white-space: nowrap;
+  color: rgba(var(--ink-rgb),0.4); white-space: nowrap;
 }
 .detailProgItemChevron {
   font-family: var(--mono); font-size: 18px; line-height: 1;
-  color: rgba(20,20,20,0.35);
+  color: rgba(var(--ink-rgb),0.35);
   transition: transform 0.25s ease, color 0.2s;
   width: 20px; text-align: center;
 }
@@ -926,7 +926,7 @@
 }
 .detailProgItemDesc {
   font-family: var(--sans); font-size: 15px;
-  line-height: 1.65; color: rgba(20,20,20,0.7);
+  line-height: 1.65; color: rgba(var(--ink-rgb),0.7);
   padding-left: 72px; max-width: 56ch;
 }
 
@@ -959,7 +959,7 @@
 .detailStatLabel {
   font-family: var(--mono); font-size: 10px;
   text-transform: uppercase; letter-spacing: 0.25em;
-  color: rgba(20,20,20,0.4);
+  color: rgba(var(--ink-rgb),0.4);
 }
 
 /* ============================================================

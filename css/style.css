@@ -1,13 +1,13 @@
 /* ============================================================
    IB Schools of Europe — Style entry point
    ============================================================ */
-@import "base.css";
-@import "nav.css";
-@import "hero.css";
-@import "directory.css";
-@import "cards.css";
-@import "modals.css";
-@import "footer.css";
-@import "pages.css";
-@import "map.css";
-@import "auth.css";
+@import "base.css?v=3";
+@import "nav.css?v=3";
+@import "hero.css?v=3";
+@import "directory.css?v=3";
+@import "cards.css?v=3";
+@import "modals.css?v=3";
+@import "footer.css?v=3";
+@import "pages.css?v=3";
+@import "map.css?v=3";
+@import "auth.css?v=3";

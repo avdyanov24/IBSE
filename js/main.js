@@ -153,8 +153,59 @@ function initControls() {
   if (emptyReset) emptyReset.addEventListener('click', resetFilters);
 }
 
-/* ---- grid interactions ---------------------------------- */
+/* ---- carousel interactions ------------------------------ */
 function initGrid() {
+  const carousels = document.getElementById('school-carousels');
+  if (!carousels) return;
+
+  carousels.addEventListener('click', function(e) {
+    // Arrow navigation
+    const arrow = e.target.closest('[data-action="prev"],[data-action="next"]');
+    if (arrow && !arrow.disabled) {
+      const regionId  = arrow.dataset.region;
+      const direction = arrow.dataset.action === 'prev' ? -1 : 1;
+      scrollCarousel(regionId, direction);
+      return;
+    }
+
+    // Favourite toggle
+    const fav = e.target.closest('[data-action="fav"]');
+    if (fav) {
+      e.preventDefault();
+      const id    = fav.dataset.id;
+      const isFav = toggleFavorite(id);
+      fav.classList.toggle('isFav', isFav);
+      fav.setAttribute('aria-pressed', String(isFav));
+      fav.setAttribute('aria-label', isFav ? 'Remove favourite' : 'Mark as favourite');
+      fav.textContent = isFav ? '★' : '☆';
+      showToast(isFav ? 'Added to favourites.' : 'Removed from favourites.');
+      return;
+    }
+
+    // Edit
+    const editBtn = e.target.closest('[data-action="edit"]');
+    if (editBtn) {
+      e.preventDefault();
+      openFormModal(editBtn.dataset.id);
+      return;
+    }
+
+    // Delete
+    const delBtn = e.target.closest('[data-action="delete"]');
+    if (delBtn) {
+      e.preventDefault();
+      openConfirmModal(delBtn.dataset.id);
+      return;
+    }
+
+    // Click anywhere else on the card → details page
+    const card = e.target.closest('.cCard');
+    if (card && card.dataset.id) {
+      location.href = 'pages/details.html?id=' + encodeURIComponent(card.dataset.id);
+    }
+  });
+
+  // The desktop grid has the same actions, just on the classic .card markup
   const grid = document.getElementById('schools-grid');
   if (!grid) return;
 
@@ -437,30 +488,6 @@ function initReveal() {
   document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
 }
 
-/* ---- view toggle (mobile list / compact grid) ----------- */
-function initViewToggle() {
-  var toggleGroup = document.getElementById('view-toggle');
-  var gridWrap    = document.querySelector('.gridWrap');
-  if (!toggleGroup || !gridWrap) return;
-
-  // Default to grid (2-col cards); list switches to the single-column view
-  applyView(localStorage.getItem('ib_view') || 'grid');
-
-  toggleGroup.querySelectorAll('.viewToggleBtn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      applyView(btn.dataset.view);
-      localStorage.setItem('ib_view', btn.dataset.view);
-    });
-  });
-
-  function applyView(view) {
-    toggleGroup.querySelectorAll('.viewToggleBtn').forEach(function(b) {
-      b.classList.toggle('active', b.dataset.view === view);
-    });
-    gridWrap.classList.toggle('gridWrap--list', view === 'list');
-  }
-}
-
 /* ---- url params ----------------------------------------- */
 function checkUrlParams() {
   const p = new URLSearchParams(location.search);
@@ -479,7 +506,7 @@ function init() {
   initFormModal();
   initConfirmModal();
   initReveal();
-  initViewToggle();
+  initCarouselSwipes();
   checkUrlParams();
 
   // hide reset button initially

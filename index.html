@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
         crossorigin="" />
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 </head>
 <body>
 
@@ -135,25 +135,6 @@
                 <option value="country">Country</option>
               </select>
             </div>
-            <!-- View toggle — only visible on mobile via CSS -->
-            <div class="viewToggle" id="view-toggle" role="group" aria-label="View mode">
-              <button class="viewToggleBtn active" data-view="list" aria-label="List view" title="List view">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="4" width="18" height="5" rx="1"/>
-                  <rect x="3" y="13" width="18" height="5" rx="1"/>
-                </svg>
-              </button>
-              <button class="viewToggleBtn" data-view="grid" aria-label="Grid view" title="Grid view">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
-                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="3" width="8" height="8" rx="1"/>
-                  <rect x="13" y="3" width="8" height="8" rx="1"/>
-                  <rect x="3" y="13" width="8" height="8" rx="1"/>
-                  <rect x="13" y="13" width="8" height="8" rx="1"/>
-                </svg>
-              </button>
-            </div>
           </div>
         </div>
 
@@ -179,14 +160,91 @@
         </div>
       </div>
 
-      <!-- Grid -->
+      <!-- Grid — what you see on a computer -->
       <div class="gridWrap">
         <div class="schoolGrid" id="schools-grid" role="list" aria-label="Schools directory"></div>
+      </div>
 
-        <div id="empty-state" class="emptyState" hidden role="status">
-          <p class="emptyStateText">No institutions match your current search.</p>
-          <button class="emptyStateReset" id="empty-reset" type="button">Reset filters</button>
+      <!-- Carousels — what you see on a phone -->
+      <div class="schoolCarousels" id="school-carousels">
+
+        <!-- Row 1: Eastern & Central Europe -->
+        <div class="carouselRow" id="carousel-east">
+          <div class="carouselRowHead">
+            <div class="carouselRowInfo">
+              <span class="carouselTag">Eastern &amp; Central Europe</span>
+              <h3 class="carouselRowTitle">Bulgaria &middot; Austria &middot; Germany &middot; Czechia &middot; Greece</h3>
+            </div>
+            <div class="carouselRowCtrl">
+              <span class="carouselCounter" id="counter-east"></span>
+            </div>
+          </div>
+          <div class="carouselWithArrows">
+            <button class="carouselArrow" id="prev-east" data-action="prev" data-region="east" aria-label="Previous schools" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 4 7 10 13 16"/></svg>
+            </button>
+            <div class="carouselViewport" id="viewport-east">
+              <div class="carouselTrack" id="track-east" role="list"></div>
+            </div>
+            <button class="carouselArrow" id="next-east" data-action="next" data-region="east" aria-label="Next schools">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 4 13 10 7 16"/></svg>
+            </button>
+          </div>
         </div>
+
+        <!-- Row 2: Northern Europe -->
+        <div class="carouselRow" id="carousel-north">
+          <div class="carouselRowHead">
+            <div class="carouselRowInfo">
+              <span class="carouselTag">Northern Europe</span>
+              <h3 class="carouselRowTitle">Denmark &middot; Sweden &middot; Finland</h3>
+            </div>
+            <div class="carouselRowCtrl">
+              <span class="carouselCounter" id="counter-north"></span>
+            </div>
+          </div>
+          <div class="carouselWithArrows">
+            <button class="carouselArrow" id="prev-north" data-action="prev" data-region="north" aria-label="Previous schools" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 4 7 10 13 16"/></svg>
+            </button>
+            <div class="carouselViewport" id="viewport-north">
+              <div class="carouselTrack" id="track-north" role="list"></div>
+            </div>
+            <button class="carouselArrow" id="next-north" data-action="next" data-region="north" aria-label="Next schools">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 4 13 10 7 16"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 3: Western & Southern Europe -->
+        <div class="carouselRow" id="carousel-west">
+          <div class="carouselRowHead">
+            <div class="carouselRowInfo">
+              <span class="carouselTag">Western &amp; Southern Europe</span>
+              <h3 class="carouselRowTitle">Switzerland &middot; Netherlands &middot; Portugal &middot; Italy &middot; United Kingdom</h3>
+            </div>
+            <div class="carouselRowCtrl">
+              <span class="carouselCounter" id="counter-west"></span>
+            </div>
+          </div>
+          <div class="carouselWithArrows">
+            <button class="carouselArrow" id="prev-west" data-action="prev" data-region="west" aria-label="Previous schools" disabled>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 4 7 10 13 16"/></svg>
+            </button>
+            <div class="carouselViewport" id="viewport-west">
+              <div class="carouselTrack" id="track-west" role="list"></div>
+            </div>
+            <button class="carouselArrow" id="next-west" data-action="next" data-region="west" aria-label="Next schools">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 4 13 10 7 16"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div><!-- /.schoolCarousels -->
+
+      <div id="empty-state" class="emptyState" hidden role="status">
+        <p class="emptyStateText">No institutions match your current search.</p>
+        <button class="emptyStateReset" id="empty-reset" type="button">Reset filters</button>
       </div>
 
     </section>
